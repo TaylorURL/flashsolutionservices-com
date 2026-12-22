@@ -1,40 +1,4 @@
-const TOP = 262;
-const BASE = 508;
-
-const picket = (x, width = 38) =>
-  `M${x} ${BASE}V${TOP}L${x + width / 2} ${TOP - 24}L${x + width} ${TOP}V${BASE}Z`;
-
-const RAILS = [308, 446];
-
-function Fence({ from, to, pickets }) {
-  return (
-    <g>
-      <path
-        className="f-trim"
-        d={RAILS.map((y) => `M${from} ${y}H${to}V${y + 24}H${from}Z`).join('')}
-      />
-      <path className="f-trim" d={pickets.map((x) => picket(x)).join('')} />
-      <path
-        className="seam"
-        d={pickets
-          .map((x) => `M${x + 11} ${TOP + 4}V${BASE - 8}M${x + 26} ${TOP + 30}V${BASE - 30}`)
-          .join('')}
-      />
-      <path
-        className="f-ink bare"
-        d={pickets
-          .flatMap((x) =>
-            RAILS.map((y) => `M${x + 11} ${y + 10}h4v4h-4zM${x + 23} ${y + 10}h4v4h-4z`)
-          )
-          .join('')}
-      />
-      <path
-        className="shade bare"
-        d={pickets.map((x) => `M${x + 30} ${TOP}h7V${BASE}h-7Z`).join('')}
-      />
-    </g>
-  );
-}
+import { Cloud, Fence, Pickets, Tree } from './Yard';
 
 function Post({ x }) {
   return (
@@ -48,6 +12,12 @@ function Post({ x }) {
   );
 }
 
+const run = (from, count) => Array.from({ length: count }, (_, index) => from + index * 52);
+const NEAR_RIGHT = run(572, 5);
+const FAR_RIGHT = run(572, 20);
+const NEAR_LEFT = [-6];
+const FAR_LEFT = run(-786, 16);
+
 const GATE_PICKETS = [294, 338, 382, 426, 470];
 
 function Gate() {
@@ -55,17 +25,7 @@ function Gate() {
     <g>
       <path className="f-rust" d="M290 304H512V330H290ZM290 444H512V470H290Z" />
       <path className="f-rust" d="M292 444L484 330H512L320 444Z" />
-      <path className="f-rust" d={GATE_PICKETS.map((x) => picket(x, 36)).join('')} />
-      <path
-        className="seam"
-        d={GATE_PICKETS.map(
-          (x) => `M${x + 10} ${TOP + 6}V${BASE - 10}M${x + 24} ${TOP + 40}V${BASE - 40}`
-        ).join('')}
-      />
-      <path
-        className="shade bare"
-        d={GATE_PICKETS.map((x) => `M${x + 28} ${TOP}h7V${BASE}h-7Z`).join('')}
-      />
+      <Pickets at={GATE_PICKETS} width={36} paint="f-rust" />
       <path
         className="f-slate-dark"
         d="M262 308H352L364 317L352 326H262ZM262 448H352L364 457L352 466H262Z"
@@ -78,33 +38,32 @@ function Gate() {
   );
 }
 
-function Yard() {
+/** The house behind the fence, 276 units wide from its left eave. */
+function Neighbors({ x }) {
   return (
-    <g>
-      <path className="f-sky bare" d="M0 0H800V600H0Z" />
-      <path
-        className="f-trim bare"
-        d="M96 118Q100 88 134 92Q152 62 190 78Q226 70 232 100Q262 102 260 122H96ZM560 70Q566 48 592 52Q610 30 638 44Q666 40 668 62Q690 64 690 78H560Z"
-      />
-      <path className="f-linen" d="M560 200H786V420H560Z" />
-      <path className="seam" d="M560 224H786M560 248H786M560 272H786M560 296H786" />
-      <path className="f-slate" d="M536 204L584 116H764L812 204Z" />
+    <g transform={`translate(${x} 0)`}>
+      <path className="f-linen" d="M24 200H250V430H24Z" />
+      <path className="seam" d="M24 224H250M24 248H250M24 272H250M24 296H250" />
+      <path className="f-slate" d="M0 204L48 116H228L276 204Z" />
       <path
         className="seam-light"
-        d="M570 144H780M556 172H794M620 116L606 144M680 116V144M740 116L750 144M596 144L584 172M654 144L650 172M710 144L716 172"
+        d="M34 144H244M20 172H258M84 116L70 144M144 116V144M204 116L214 144M60 144L48 172M118 144L114 172M174 144L180 172"
       />
-      <path className="f-trim thin" d="M610 224H664V290H610Z" />
-      <path className="f-screen thin" d="M617 231H657V290H617Z" />
-      <path className="f-oak-dark" d="M94 440Q106 340 98 230H128Q124 340 138 440Z" />
-      <path
-        className="f-leaf"
-        d="M20 236Q-26 214 0 172Q-14 128 36 118Q56 70 110 86Q162 68 186 114Q236 126 220 172Q242 214 194 234Q166 264 126 244Q76 270 20 236Z"
-      />
-      <path
-        className="leaf-line"
-        d="M34 176Q48 160 66 170M92 128Q108 112 124 124M150 160Q166 146 184 158M76 216Q92 202 108 214M146 212Q162 200 176 210"
-      />
-      <path className="f-lawn" d="M-6 436Q400 420 806 436V606H-6Z" />
+      <path className="f-trim thin" d="M74 224H128V290H74Z" />
+      <path className="f-screen thin" d="M81 231H121V290H81Z" />
+    </g>
+  );
+}
+
+function Lawn() {
+  return (
+    <g>
+      <path className="f-sky bare" d="M-800 0H1600V600H-800Z" />
+      <Cloud x={96} y={122} />
+      <Cloud x={556} y={78} />
+      <Cloud x={-420} y={86} />
+      <Cloud x={1120} y={110} />
+      <Neighbors x={536} />
     </g>
   );
 }
@@ -119,6 +78,12 @@ function Grass() {
     [756, 546],
     [566, 588],
     [30, 592],
+    [-90, 556],
+    [-210, 580],
+    [-420, 548],
+    [870, 584],
+    [990, 552],
+    [1240, 574],
   ];
   return (
     <path
@@ -130,10 +95,10 @@ function Grass() {
   );
 }
 
-function SoundFence() {
+function SoundFence({ start }) {
   return (
     <g>
-      <Fence from={-10} to={250} pickets={[-6, 46, 98, 150, 202]} />
+      <Fence from={start[0] - 24} to={250} pickets={[...start, 46, 98, 150, 202]} />
       <path className="shade bare" d="M290 508H520L540 522H300Z" />
       <Post x={248} />
       <Post x={522} />
@@ -157,7 +122,7 @@ function SoundFence() {
   );
 }
 
-function DraggingGate() {
+function DraggingGate({ start }) {
   return (
     <g>
       <path
@@ -172,7 +137,7 @@ function DraggingGate() {
         className="f-check thin"
         d="M452 586L464 578L474 586L464 593ZM560 552L574 546L580 556L568 562ZM384 584L394 579L400 586L390 591Z"
       />
-      <Fence from={-10} to={206} pickets={[-6, 46, 150]} />
+      <Fence from={start[0] - 24} to={206} pickets={[...start, 46, 150]} />
       <path className="f-trim" d="M98 508V398L110 412L118 390L128 408L136 396V508Z" />
       <path
         className="f-trim"
@@ -203,13 +168,24 @@ function DraggingGate() {
   );
 }
 
-export default function FenceScene({ fixed }) {
+export default function FenceScene({ fixed, wide }) {
+  const start = wide ? FAR_LEFT : NEAR_LEFT;
   return (
     <>
-      <Yard />
-      <Fence from={556} to={810} pickets={[572, 624, 676, 728, 780]} />
+      <Lawn />
+      {wide && (
+        <>
+          <Neighbors x={-300} />
+          <Neighbors x={1130} />
+          <Tree x={-440} y={440} />
+          <Tree x={960} y={440} />
+        </>
+      )}
+      <Tree x={114} y={440} />
+      <path className="f-lawn" d="M-806 442Q400 418 1606 442V606H-806Z" />
+      <Fence from={556} to={wide ? 1610 : 810} pickets={wide ? FAR_RIGHT : NEAR_RIGHT} />
       <path className="f-stone" d="M300 536H506L528 556H284ZM272 572H544L560 606H252Z" />
-      {fixed ? <SoundFence /> : <DraggingGate />}
+      {fixed ? <SoundFence start={start} /> : <DraggingGate start={start} />}
       <Grass />
     </>
   );

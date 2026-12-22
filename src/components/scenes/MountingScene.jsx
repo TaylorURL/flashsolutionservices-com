@@ -1,4 +1,4 @@
-import { Plant } from './Furnishings';
+import { Bookcase, CurtainWindow, Plant, PlainDoor } from './Furnishings';
 import Room from './Room';
 import { Drill, Level } from './Tools';
 
@@ -70,13 +70,13 @@ function FloorLamp() {
 function BookShelf() {
   return (
     <g>
-      <path className="shade bare" d="M668 226H792V240H668Z" />
+      <path className="shade bare" d="M668 226H806V240H668Z" />
       <path className="f-rust thin" d="M678 146H694V210H678Z" />
       <path className="f-butter thin" d="M694 156H708V210H694Z" />
       <path className="f-sky thin" d="M708 140H726V210H708Z" />
       <path className="f-clay thin" d="M728 160L742 155L760 206L746 210Z" />
       <path className="thin" d="M682 156V200M712 150V200" />
-      <path className="f-oak" d="M656 210H806V226H656Z" />
+      <path className="f-oak" d="M656 210H796V226H656Z" />
       <path className="f-oak-dark thin" d="M676 226H690V246ZM776 226H790V246Z" />
     </g>
   );
@@ -103,10 +103,18 @@ function LooseCables() {
   );
 }
 
-export default function MountingScene({ fixed }) {
+export default function MountingScene({ fixed, wide }) {
   return (
     <>
       <Room paint="f-sage" />
+      {wide && (
+        <>
+          <CurtainWindow x={-370} y={66} />
+          <Bookcase x={-110} y={512} />
+          <CurtainWindow x={952} y={66} />
+          <PlainDoor x={1200} />
+        </>
+      )}
       <FloorLamp />
       <BookShelf />
       <Plant x={724} y={546} scale={1.5} />
