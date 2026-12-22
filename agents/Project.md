@@ -12,7 +12,7 @@
 
 ## Pages
 
-- `npm run build` renders every path in `src/constants/routes/RouteConstants.js` to its own HTML file. A new page needs a route in `src/App.jsx` and its path in that file, or it answers 404 on the live site.
+- `npm run build` renders every path in `src/constants/routes/RouteConstants.js` to its own HTML file. A new page needs a line in `src/services/pages/PageService.js` and its path in that file, or it answers 404 on the live site.
 - Render the same markup on the server and in the browser. Never read `window`, storage or the time while rendering.
 - Call `useSEO` once per view, with module-level constants.
 - Link to a service with `servicePath(slug)`. Each has its own page, and the header, the phone menu and the footer list all of them.
