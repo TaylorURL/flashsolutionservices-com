@@ -19,60 +19,76 @@ function Crack() {
 function Tape() {
   return (
     <g>
-      <path className="shade bare" d="M268 274L560 258L562 306L270 322Z" />
-      <path className="f-tape" d="M264 268L270 276L262 284L269 293L261 301L268 314L560 298V250Z" />
-      <path className="seam-light" d="M276 276L540 261M276 290L540 275M276 304L540 289" />
+      <path className="shade bare" d="M446 167L528 161L530 197L448 204Z" />
+      <path className="f-tape" d="M442 161L447 167L441 174L447 181L441 188L446 195L528 189V155Z" />
+      <path className="seam-light" d="M452 169L522 164M452 179L522 174M452 188L522 183" />
     </g>
   );
 }
 
-/** A right hand seen from the back, its fingers flat on the tape. */
-function Hand() {
-  const fingers = [
-    [446, 226, 128, 3],
-    [424, 254, 150, -1],
-    [430, 283, 146, -4],
-    [456, 311, 122, -8],
-  ];
+/** Someone at the wall, seen from behind, one hand on the tape and the roll in the other. */
+function Neighbor() {
   return (
     <g>
-      <path className="shade bare" d="M440 262L604 236L812 350V470L640 372L470 340Z" />
+      <path className="shade bare" d="M560 560H716L742 546H584Z" />
       <path
-        className="f-skin"
-        d="M566 316Q534 352 514 382Q502 402 518 410Q532 414 548 396L616 344Z"
+        className="f-trim"
+        d="M578 532H616V558H562Q560 544 578 540ZM642 532H680V540Q698 544 696 558H642Z"
       />
-      <path className="thin" d="M514 390Q520 382 530 388" />
-      {fingers.map(([x, y, length, turn]) => (
-        <g key={y} transform={`rotate(${turn} ${x + length} ${y})`}>
-          <rect className="f-skin" x={x} y={y - 14} width={length} height="28" rx="14" />
-          <path
-            className="f-clay thin"
-            d={`M${x + 4} ${y - 7}H${x + 16}Q${x + 21} ${y} ${x + 16} ${y + 7}H${x + 4}Q${x} ${y} ${x + 4} ${y - 7}Z`}
-          />
-          <path className="thin" d={`M${x + 62} ${y - 6}q4 6 0 12`} />
-        </g>
-      ))}
+      <path className="thin" d="M562 551H616M642 551H696" />
       <path
-        className="f-skin"
-        d="M560 212Q590 206 622 222L704 262L664 368L606 352Q574 344 562 324Q576 312 566 298Q576 284 564 270Q574 254 562 240Q570 226 560 212Z"
+        className="f-slate"
+        d="M572 356H686L692 450L684 540H640L634 410H626L618 540H574L566 450Z"
       />
-      <path className="f-skin bare" d="M552 215H580V320H556Z" />
       <path
         className="thin"
-        d="M590 236Q598 238 602 244M588 264Q598 266 602 272M590 292Q600 294 604 300"
+        d="M582 378H616V408L599 418L582 408ZM642 378H676V408L659 418L642 408ZM629 360V410"
       />
-      <path
-        className="f-butter"
-        d="M684 236L720 248L812 296V480L716 428L650 390Q654 300 684 236Z"
-      />
-      <path
-        className="f-butter"
-        d="M680 226Q696 222 710 232Q676 310 672 402Q656 404 644 392Q646 296 680 226Z"
-      />
-      <path
-        className="seam"
-        d="M690 240Q664 310 660 390M730 280Q770 310 806 320M716 372Q760 404 806 424"
-      />
+
+      <g transform="translate(0 -36)">
+        <path
+          className="f-rust"
+          d="M664 262Q692 268 700 300L718 378L712 412L686 416L682 384L664 322Z"
+        />
+        <path className="f-clay" d="M688 412L712 408Q720 424 710 436Q694 442 686 430Z" />
+        <circle className="f-tape" cx="708" cy="448" r="25" />
+        <circle className="f-card thin" cx="708" cy="448" r="14" />
+        <circle className="f-slate thin" cx="708" cy="448" r="9" />
+        <path className="f-clay thin" d="M698 420Q712 416 716 428L712 444Q704 448 700 440Z" />
+
+        <path className="f-clay" d="M612 218H648V268H612Z" />
+        <path
+          className="f-rust"
+          d="M608 254Q630 266 652 254Q682 260 690 286Q684 340 690 402Q630 416 568 402Q574 340 568 286Q578 260 608 254Z"
+        />
+        <path className="thin" d="M608 254Q630 278 652 254M569 390Q630 404 689 390" />
+        <path className="seam" d="M630 280V392M590 340Q600 352 596 372M668 330Q660 348 666 370" />
+
+        <path
+          className="f-clay"
+          d="M588 172Q576 190 580 200L574 210L582 214Q584 232 604 232L624 222V170Z"
+        />
+        <path className="thin" d="M588 194L594 193M584 222L592 221" />
+        <path
+          className="f-ink"
+          d="M590 176Q588 138 628 136Q674 138 674 184Q676 220 662 240Q640 248 616 240Q612 222 606 206Q600 196 604 182Q598 174 590 176Z"
+        />
+        <circle className="f-ink" cx="646" cy="126" r="20" />
+        <path className="sheen-line" d="M636 152Q656 158 660 180M640 116Q650 112 656 120" />
+        <path className="f-clay thin" d="M606 190Q616 186 617 197Q616 207 607 206Z" />
+
+        <path
+          className="f-rust"
+          d="M572 268Q594 258 604 280Q606 300 592 316L560 342Q540 350 528 334Q518 318 518 296L514 258L544 252L552 296Z"
+        />
+        <path className="seam" d="M560 332Q548 326 546 312M588 282Q592 296 584 308" />
+        <path className="f-rust" d="M510 246L545 240L548 258L513 265Z" />
+        <path
+          className="f-clay"
+          d="M514 246L510 226L494 212Q488 204 497 202L508 206L502 190Q501 182 509 184L515 198L514 182Q516 175 523 180L526 197L529 184Q534 178 538 186L538 202L543 194Q550 192 550 200L544 222L542 241Z"
+        />
+        <path className="thin" d="M515 198L518 210M526 197L527 209M538 202L536 212" />
+      </g>
     </g>
   );
 }
@@ -102,7 +118,7 @@ export default function ListStep() {
       <Sideboard />
       <Notepad />
       <Tape />
-      <Hand />
+      <Neighbor />
     </>
   );
 }

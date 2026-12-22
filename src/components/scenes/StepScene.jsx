@@ -5,7 +5,10 @@ import ListStep from './ListStep';
 import LookStep from './LookStep';
 
 const STEPS = {
-  list: { Drawing: ListStep, label: 'A hand pressing blue tape beside a crack in a wall' },
+  list: {
+    Drawing: ListStep,
+    label: 'Someone pressing blue tape on a wall beside a crack, a list on the table next to them',
+  },
   look: { Drawing: LookStep, label: 'Two people at a kitchen table, going over a list' },
   fix: {
     Drawing: FixStep,
