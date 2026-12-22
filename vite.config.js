@@ -8,6 +8,9 @@ export default defineConfig({
     port: 5173,
   },
   build: {
+    // Every page carries the one stylesheet, and scripts/build-pages.mjs reads which scripts a page needs.
+    cssCodeSplit: false,
+    manifest: true,
     target: ['chrome107', 'edge107', 'firefox104', 'safari16'],
   },
   ssr: {

@@ -6,9 +6,13 @@ import App from './App';
 import { company, indexable } from './constants/companies/CompanyConstants';
 import { pagePaths } from './constants/routes/RouteConstants';
 import { HeadContext } from './context/seo/HeadContext';
+import { findPage, loadPage, pages } from './services/pages/PageService';
 import { headTags } from './utils/seo/HeadTagUtility';
 
 export { company, indexable, pagePaths };
+
+// Rendering here is one pass and waits for nothing.
+await Promise.all(pages.map(loadPage));
 
 export function renderPage(path) {
   const head = {};
@@ -21,5 +25,5 @@ export function renderPage(path) {
       </HeadContext>
     </StrictMode>
   );
-  return { html, ...headTags(head.metadata, head.jsonLd) };
+  return { html, view: findPage(path).file, ...headTags(head.metadata, head.jsonLd) };
 }
