@@ -1,10 +1,11 @@
-import { Plus } from 'lucide-react';
+import Ground from '../../../components/grounds/Ground';
+import QuestionList from '../../../components/questions/QuestionList';
 import FrontDoor from './FrontDoor';
 
 const QUESTIONS = [
   {
     q: 'Can I send something that isn’t listed?',
-    a: 'Yes. Write it on the request in your own words. If it isn’t work we take on, we’ll say so.',
+    a: 'Yes. Write it on the request in your own words.',
   },
   {
     q: 'Is any job too small?',
@@ -37,21 +38,11 @@ export default function Questions() {
           <h2 id="questions" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
             Questions
           </h2>
-          <div className="mt-8 border-t-2 border-ink lg:mt-12">
-            {QUESTIONS.map(({ q, a }, index) => (
-              <details key={q} open={index === 0} className="home-question border-b-2 border-ink">
-                <summary className="flex min-h-[4rem] cursor-pointer items-center justify-between gap-6 py-4">
-                  <h3 className="text-[1.375rem] leading-[1.1] lg:text-[1.75rem]">{q}</h3>
-                  <Plus size={28} aria-hidden="true" className="shrink-0" />
-                </summary>
-                <p className="max-w-[52ch] pb-6 text-lg">{a}</p>
-              </details>
-            ))}
-          </div>
+          <QuestionList questions={QUESTIONS} className="mt-8 border-y-2 border-ink lg:mt-12" />
         </div>
-        <FrontDoor className="home-standing self-end" />
+        <FrontDoor className="relative z-[1] -mb-[2.5rem] self-end lg:-mb-[3.125rem]" />
       </div>
-      <div className="home-floor" />
+      <Ground />
     </section>
   );
 }

@@ -7,26 +7,27 @@ import { servicePath, services } from '../../constants/services/ServiceConstants
 /** The Services button in the wide header, and the panel of all eight it opens. */
 export default function ServicesMenu() {
   const { pathname } = useLocation();
-  const [openOn, setOpenOn] = useState(null);
+  const [open, setOpen] = useState(false);
   const root = useRef(null);
   const button = useRef(null);
-  // Held as the page it was opened on, so going to another page closes it.
-  const open = openOn === pathname;
-  const close = () => setOpenOn(null);
 
   useEffect(() => {
     if (!open) return undefined;
-    const onPress = (event) => !root.current.contains(event.target) && setOpenOn(null);
+    const close = () => setOpen(false);
+    const onPress = (event) => !root.current.contains(event.target) && setOpen(false);
     const onKey = (event) => {
       if (event.key !== 'Escape') return;
-      setOpenOn(null);
+      setOpen(false);
       button.current.focus();
     };
     document.addEventListener('pointerdown', onPress);
     document.addEventListener('keydown', onKey);
+    // The menu outlives a page, so Back and Forward have to shut it.
+    window.addEventListener('popstate', close);
     return () => {
       document.removeEventListener('pointerdown', onPress);
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('popstate', close);
     };
   }, [open]);
 
@@ -35,7 +36,7 @@ export default function ServicesMenu() {
       ref={root}
       className="relative"
       onBlur={(event) => {
-        if (event.relatedTarget && !root.current.contains(event.relatedTarget)) close();
+        if (event.relatedTarget && !root.current.contains(event.relatedTarget)) setOpen(false);
       }}
     >
       <button
@@ -44,7 +45,7 @@ export default function ServicesMenu() {
         aria-expanded={open}
         aria-controls="services-menu"
         aria-current={pathname.startsWith('/services') ? 'true' : undefined}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={() => setOpen(!open)}
         className="bar-link gap-1"
       >
         Services
@@ -64,7 +65,7 @@ export default function ServicesMenu() {
             <li key={service.slug}>
               <Link
                 to={servicePath(service.slug)}
-                onClick={close}
+                onClick={() => setOpen(false)}
                 aria-current={pathname === servicePath(service.slug) ? 'page' : undefined}
                 className="group flex h-full flex-col rounded px-3 py-2.5 transition-colors duration-150 hover:bg-paint-sky aria-[current]:bg-paint-sky"
               >
@@ -76,8 +77,8 @@ export default function ServicesMenu() {
         </ul>
         <Link
           to="/services"
-          onClick={close}
-          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-tape-deep underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
+          onClick={() => setOpen(false)}
+          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
         >
           See every service
         </Link>

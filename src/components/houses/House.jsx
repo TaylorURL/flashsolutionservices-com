@@ -133,7 +133,7 @@ export default function House() {
         </Backdrop>
       )}
       <Backdrop name="street" viewBox="0 0 480 78">
-        <Street />
+        <Street name="day" />
       </Backdrop>
       <Backdrop name="van" viewBox="-150 -142 300 150">
         <Van />

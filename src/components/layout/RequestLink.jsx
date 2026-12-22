@@ -6,7 +6,7 @@ export default function RequestLink({ className = '', ...rest }) {
   const { picked } = useJobList();
   return (
     <Link to="/contact" className={`btn-flash ${className}`} {...rest}>
-      {picked.length ? `Send your list (${picked.length})` : 'Request a visit'}
+      {picked.length ? `Request a visit (${picked.length})` : 'Request a visit'}
     </Link>
   );
 }

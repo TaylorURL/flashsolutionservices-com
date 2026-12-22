@@ -1,3 +1,5 @@
+import { Carton } from '../../../components/tools/Tools';
+
 /** Two clouds and a few birds, for the open sky over the roofs. */
 export function StreetSky() {
   return (
@@ -150,20 +152,6 @@ function Shrub({ x, size = 1 }) {
   );
 }
 
-function Carton({ x, y, width, height }) {
-  const middle = x + width / 2;
-  return (
-    <>
-      <rect className="f-card" x={x} y={y} width={width} height={height} />
-      <path
-        className="f-card-tape thin"
-        d={`M${middle - 6} ${y}H${middle + 6}V${y + 18}H${middle - 6}Z`}
-      />
-      <path className="thin" d={`M${x + 8} ${y + height - 10}h16M${x + 8} ${y + height - 16}h10`} />
-    </>
-  );
-}
-
 export function MovingHouse() {
   return (
     <Front paint="f-butter" roof={<Pitched />}>
@@ -180,15 +168,15 @@ export function MovingHouse() {
       <path className="thin" d="M210 392H294" />
       <path className="f-trim thin" d="M226 256H262V300H226Z" />
       <path className="f-leaf bare" d="M227 299V286Q236 274 245 282T261 280V299Z" />
-      <Carton x={222} y={362} width={60} height={50} />
+      <Carton x={222} y={412} width={60} height={50} />
       <path className="f-rust" d="M294 220L338 210V446L294 432Z" />
       <path className="thin" d="M304 236L328 232V318L304 316ZM304 336L328 338V424L304 414Z" />
       <circle className="f-lamp" cx="330" cy="328" r="4.5" />
       <PorchLight x={172} />
       <Steps x={196} />
-      <Carton x={22} y={390} width={88} height={72} />
-      <Carton x={36} y={334} width={66} height={56} />
-      <Carton x={114} y={410} width={62} height={52} />
+      <Carton x={22} y={462} width={88} height={72} />
+      <Carton x={36} y={390} width={66} height={56} />
+      <Carton x={114} y={462} width={62} height={52} />
       <path
         className="f-leaf thin"
         d="M68 320Q46 318 48 296Q64 300 68 316Q66 286 78 278Q88 294 76 318Q84 296 100 300Q98 318 76 322Z"
@@ -206,7 +194,11 @@ export function SaleHouse() {
       <Siding />
       <Doorway x={40} />
       <PanelDoor x={40} fill="f-sage" />
-      <circle cx="96" cy="272" r="20" stroke="var(--leaf)" style={{ strokeWidth: 11 }} />
+      <path
+        className="f-leaf"
+        fillRule="evenodd"
+        d="M96 246a26 26 0 1 0 0.1 0ZM96 258a14 14 0 1 1 -0.1 0Z"
+      />
       <path className="f-rust thin" d="M96 294L84 286V302ZM96 294L108 286V302Z" />
       <PorchLight x={18} />
       <PorchLight x={166} />

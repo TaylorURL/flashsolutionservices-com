@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import RevealScene from '../../../components/scenes/RevealScene';
-import { servicePath, services } from '../../../constants/services/ServiceConstants';
+import { findService, servicePath } from '../../../constants/services/ServiceConstants';
 
 const FIXES = [
   { slug: 'walls', tab: 'Drywall' },
@@ -9,14 +9,12 @@ const FIXES = [
   { slug: 'cabinets', tab: 'Cabinet' },
 ];
 
-const nameOf = (slug) => services.find((service) => service.slug === slug).name;
-
 /** One repair at a time, edge to edge, wiped from broken to fixed. */
 export default function SeeTheFix() {
   const [shown, setShown] = useState(FIXES[0].slug);
   return (
     <section aria-labelledby="see-the-fix" className="bg-paint-sage text-ink">
-      <div className="page flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-14 lg:pb-10 lg:pt-20">
+      <div className="page flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-7 pt-12">
         <div>
           <h2 id="see-the-fix" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
             See the fix
@@ -41,7 +39,10 @@ export default function SeeTheFix() {
         <RevealScene
           key={shown}
           slug={shown}
-          className="h-[min(112vw,80svh)] w-full lg:h-[min(86svh,58vw)]"
+          wide
+          // The whole height always shows. The band fits under its heading in one window where it can,
+          // and stays between 1280 and 1600 of the drawing's units wide.
+          className="aspect-[4/3] w-full md:aspect-auto md:h-[max(37.5vw,min(46.875vw,100svh-17rem))]"
         />
       </div>
       <p className="page py-5 text-lg">
@@ -49,7 +50,7 @@ export default function SeeTheFix() {
           to={servicePath(shown)}
           className="inline-flex min-h-control items-center font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
         >
-          More about {nameOf(shown).toLowerCase()}
+          More about {findService(shown).name.toLowerCase()}
         </Link>
       </p>
     </section>

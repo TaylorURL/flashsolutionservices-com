@@ -11,7 +11,6 @@ export default {
     extend: {
       colors: {
         wall: token('wall'),
-        panel: token('panel'),
         ink: { DEFAULT: token('ink'), body: token('ink-body'), line: token('ink-line'), pale: token('ink-pale') },
         tape: { DEFAULT: token('tape'), deep: token('tape-deep') },
         flash: { DEFAULT: token('flash'), hover: token('flash-hover') },

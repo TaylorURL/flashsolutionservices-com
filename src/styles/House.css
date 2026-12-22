@@ -659,12 +659,18 @@
   background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 14px 7px;
 }
 
+.menu-street {
+  height: 14rem;
+  margin-top: auto;
+  overflow: clip;
+}
+
 /* The street that closes every page, in the last light of the day. */
 .dusk-sky {
   display: flow-root;
   position: relative;
   overflow: clip;
-  background: linear-gradient(#1b2c3c 0 55%, #2a4053 55% 72%, #46596a 72%);
+  background: linear-gradient(#1b2c3c 25%, #46596a 85%);
 }
 
 .dusk {

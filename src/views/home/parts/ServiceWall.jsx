@@ -75,11 +75,9 @@ export default function ServiceWall() {
     <section aria-labelledby="what-we-fix" className="border-t-2 border-ink bg-paint-clay">
       <div className="page">
         <div className="grid gap-x-[5vw] lg:grid-cols-[minmax(20rem,25rem)_1fr]">
-          <div className="flex flex-col">
-            <div className="grow">
-              <RequestList />
-            </div>
-            <WallShelf className="mt-16 max-lg:hidden" />
+          <div className="self-start lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
+            <RequestList />
+            <WallShelf className="mt-14 max-lg:hidden" />
           </div>
           <div className="pt-16 lg:pt-24">
             <h2 id="what-we-fix" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
@@ -97,9 +95,8 @@ export default function ServiceWall() {
             <FramedService key={service.slug} service={service} hanging={UNDER_LIST[index]} />
           ))}
         </ul>
-        <FloorTools className="home-standing mt-14 lg:mt-10" />
       </div>
-      <div className="home-floor" />
+      <FloorTools />
     </section>
   );
 }
