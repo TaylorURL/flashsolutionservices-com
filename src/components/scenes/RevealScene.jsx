@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
 import ServiceScene from './ServiceScene';
 
@@ -14,6 +14,7 @@ const KEY_MOVES = {
 export default function RevealScene({ slug, className = 'aspect-[4/3] w-full' }) {
   // How much of the width still shows the fault, from the left.
   const [broken, setBroken] = useState(50);
+  const beforeTouch = useRef(broken);
 
   const nudge = (event) => {
     const move = KEY_MOVES[event.key];
@@ -43,6 +44,11 @@ export default function RevealScene({ slug, className = 'aspect-[4/3] w-full' })
         aria-valuetext={`${Math.round(100 - broken)}% fixed`}
         onChange={(event) => setBroken(Number(event.target.value))}
         onKeyDown={nudge}
+        onPointerDown={() => {
+          beforeTouch.current = broken;
+        }}
+        // The browser cancels a touch that turns into a scroll, so scrolling past leaves the wipe alone.
+        onPointerCancel={() => setBroken(beforeTouch.current)}
       />
       <span className="reveal-line" aria-hidden="true">
         <span className="reveal-handle">
