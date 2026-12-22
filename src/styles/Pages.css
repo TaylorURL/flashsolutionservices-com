@@ -23,11 +23,12 @@
   --seam: rgba(20, 32, 43, 0.3);
   position: relative;
   height: 7.5rem;
-  border-top: 2.5px solid var(--ink);
+  border-block: 2.5px solid var(--ink);
 }
 
 .ground-wood,
-.ground-tile {
+.ground-tile,
+.ground-stone {
   background:
     linear-gradient(var(--ink) 0 0) 0 var(--board) / 100% 2.5px no-repeat,
     linear-gradient(var(--seam) 0 0) 0 6% / 100% 1.5px no-repeat,
@@ -44,6 +45,12 @@
 .ground-tile {
   --floor: conic-gradient(var(--check) 25%, var(--trim) 0 50%, var(--check) 0 75%, var(--trim) 0) 0
     100% / 5rem 5rem;
+}
+
+.ground-stone {
+  --floor:
+    repeating-linear-gradient(90deg, transparent 0 14rem, var(--seam) 14rem calc(14rem + 1.5px)),
+    var(--stone);
 }
 
 .ground-grass {
@@ -145,7 +152,6 @@
 /* One service as a room */
 .band {
   position: relative;
-  border-top: 2.5px solid var(--ink);
 }
 
 .band-scene {
@@ -219,7 +225,6 @@
 
   .band-scene {
     aspect-ratio: auto;
-    border-bottom: 0;
   }
 
   .band-left:not(.band-wide) .band-scene {
@@ -309,5 +314,952 @@
 
   .band-wide.band-right .band-ground {
     left: 0;
+  }
+}
+
+/* The first screen of a service */
+.opening-text {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  padding: 1rem var(--gutter) 2rem;
+}
+
+.opening-name {
+  margin-top: 0.5rem;
+  font-size: clamp(3rem, 6.2vw, 6.5rem);
+  line-height: 0.92;
+}
+
+.opening-scene {
+  aspect-ratio: 1;
+  border-bottom: 2.5px solid var(--ink);
+  border-top: 2.5px solid var(--ink);
+}
+
+.opening .band-ground {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .opening-scene {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1024px) {
+  .opening:not(.opening-under) {
+    display: grid;
+    min-height: clamp(38rem, min(100svh - var(--header-height), 58vw), 62rem);
+  }
+
+  .opening-right {
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  }
+
+  .opening-left {
+    grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+  }
+
+  .opening:not(.opening-under) .opening-words {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .opening:not(.opening-under) .opening-text {
+    flex: 1;
+    padding-block: 2rem;
+  }
+
+  .opening:not(.opening-under) .opening-scene {
+    aspect-ratio: auto;
+    border-top: 0;
+  }
+
+  .opening-left .opening-scene {
+    order: -1;
+    border-right: 2.5px solid var(--ink);
+  }
+
+  .opening-right .opening-scene {
+    border-left: 2.5px solid var(--ink);
+  }
+
+  .opening .band-ground {
+    display: block;
+  }
+
+  .opening-under .opening-text {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 4rem;
+    padding-block: 2rem 3rem;
+  }
+
+  .opening-under .opening-name {
+    font-size: clamp(4rem, 8vw, 8.5rem);
+  }
+
+  .opening-under .opening-scene {
+    aspect-ratio: 2 / 1;
+    max-height: 60rem;
+    width: 100%;
+  }
+}
+
+/* Notes taped to the wall */
+.signs-wall {
+  padding-block: 4rem 4.5rem;
+}
+
+.signs:has(.ground-grass) .signs-wall,
+.jobs:has(.ground-grass) .jobs-wall {
+  padding-bottom: 9rem;
+}
+
+.signs-title,
+.jobs-title {
+  max-width: 11ch;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.signs-notes {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.signs-note {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--trim);
+  box-shadow: 0 5px 0 rgba(20, 32, 43, 0.14);
+  padding: 2.25rem 1.5rem 1.75rem;
+  font-family: theme('fontFamily.display');
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  transform: rotate(var(--turn));
+}
+
+.signs-note .signs-tape {
+  position: absolute;
+  top: -0.875rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.75rem;
+  margin-left: -3.25rem;
+}
+
+.signs-note:nth-child(even) .signs-tape {
+  left: 32%;
+}
+
+@media (min-width: 640px) {
+  .signs-notes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .signs-note:nth-child(even) {
+    margin-top: 2rem;
+    margin-bottom: -2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .signs-wall {
+    padding-block: 6rem 7rem;
+  }
+
+  .signs-scatter .signs-wall {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4rem;
+  }
+
+  .signs-scatter .signs-notes {
+    gap: 3.5rem 2.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .signs-row .signs-title {
+    max-width: none;
+  }
+
+  .signs-row .signs-notes {
+    grid-template-columns: 1.15fr 0.95fr 1.1fr 0.9fr;
+    gap: 1.75rem;
+    margin-top: 5rem;
+  }
+
+  .signs-row .signs-note {
+    min-height: 15rem;
+  }
+}
+
+/* The jobs: a tool chest, or tags on a rail */
+.jobs-wall {
+  position: relative;
+  padding-block: 4rem 0;
+}
+
+.house-art.standing.jobs-worker {
+  display: none;
+}
+
+.chest {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 36rem;
+  margin: 2rem auto -3.5rem;
+}
+
+.house-art.chest-tools {
+  width: 86%;
+  height: auto;
+  margin: 0 auto -2px;
+}
+
+.chest-body {
+  display: grid;
+  gap: 0.5rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--rust);
+  padding: 0.75rem;
+}
+
+.chest-drawer {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--trim);
+  padding: 1rem 5.5rem 1rem 1.125rem;
+  font-family: theme('fontFamily.display');
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.chest-drawer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 3.5rem;
+  height: 0.75rem;
+  translate: 0 -50%;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--steel);
+}
+
+.chest-wheels {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 1.75rem;
+}
+
+.chest-wheels::before,
+.chest-wheels::after {
+  content: '';
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.375rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--slate);
+}
+
+.tag-rail {
+  position: relative;
+  display: grid;
+  gap: 1.125rem;
+  margin-top: 2.5rem;
+  padding-block: 1.25rem 3rem;
+}
+
+.tag-rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 1.75rem 0.875rem;
+  width: 0.875rem;
+  border: 2px solid var(--ink);
+  background: var(--oak-dark);
+}
+
+.tag {
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1.125rem;
+  width: 2.75rem;
+  border-top: 2.5px solid var(--ink);
+}
+
+.tag-card {
+  position: relative;
+  display: block;
+  border: 2px solid var(--ink);
+  background: var(--trim);
+  padding: 1.125rem 1rem 1.125rem 2.25rem;
+  font-family: theme('fontFamily.display');
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.tag-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  translate: 0 -50%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--slate);
+}
+
+@media (min-width: 1024px) {
+  .jobs-wall {
+    padding-top: 6rem;
+  }
+
+  .jobs-chest .jobs-wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .chest {
+    max-width: 40rem;
+    margin: 0 0 -5rem auto;
+  }
+
+  .house-art.standing.jobs-worker {
+    display: block;
+    left: calc(var(--gutter) + 8vw);
+    height: clamp(17rem, 24vw, 26rem);
+  }
+
+  .house-art.standing.jobs-worker.jobs-walker {
+    right: calc(var(--gutter) + 6vw);
+    left: auto;
+    height: 20rem;
+  }
+
+  .jobs-tags .jobs-wall {
+    min-height: 51rem;
+  }
+
+  .tag-rail {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 3.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .tag-rail::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: 1.25rem;
+  }
+
+  .tag {
+    flex: 1;
+    padding: 4.5rem 0 0;
+  }
+
+  .tag:nth-child(even) {
+    padding-top: 7.5rem;
+  }
+
+  .tag::before {
+    top: 0.75rem;
+    left: 50%;
+    width: 0;
+    height: 5rem;
+    border-top: 0;
+    border-left: 2.5px solid var(--ink);
+  }
+
+  .tag:nth-child(even)::before {
+    height: 8rem;
+  }
+
+  .tag-card {
+    min-height: 10rem;
+    padding: 2.75rem 1.125rem 1.25rem;
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  }
+
+  .tag-card::before {
+    top: 0.875rem;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* A desk from above */
+.desk {
+  overflow: clip;
+  border-bottom: 2.5px solid var(--ink);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 8.5rem,
+      rgba(20, 32, 43, 0.45) 8.5rem calc(8.5rem + 1.5px)
+    ),
+    var(--slate);
+}
+
+.desk-top {
+  position: relative;
+  padding-block: 4.5rem 10rem;
+}
+
+.desk-pad {
+  position: relative;
+  max-width: 46rem;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 6px 8px 0 rgba(20, 32, 43, 0.16);
+  padding: 3.25rem 1.5rem 2rem;
+  transform: rotate(-0.8deg);
+}
+
+.desk-spiral {
+  position: absolute;
+  inset: -0.875rem 1rem auto;
+  height: 2rem;
+  background: linear-gradient(90deg, var(--ink) 0 5px, transparent 0) 0 0 / 1.5rem 100% repeat-x;
+}
+
+.desk-lines {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--paint-sky);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.desk-lines li {
+  border-bottom: 2px solid var(--paint-sky);
+  padding-block: 1rem;
+}
+
+.house-art.desk-measure,
+.house-art.desk-mug,
+.house-art.desk-pencil {
+  position: absolute;
+  height: auto;
+}
+
+.house-art.desk-measure {
+  bottom: 1.75rem;
+  left: var(--gutter);
+  width: 13rem;
+}
+
+.house-art.desk-mug {
+  right: -1.5rem;
+  bottom: 1.25rem;
+  width: 8.5rem;
+}
+
+.house-art.desk-pencil {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desk-top {
+    padding-block: 6.5rem 7rem;
+  }
+
+  .desk-pad {
+    width: 58%;
+    max-width: 54rem;
+    padding: 4.25rem 3.5rem 3rem;
+  }
+
+  .house-art.desk-mug {
+    top: 3rem;
+    right: calc(var(--gutter) + 1vw);
+    bottom: auto;
+    width: clamp(12rem, 17vw, 19rem);
+  }
+
+  .house-art.desk-measure {
+    right: calc(var(--gutter) + 6vw);
+    bottom: 3.5rem;
+    left: auto;
+    width: clamp(17rem, 23vw, 26rem);
+    rotate: -9deg;
+  }
+
+  .house-art.desk-pencil {
+    top: 44%;
+    right: calc(var(--gutter) + 9vw);
+    display: block;
+    width: clamp(15rem, 21vw, 24rem);
+    rotate: 16deg;
+  }
+}
+
+/* Questions and answers */
+.question-sheet {
+  border: 2.5px solid var(--ink);
+  background: var(--trim);
+  padding: 0.5rem 1.25rem;
+}
+
+.question + .question {
+  border-top: 2px solid var(--ink-line);
+}
+
+.question summary {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary svg {
+  flex: none;
+  transition: rotate 150ms ease-out;
+}
+
+.question[open] summary svg {
+  rotate: 45deg;
+}
+
+.question p {
+  max-width: 58ch;
+  padding-bottom: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .question-sheet {
+    padding: 1rem 2.5rem;
+  }
+}
+
+/* The next two rooms */
+.next-rooms {
+  border-top: 2.5px solid var(--ink);
+}
+
+.next-room {
+  display: block;
+  height: 100%;
+}
+
+.next-rooms li + li {
+  border-top: 2.5px solid var(--ink);
+}
+
+.next-scene {
+  aspect-ratio: 3 / 2;
+}
+
+.next-words {
+  display: block;
+  border-top: 2.5px solid var(--ink);
+  padding: 1.25rem var(--gutter) 1.75rem;
+}
+
+.next-name {
+  display: block;
+  font-family: theme('fontFamily.display');
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-decoration: underline 3px transparent;
+  text-underline-offset: 6px;
+}
+
+.next-room:focus-visible {
+  outline-offset: -6px;
+}
+
+@media (min-width: 640px) {
+  .next-rooms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .next-rooms li + li {
+    border-top: 0;
+    border-left: 2.5px solid var(--ink);
+  }
+}
+
+/* A clipboard, for lists that go with the visitor */
+.clipboard {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--oak-dark);
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 2.25rem 0.75rem 0.75rem;
+}
+
+.clipboard-clip {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  z-index: 1;
+  width: 8rem;
+  height: 2.75rem;
+  translate: -50% 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px 10px 4px 4px;
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      var(--oak-dark) 6px,
+      var(--ink) 6.5px 8.5px,
+      transparent 9px
+    ),
+    var(--steel);
+}
+
+.clipboard-paper {
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+@media (min-width: 1024px) {
+  .clipboard {
+    padding: 2.5rem 1rem 1rem;
+  }
+
+  .clipboard-paper {
+    padding: 1.5rem 1.75rem 1.25rem;
+  }
+}
+
+/* The walk around the house */
+.ground.walk-lawn {
+  margin-top: 13rem;
+}
+
+.standing.walk-van {
+  left: var(--gutter);
+  height: 8.5rem;
+}
+
+.standing.walk-worker {
+  right: calc(var(--gutter) + 0.5rem);
+  height: 9rem;
+}
+
+.standing.walk-cat {
+  right: 14%;
+  height: 6rem;
+}
+
+.walk {
+  position: relative;
+}
+
+.walk-scene {
+  aspect-ratio: 4 / 3;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.walk-text {
+  padding: 2rem var(--gutter) 2rem;
+}
+
+.walk:has(.ground-grass) .walk-text {
+  padding-bottom: 8rem;
+}
+
+.walk-checks {
+  margin-top: 1.25rem;
+}
+
+.walk-check {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1.5px solid var(--ink-line);
+  padding-block: 0.625rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.walk-check input {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  margin: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  background: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.walk-check input:checked::before {
+  content: '';
+  width: 1rem;
+  height: 0.5rem;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.walk-check input:checked {
+  background: var(--tape);
+}
+
+/* A ticked line gets the strip of tape that marks a pick everywhere else. */
+.walk-check span {
+  position: relative;
+  isolation: isolate;
+  padding: 0.3125rem 0.625rem;
+  margin-left: -0.625rem;
+}
+
+.walk-check input:checked + span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tape);
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 2px) 0,
+    calc(100% - 5px) 27%,
+    100% 56%,
+    calc(100% - 4px) 100%,
+    2px 100%,
+    5px 72%,
+    0 44%,
+    5px 22%
+  );
+  rotate: -0.6deg;
+}
+
+.walk-slip {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 20;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 1.5rem);
+  align-items: center;
+  gap: 1rem;
+  margin: -5.25rem auto 0.75rem;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(20, 32, 43, 0.2);
+  padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+}
+
+@media (min-width: 640px) {
+  .walk-scene {
+    aspect-ratio: 16 / 9;
+  }
+
+  .walk-slip {
+    gap: 1.75rem;
+    padding-left: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ground.walk-lawn {
+    margin-top: auto;
+  }
+
+  .walk-board {
+    z-index: 1;
+    align-self: start;
+    margin-bottom: 4rem;
+  }
+
+  .standing.walk-van {
+    left: calc(var(--gutter) + 1vw);
+    height: clamp(12rem, 17.5vw, 19rem);
+  }
+
+  .standing.walk-worker {
+    right: auto;
+    left: calc(var(--gutter) + 41vw);
+    height: clamp(12rem, 17vw, 18rem);
+  }
+
+  .standing.walk-cat {
+    height: 8rem;
+  }
+
+  .walk:not(.walk-above) {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    min-height: clamp(44rem, 54vw, 62rem);
+  }
+
+  .walk.walk-right {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+
+  .walk:not(.walk-above) .walk-scene {
+    aspect-ratio: auto;
+  }
+
+  .walk-left .walk-scene {
+    border-right: 2.5px solid var(--ink);
+  }
+
+  .walk-right .walk-scene {
+    order: 2;
+    border-left: 2.5px solid var(--ink);
+  }
+
+  .walk:not(.walk-above) .walk-words {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .walk:not(.walk-above) .walk-text {
+    flex: 1;
+    align-content: center;
+    padding-block: 3rem 2rem;
+  }
+
+  .walk:not(.walk-above) .band-ground {
+    height: 22%;
+  }
+
+  .walk-above .walk-scene {
+    aspect-ratio: 2 / 1;
+  }
+
+  .walk-above .walk-text {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4rem;
+    padding-block: 4rem;
+  }
+
+  .walk-above:has(.ground-grass) .walk-text {
+    padding-bottom: 9rem;
+  }
+
+  .walk-above .walk-checks {
+    columns: 2;
+    column-gap: 3rem;
+    margin-top: 0;
+  }
+
+  .walk-above .walk-check {
+    break-inside: avoid;
+  }
+
+  .walk-above .band-ground {
+    height: 9rem;
+  }
+}
+
+/* The checklist on paper */
+.print-list {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 1.4cm;
+  }
+
+  body:has(.print-list) #main > :not(.print-list),
+  body:has(.print-list) :has(> #main) > :not(#main) {
+    display: none;
+  }
+
+  body:has(.print-list) {
+    background: #fff;
+  }
+
+  .print-list {
+    display: block;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  .print-title {
+    font-family: theme('fontFamily.display');
+    font-size: 26pt;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .print-areas {
+    columns: 2;
+    column-gap: 1cm;
+    margin-top: 0.5cm;
+  }
+
+  .print-area {
+    break-inside: avoid;
+    margin-bottom: 0.45cm;
+  }
+
+  .print-name {
+    border-bottom: 1.5pt solid #000;
+    font-family: theme('fontFamily.display');
+    font-size: 14pt;
+    font-weight: 700;
+  }
+
+  .print-check {
+    display: flex;
+    gap: 0.25cm;
+    padding-top: 0.14cm;
+  }
+
+  .print-box {
+    display: grid;
+    width: 0.42cm;
+    height: 0.42cm;
+    flex: none;
+    place-items: center;
+    border: 1pt solid #000;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .print-line {
+    height: 0.8cm;
+    border-bottom: 0.75pt solid #777;
   }
 }
