@@ -1,5 +1,5 @@
 import { CurtainWindow, PlainDoor } from './Furnishings';
-import { CaulkGun } from './Tools';
+import { CaulkGun } from '../tools/Tools';
 
 const SEAM = 326;
 

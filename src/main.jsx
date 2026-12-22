@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { findPage, loadPage, prefetchLinks } from './services/pages/PageService';
 import './styles/index.css';
+import './styles/House.css';
+import './styles/Parts.css';
+import './styles/Pages.css';
 
 const root = document.getElementById('root');
 const app = (

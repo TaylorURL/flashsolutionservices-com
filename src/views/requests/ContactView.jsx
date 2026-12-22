@@ -3,7 +3,7 @@ import RequestForm from '../../components/forms/RequestForm';
 import Ground from '../../components/grounds/Ground';
 import Standing from '../../components/grounds/Standing';
 import { Plant } from '../../components/scenes/Furnishings';
-import { PaintCan } from '../../components/scenes/Tools';
+import { PaintCan } from '../../components/tools/Tools';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 const metadata = {

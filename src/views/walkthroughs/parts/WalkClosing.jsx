@@ -1,3 +1,4 @@
+import Clipboard from '../../../components/boards/Clipboard';
 import Cat from '../../../components/figures/Cat';
 import Ground from '../../../components/grounds/Ground';
 import Standing from '../../../components/grounds/Standing';
@@ -23,25 +24,22 @@ export default function WalkClosing() {
             <PrintButton />
           </div>
         </div>
-        <div className="clipboard walk-done">
-          <div aria-hidden="true" className="clipboard-clip" />
-          <div className="clipboard-paper">
-            <h3 className="text-[1.75rem] leading-tight">Your list</h3>
-            {notes.length ? (
-              <ul className="mt-3 text-lg font-semibold">
-                {notes.map((note) => (
-                  <li key={note} className="border-t-2 border-paint-sky py-2.5">
-                    {note}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-3 text-lg">
-                Nothing is ticked yet. Anything you tick on this page is written here.
-              </p>
-            )}
-          </div>
-        </div>
+        <Clipboard>
+          <h3 className="text-[1.75rem] leading-tight">Your list</h3>
+          {notes.length ? (
+            <ul className="mt-3 text-lg font-semibold">
+              {notes.map((note) => (
+                <li key={note} className="border-t-2 border-paint-sky py-2.5">
+                  {note}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-lg">
+              Nothing is ticked yet. Anything you tick on this page is written here.
+            </p>
+          )}
+        </Clipboard>
       </div>
       <Ground className="mt-16">
         <Standing box="-32 -50 54 54" className="walk-cat">

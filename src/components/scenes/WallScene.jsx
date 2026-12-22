@@ -1,6 +1,6 @@
 import { Bookcase, CurtainWindow, Picture, PlainDoor, Sideboard } from './Furnishings';
 import Room from './Room';
-import { PaintCan } from './Tools';
+import { PaintCan } from '../tools/Tools';
 
 function Hole() {
   return (
