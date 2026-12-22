@@ -1,0 +1,54 @@
+import { useState } from 'react';
+import { MoveHorizontal } from 'lucide-react';
+import ServiceScene from './ServiceScene';
+
+const KEY_STEP = 5;
+const KEY_MOVES = {
+  ArrowLeft: -KEY_STEP,
+  ArrowDown: -KEY_STEP,
+  ArrowRight: KEY_STEP,
+  ArrowUp: KEY_STEP,
+};
+
+/** One repair before and after, with a handle to wipe between them. `className` sets its shape. */
+export default function RevealScene({ slug, className = 'aspect-[4/3] w-full' }) {
+  // How much of the width still shows the fault, from the left.
+  const [broken, setBroken] = useState(50);
+
+  const nudge = (event) => {
+    const move = KEY_MOVES[event.key];
+    if (!move) return;
+    event.preventDefault();
+    setBroken(Math.min(100, Math.max(0, Math.round(broken + move))));
+  };
+
+  return (
+    <div className={`reveal ${className}`} style={{ '--broken': `${broken}%` }}>
+      <div className="reveal-layer">
+        <ServiceScene slug={slug} fixed />
+        <span className="reveal-label reveal-label-after">After</span>
+      </div>
+      <div className="reveal-layer reveal-before">
+        <ServiceScene slug={slug} />
+        <span className="reveal-label reveal-label-before">Before</span>
+      </div>
+      <input
+        type="range"
+        className="reveal-range"
+        min="0"
+        max="100"
+        step="0.1"
+        value={broken}
+        aria-label="Slide between before and after"
+        aria-valuetext={`${Math.round(100 - broken)}% fixed`}
+        onChange={(event) => setBroken(Number(event.target.value))}
+        onKeyDown={nudge}
+      />
+      <span className="reveal-line" aria-hidden="true">
+        <span className="reveal-handle">
+          <MoveHorizontal size={28} strokeWidth={2.5} />
+        </span>
+      </span>
+    </div>
+  );
+}

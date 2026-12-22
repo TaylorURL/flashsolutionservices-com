@@ -1,7 +1,12 @@
 import '../../styles/House.css';
 import '../../styles/Scenes.css';
+import AssemblyScene from './AssemblyScene';
+import CabinetScene from './CabinetScene';
+import CaulkScene from './CaulkScene';
 import DoorScene from './DoorScene';
-import Room from './Room';
+import FenceScene from './FenceScene';
+import GutterScene from './GutterScene';
+import MountingScene from './MountingScene';
 import WallScene from './WallScene';
 
 const SCENES = {
@@ -15,17 +20,38 @@ const SCENES = {
     broken: 'A door stuck part open, scraping its frame and the floor',
     repaired: 'The same door shut flush, with a new knob',
   },
-  mounting: { broken: 'A television waiting on the floor', repaired: 'A television on the wall' },
-  cabinets: { broken: 'A cabinet door hanging crooked', repaired: 'Cabinet doors in a line' },
-  caulk: { broken: 'A tub with peeling caulk', repaired: 'A tub with a clean line of caulk' },
-  assembly: { broken: 'A bed still in its box', repaired: 'A bed put together and made' },
-  gutters: { broken: 'A gutter hanging loose', repaired: 'A gutter back in line' },
-  fences: { broken: 'A gate that drags', repaired: 'A gate that latches' },
+  mounting: {
+    Drawing: MountingScene,
+    broken: 'A television leaning on the floor in a tangle of cables, under an empty wall bracket',
+    repaired: 'The same television level on the wall, with a level resting on top',
+  },
+  cabinets: {
+    Drawing: CabinetScene,
+    broken: 'A kitchen cabinet door hanging crooked from one hinge',
+    repaired: 'The same cabinets with all three doors in a straight line',
+  },
+  caulk: {
+    Drawing: CaulkScene,
+    broken: 'A dark gap and peeling caulk where a tub meets the tile',
+    repaired: 'The same tub sealed with a clean white line of caulk',
+  },
+  assembly: {
+    Drawing: AssemblyScene,
+    broken:
+      'A bed still in its open box, with slats, a bag of screws and the headboard leaning on the wall',
+    repaired: 'The same bed put together and made',
+  },
+  gutters: {
+    Drawing: GutterScene,
+    broken: 'A gutter hanging down at one end with water running down the side of the house',
+    repaired: 'The same gutter straight along the roof, its downspout strapped to the wall',
+  },
+  fences: {
+    Drawing: FenceScene,
+    broken: 'A leaning fence post with its gate dragging a groove in the grass',
+    repaired: 'The same post standing straight and the gate latched shut',
+  },
 };
-
-function EmptyRoom() {
-  return <Room paint="f-clay" />;
-}
 
 /**
  * One repair seen close up, before or after. It fills its box at any shape, keeping the middle in view.
@@ -37,7 +63,7 @@ export default function ServiceScene({
   decorative = false,
   className = 'h-full w-full',
 }) {
-  const { Drawing = EmptyRoom, broken, repaired } = SCENES[slug];
+  const { Drawing, broken, repaired } = SCENES[slug];
   const spoken = decorative
     ? { 'aria-hidden': true }
     : { role: 'img', 'aria-label': fixed ? repaired : broken };
