@@ -53,13 +53,19 @@ const SCENES = {
   },
 };
 
+const CROPS = { start: 'xMinYMid slice', center: 'xMidYMid slice', end: 'xMaxYMid slice' };
+
 /**
- * One repair seen close up, before or after. It fills its box at any shape, keeping the middle in view.
+ * One repair seen close up, before or after. It fills its box at any shape.
+ * `wide` always shows the full height, and more of the room or yard appears as the box gets wider than 4 to 3.
+ * `focus` is the side kept in view when the box is narrower than that: `start`, `center` or `end`.
  * `decorative` hides it from screen readers where the words beside it already say the same.
  */
 export default function ServiceScene({
   slug,
   fixed = false,
+  wide = false,
+  focus = 'center',
   decorative = false,
   className = 'h-full w-full',
 }) {
@@ -68,14 +74,14 @@ export default function ServiceScene({
     ? { 'aria-hidden': true }
     : { role: 'img', 'aria-label': fixed ? repaired : broken };
   return (
-    <div className={`scene-frame ${className}`}>
+    <div className={`scene-frame ${wide ? `scene-wide scene-${focus}` : ''} ${className}`}>
       <svg
         className="house-art scene-art"
         viewBox="0 0 800 600"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio={CROPS[focus]}
         {...spoken}
       >
-        <Drawing fixed={fixed} />
+        <Drawing fixed={fixed} wide={wide} />
       </svg>
     </div>
   );

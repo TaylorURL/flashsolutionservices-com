@@ -1,10 +1,13 @@
-const SIDING = Array.from({ length: 13 }, (_, index) => `M112 ${206 + index * 28}H800`).join('');
+import { PlainDoor } from './Furnishings';
+import { Cloud, Fence, Shrub, Tree } from './Yard';
+
+const SIDING = Array.from({ length: 13 }, (_, index) => `M112 ${206 + index * 28}H1600`).join('');
 
 const SHINGLES = [18, 46, 74, 102]
   .map(
     (y, row) =>
-      `M0 ${y}H800` +
-      Array.from({ length: 15 }, (_, index) => `M${index * 56 + (row % 2) * 28} ${y}v28`).join('')
+      `M0 ${y}H1600` +
+      Array.from({ length: 29 }, (_, index) => `M${index * 56 + (row % 2) * 28} ${y}v28`).join('')
   )
   .join('');
 
@@ -24,26 +27,10 @@ function Gutter({ from, to }) {
   );
 }
 
-function Shrub({ x, scale = 1 }) {
-  return (
-    <g transform={`translate(${x} 566) scale(${scale})`}>
-      <path className="shade bare" d="M-84 0H104L84 12H-80Z" />
-      <path
-        className="f-leaf"
-        d="M-78 2Q-108 -30 -70 -52Q-72 -92 -30 -90Q0 -118 30 -90Q72 -94 70 -54Q108 -34 78 2Z"
-      />
-      <path
-        className="leaf-line"
-        d="M-52 -30Q-40 -44 -26 -34M-20 -66Q-6 -80 8 -68M26 -40Q40 -54 54 -42M-10 -18Q4 -30 18 -20"
-      />
-    </g>
-  );
-}
-
 function Wall() {
   return (
     <g>
-      <path className="f-sky bare" d="M0 0H800V600H0Z" />
+      <path className="f-sky bare" d="M-800 0H1600V600H-800Z" />
       <path
         className="f-trim bare"
         opacity="0.8"
@@ -53,19 +40,19 @@ function Wall() {
         className="f-leaf thin"
         d="M-10 566V430Q8 392 40 408Q66 380 88 420Q108 440 100 480V566Z"
       />
-      <path className="f-linen" d="M96 130H806V566H96Z" />
+      <path className="f-linen" d="M96 130H1606V566H96Z" />
       <path className="seam" d={SIDING} />
-      <path className="shade bare" d="M96 178H800V214H96Z" />
+      <path className="shade bare" d="M96 178H1600V214H96Z" />
       <path className="f-trim" d="M84 170H114V566H84Z" />
-      <path className="f-stone" d="M84 540H806V566H84Z" />
-      <path className="f-lawn bare" d="M0 562H800V600H0Z" />
-      <path d="M0 562H800" />
-      <path className="f-slate bare" d="M52 0H800V130H18Z" />
+      <path className="f-stone" d="M84 540H1606V566H84Z" />
+      <path className="f-lawn bare" d="M-800 562H1600V600H-800Z" />
+      <path d="M-800 562H1600" />
+      <path className="f-slate bare" d="M52 0H1600V130H18Z" />
       <path className="seam-light" d={SHINGLES} />
       <path d="M56 -6L18 130" />
       <path className="bare f-sky" d="M0 0H54L17 130H0Z" />
-      <path className="f-trim" d="M18 126H806V172H18Z" />
-      <path className="seam" d="M22 162H800" />
+      <path className="f-trim" d="M18 126H1606V172H18Z" />
+      <path className="seam" d="M22 162H1600" />
     </g>
   );
 }
@@ -96,6 +83,35 @@ function Window() {
   );
 }
 
+const SIDE_PICKETS = Array.from({ length: 20 }, (_, index) => index * 52 - 1034);
+
+/** The neighbor's yard past the corner of the house. */
+function SideYard() {
+  return (
+    <g>
+      <Cloud x={-340} y={96} />
+      <Cloud x={-640} y={160} />
+      <Tree x={-166} y={562} />
+      <Shrub x={-520} y={562} scale={1.5} />
+      <g transform="translate(0 181) scale(0.75)">
+        <Fence from={-1080} to={6} pickets={SIDE_PICKETS} />
+      </g>
+    </g>
+  );
+}
+
+function FrontDoor() {
+  return (
+    <g>
+      <path className="shade bare" d="M784 212H1008V556H784Z" />
+      <PlainDoor x={892} top={204} floor={540} paint="f-rust" />
+      <path className="f-stone" d="M776 540H1008V560H776ZM756 560H1028V582H756Z" />
+      <path className="f-slate-dark" d="M1016 270H1040V276L1036 312H1020L1016 276Z" />
+      <path className="f-lamp thin" d="M1021 280H1035L1032 306H1024Z" />
+    </g>
+  );
+}
+
 function StraightGutter() {
   return (
     <g>
@@ -107,10 +123,10 @@ function StraightGutter() {
       <circle className="f-ink bare" cx="166" cy="306" r="2.6" />
       <circle className="f-ink bare" cx="126" cy="452" r="2.6" />
       <circle className="f-ink bare" cx="166" cy="452" r="2.6" />
-      <Gutter from={12} to={812} />
+      <Gutter from={12} to={1612} />
       <path
         className="f-steel thin"
-        d="M200 138H212V158H200ZM400 138H412V158H400ZM600 138H612V158H600Z"
+        d="M200 138H212V158H200ZM400 138H412V158H400ZM600 138H612V158H600ZM800 138H812V158H800ZM1000 138H1012V158H1000Z"
       />
     </g>
   );
@@ -120,13 +136,13 @@ function Ladder() {
   const rungs = Array.from({ length: 9 }, (_, index) => {
     const y = 176 + index * 44;
     const lean = (y - 120) * 0.05;
-    return `M${(686 - lean).toFixed(0)} ${y}h72v11h-72Z`;
+    return `M${(231 - lean).toFixed(0)} ${y}h72v11h-72Z`;
   }).join('');
   return (
     <g>
-      <path className="shade bare" d="M650 578H770L784 568H664Z" />
+      <path className="shade bare" d="M195 578H315L329 568H209Z" />
       <path className="f-lamp thin" d={rungs} />
-      <path className="f-lamp" d="M680 112H694L672 578H658ZM750 112H764L742 578H728Z" />
+      <path className="f-lamp" d="M225 112H239L217 578H203ZM295 112H309L287 578H273Z" />
     </g>
   );
 }
@@ -168,7 +184,7 @@ function LooseGutter() {
       </g>
       <path className="f-steel thin" d="M118 306L142 300L146 311L122 318Z" />
 
-      <Gutter from={560} to={812} />
+      <Gutter from={560} to={1612} />
       <g transform="rotate(-14 562 146)">
         <path
           className="f-leaf thin"
@@ -193,21 +209,30 @@ function LooseGutter() {
   );
 }
 
-export default function GutterScene({ fixed }) {
+export default function GutterScene({ fixed, wide }) {
   return (
     <>
       <Wall />
+      {wide && (
+        <>
+          <SideYard />
+          <FrontDoor />
+          <g transform="translate(760 0)">
+            <Window />
+          </g>
+          <Shrub x={1240} />
+        </>
+      )}
       <Window />
       <Shrub x={470} scale={0.9} />
+      <Shrub x={640} />
       {fixed ? (
         <>
           <StraightGutter />
-          <Shrub x={290} scale={0.8} />
           <Ladder />
         </>
       ) : (
         <>
-          <Shrub x={640} />
           <LooseGutter />
         </>
       )}

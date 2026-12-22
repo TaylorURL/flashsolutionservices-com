@@ -65,9 +65,9 @@ export function Screwdriver({ x, y, turn = 0 }) {
 }
 
 /** A caulk gun lying on its side with its tip to the left, placed by the middle of its tube. */
-export function CaulkGun({ x, y, turn = 0 }) {
+export function CaulkGun({ x, y }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+    <g transform={`translate(${x} ${y})`}>
       <path className="f-steel thin" d="M70 -4H176V4H70ZM172 -4V-24H180V4H172Z" />
       <path className="f-trim" d="M-98 -9L-146 -3.5V3.5L-98 9Z" />
       <path className="f-trim" d="M-98 -17H70V17H-98Z" />
