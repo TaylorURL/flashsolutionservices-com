@@ -1,0 +1,313 @@
+.paint-clay {
+  background-color: var(--paint-clay);
+}
+.paint-mint {
+  background-color: var(--paint-mint);
+}
+.paint-butter {
+  background-color: var(--paint-butter);
+}
+.paint-sage {
+  background-color: var(--paint-sage);
+}
+.paint-sky {
+  background-color: var(--paint-sky);
+}
+.paint-grass {
+  background-color: var(--paint-grass);
+}
+
+/* The baseboard takes the top third of a floor, so the two keep their proportion at any height. */
+.ground {
+  --board: 34%;
+  --seam: rgba(20, 32, 43, 0.3);
+  position: relative;
+  height: 7.5rem;
+  border-top: 2.5px solid var(--ink);
+}
+
+.ground-wood,
+.ground-tile {
+  background:
+    linear-gradient(var(--ink) 0 0) 0 var(--board) / 100% 2.5px no-repeat,
+    linear-gradient(var(--seam) 0 0) 0 6% / 100% 1.5px no-repeat,
+    linear-gradient(var(--trim) 0 0) 0 0 / 100% var(--board) no-repeat,
+    var(--floor);
+}
+
+.ground-wood {
+  --floor:
+    repeating-linear-gradient(90deg, transparent 0 5.5rem, var(--seam) 5.5rem calc(5.5rem + 1.5px)),
+    var(--oak);
+}
+
+.ground-tile {
+  --floor: conic-gradient(var(--check) 25%, var(--trim) 0 50%, var(--check) 0 75%, var(--trim) 0) 0
+    100% / 5rem 5rem;
+}
+
+.ground-grass {
+  height: 5rem;
+  border-top: 0;
+  background: var(--lawn);
+}
+
+.ground-grass::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 2.5px solid var(--ink);
+}
+
+.house-art.ground-fence {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  height: 88px;
+}
+
+.house-art.standing {
+  position: absolute;
+  bottom: 28%;
+  width: auto;
+  stroke-width: 1.4;
+}
+
+.house-art.standing .thin {
+  stroke-width: 0.9;
+}
+
+.house-art.standing .bare {
+  stroke: none;
+}
+
+.pick-blank::before {
+  background-color: #fff;
+}
+
+/* An outline that follows the torn ends, which a border cannot. */
+.pick-blank {
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink))
+    drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink));
+}
+
+.pick-blank:hover::before {
+  background-color: var(--tape);
+}
+
+/* The tool wall */
+.pegboard {
+  border: 2.5px solid var(--ink);
+  background:
+    radial-gradient(circle, var(--oak-dark) 2px, transparent 2.6px) 0 0 / 1.375rem 1.375rem,
+    var(--lumber);
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 1.75rem 1rem 1.5rem;
+}
+
+.house-art.peg-art {
+  width: auto;
+  height: clamp(6.5rem, 11vw, 10.5rem);
+}
+
+.peg-hook {
+  stroke: var(--slate-dark);
+  stroke-width: 5;
+}
+
+.peg-swing {
+  transform-origin: 60px 0;
+  transition: transform 180ms ease-out;
+}
+
+.peg-tool > span {
+  background: var(--lumber);
+  padding-inline: 0.375rem;
+}
+
+@media (hover: hover) {
+  .peg-tool:hover .peg-swing {
+    transform: rotate(5deg);
+  }
+}
+
+.standing.services-worker {
+  left: 50%;
+  height: 10rem;
+  translate: -50% 0;
+}
+
+.standing.services-cat {
+  right: 12%;
+  height: 5.5rem;
+}
+
+/* One service as a room */
+.band {
+  position: relative;
+  border-top: 2.5px solid var(--ink);
+}
+
+.band-scene {
+  aspect-ratio: 4 / 3;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.band-words {
+  position: relative;
+}
+
+.band-sheet {
+  padding: 2rem var(--gutter) 2.25rem;
+}
+
+.band-ground.ground-grass {
+  margin-top: 5.25rem;
+}
+
+.band-wide .band-words {
+  padding: 0 var(--gutter) 2.5rem;
+}
+
+.band-wide .band-sheet {
+  position: relative;
+  margin-top: -2.25rem;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  padding: 1.75rem 1.5rem 2rem;
+}
+
+@media (max-width: 1023px) {
+  .band-wide .band-ground {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .band-scene {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ground {
+    height: 9rem;
+  }
+
+  .ground-grass {
+    height: 6rem;
+  }
+
+  .standing.services-worker {
+    left: calc(var(--gutter) + 5vw);
+    height: clamp(17rem, 25vw, 26rem);
+    translate: none;
+  }
+
+  .standing.services-cat {
+    height: 7rem;
+  }
+
+  .band {
+    min-height: clamp(42rem, 52vw, 60rem);
+  }
+
+  .band:not(.band-wide) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .band-scene {
+    aspect-ratio: auto;
+    border-bottom: 0;
+  }
+
+  .band-left:not(.band-wide) .band-scene {
+    border-right: 2.5px solid var(--ink);
+  }
+
+  .band-right:not(.band-wide) .band-scene {
+    order: 2;
+    border-left: 2.5px solid var(--ink);
+  }
+
+  .band-words {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .band-sheet {
+    flex: 1;
+    align-content: center;
+    padding: 3.5rem var(--gutter);
+  }
+
+  /* The scenes hold their wall and floor at this share of the height, so the room runs on behind the words. */
+  .band-ground {
+    flex: none;
+    height: 28.6%;
+  }
+
+  .band-ground.ground-grass {
+    height: 14%;
+    margin-top: 5.5rem;
+  }
+
+  .band-wide .band-scene {
+    position: absolute;
+    inset-block: 0;
+    width: 70%;
+  }
+
+  .band-wide.band-left .band-scene {
+    left: 0;
+    border-right: 2.5px solid var(--ink);
+  }
+
+  .band-wide.band-right .band-scene {
+    right: 0;
+    border-left: 2.5px solid var(--ink);
+  }
+
+  /* Beside its scene the lawn is under the fence, so the wall above it is sky. */
+  .band-wide.paint-grass {
+    background-color: var(--paint-sky);
+  }
+
+  .band-wide .band-words {
+    position: static;
+    min-height: inherit;
+    justify-content: center;
+    padding: 3rem var(--gutter);
+  }
+
+  .band-wide.band-left .band-words {
+    align-items: flex-end;
+  }
+
+  .band-wide.band-right .band-words {
+    align-items: flex-start;
+  }
+
+  .band-wide .band-sheet {
+    z-index: 1;
+    flex: none;
+    width: clamp(23rem, 31vw, 34rem);
+    margin: 0;
+    padding: 2.25rem 2.25rem 2.5rem;
+  }
+
+  .band-wide .band-ground {
+    position: absolute;
+    bottom: 0;
+    width: 30%;
+  }
+
+  .band-wide.band-left .band-ground {
+    right: 0;
+  }
+
+  .band-wide.band-right .band-ground {
+    left: 0;
+  }
+}

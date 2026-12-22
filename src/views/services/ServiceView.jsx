@@ -4,7 +4,7 @@ import { company } from '../../constants/companies/CompanyConstants';
 import { findService, servicePath, services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import NotFoundView from '../errors/NotFoundView';
-import ServiceSection from './parts/ServiceSection';
+import ServiceBand from './parts/ServiceBand';
 
 const metadata = Object.fromEntries(
   services.map(({ slug, name, summary, jobs }) => [
@@ -21,7 +21,7 @@ function ServicePage({ service }) {
   useSEO(metadata[service.slug]);
   return (
     <div className="page section">
-      <ServiceSection service={service} />
+      <ServiceBand service={service} />
       <RequestLink />
     </div>
   );
