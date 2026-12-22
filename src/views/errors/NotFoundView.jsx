@@ -30,12 +30,12 @@ export default function NotFoundView() {
         </div>
       </div>
       {/* The patch of cleaner paint a picture leaves behind, with its nail. */}
-      <div className="relative mt-14 flex aspect-[4/3] max-w-md items-center justify-center bg-white lg:mt-0 lg:aspect-[4/5] lg:max-w-none">
+      <div className="relative mt-14 flex aspect-[4/3] max-w-md items-center justify-center bg-white lg:mt-0 lg:aspect-square lg:max-w-none">
         <span
           aria-hidden="true"
           className="absolute left-1/2 top-8 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-ink"
         />
-        <TapeStrip tilt={-5}>Page missing</TapeStrip>
+        <TapeStrip tilt={-5} className="font-display text-3xl font-extrabold lg:text-5xl">Page missing</TapeStrip>
       </div>
     </div>
   );
