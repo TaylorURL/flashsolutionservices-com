@@ -11,7 +11,7 @@ export default function Wordmark({ className = '' }) {
       <svg viewBox="0 0 32 40" aria-hidden="true" className="h-[1.6em] w-auto text-tape">
         <path
           fill="currentColor"
-          d="M12.6 1.6 15 3l2.4-1.8L19.8 3l2.5-1.7L24.6 3l2.5-1.5L20.6 15H29L15.2 35.2l-1-.4-.6 2.3-1.5-.8-1.7 2.2L14.2 22H4.6z"
+          d="M12.6 1.6 15 3l2.4-1.8L19.8 3l2.5-1.7L24.6 3l2.5-1.5L20.6 15H29L16.8 32.8l-1.3 2.4-1.5-1.5-1.1 2.8-1.2-1.6-1.4 2.2L14.2 22H4.6z"
         />
       </svg>
       <span className="flex flex-col leading-none">
