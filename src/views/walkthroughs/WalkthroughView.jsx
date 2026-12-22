@@ -1,6 +1,10 @@
 import { areas } from '../../constants/walkthroughs/WalkthroughConstants';
-import { useJobList } from '../../hooks/requests/useJobList';
 import { useSEO } from '../../hooks/seo/useSEO';
+import PrintList from './parts/PrintList';
+import WalkArea from './parts/WalkArea';
+import WalkClosing from './parts/WalkClosing';
+import WalkOpening from './parts/WalkOpening';
+import WalkSlip from './parts/WalkSlip';
 
 const metadata = {
   title: 'Walk Your House | Flash Solution Services',
@@ -11,25 +15,18 @@ const metadata = {
 
 export default function WalkthroughView() {
   useSEO(metadata);
-  const { hasNote, toggleNote } = useJobList();
+
   return (
-    <div className="page section">
-      <h1>Walk your house</h1>
-      {areas.map(({ slug, name, checks }) => (
-        <fieldset key={slug}>
-          <legend>{name}</legend>
-          {checks.map(({ text, service }) => (
-            <label key={text} className="block">
-              <input
-                type="checkbox"
-                checked={hasNote(text)}
-                onChange={() => toggleNote(text, service)}
-              />
-              {text}
-            </label>
-          ))}
-        </fieldset>
-      ))}
-    </div>
+    <>
+      <WalkOpening />
+      <div>
+        {areas.map((area) => (
+          <WalkArea key={area.slug} area={area} />
+        ))}
+        <WalkSlip />
+      </div>
+      <WalkClosing />
+      <PrintList />
+    </>
   );
 }

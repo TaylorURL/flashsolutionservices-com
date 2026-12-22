@@ -1,11 +1,18 @@
 /**
  * The walk around the house, area by area. A ticked check goes into the visitor's request as it is written here,
  * so each one names its own place. `service` is the slug of the service that fixes it.
+ *
+ * `scene` is the service whose picture the area shows, or 'garage' for the garage's own, `paint` its wall and `ground` its floor. `side` stands the
+ * picture to the left or right of the checks, or above them.
  */
 export const areas = [
   {
     slug: 'front-door',
     name: 'Front door',
+    scene: 'doors',
+    paint: 'butter',
+    side: 'left',
+    ground: 'wood',
     checks: [
       { text: 'Front door sticks or rubs on the frame', service: 'doors' },
       { text: 'Front door lock is stiff or the key catches', service: 'doors' },
@@ -18,6 +25,10 @@ export const areas = [
   {
     slug: 'kitchen',
     name: 'Kitchen',
+    scene: 'cabinets',
+    paint: 'clay',
+    side: 'right',
+    ground: 'tile',
     checks: [
       { text: 'Kitchen cabinet door hangs crooked', service: 'cabinets' },
       { text: 'Kitchen cabinet door will not stay shut', service: 'cabinets' },
@@ -30,6 +41,10 @@ export const areas = [
   {
     slug: 'bathroom',
     name: 'Bathroom',
+    scene: 'caulk',
+    paint: 'mint',
+    side: 'above',
+    ground: 'tile',
     checks: [
       { text: 'Caulk around the tub or shower is cracked or dark', service: 'caulk' },
       { text: 'Grout is missing between bathroom tiles', service: 'caulk' },
@@ -42,6 +57,10 @@ export const areas = [
   {
     slug: 'living-room',
     name: 'Living room',
+    scene: 'walls',
+    paint: 'sage',
+    side: 'left',
+    ground: 'wood',
     checks: [
       { text: 'Hole or dent in the living room wall', service: 'walls' },
       { text: 'Crack in the living room wall or ceiling', service: 'walls' },
@@ -54,6 +73,10 @@ export const areas = [
   {
     slug: 'bedrooms',
     name: 'Bedrooms',
+    scene: 'assembly',
+    paint: 'clay',
+    side: 'right',
+    ground: 'wood',
     checks: [
       { text: 'Bedroom door rubs or will not latch', service: 'doors' },
       { text: 'Bed or dresser is still in the box', service: 'assembly' },
@@ -66,6 +89,10 @@ export const areas = [
   {
     slug: 'garage',
     name: 'Garage',
+    scene: 'garage',
+    paint: 'butter',
+    side: 'left',
+    ground: 'stone',
     checks: [
       { text: 'Garage needs shelves on the wall', service: 'mounting' },
       { text: 'Garage storage unit is still in the box', service: 'assembly' },
@@ -77,6 +104,10 @@ export const areas = [
   {
     slug: 'yard',
     name: 'Yard',
+    scene: 'fences',
+    paint: 'sky',
+    side: 'above',
+    ground: 'grass',
     checks: [
       { text: 'Gate drags or will not latch', service: 'fences' },
       { text: 'Fence post leans', service: 'fences' },

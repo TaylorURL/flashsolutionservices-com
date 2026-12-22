@@ -15,7 +15,7 @@ export default function PickTape({ slug, describedBy, className = '' }) {
       tilt={picked ? -2 : 0}
       aria-describedby={describedBy}
       onClick={() => toggle(slug)}
-      className={`min-h-[3.25rem] px-5 text-lg ${picked ? '' : 'pick-blank'} ${className}`}
+      className={`min-h-[3.25rem] text-lg ${picked ? '' : 'pick-blank'} ${className}`}
     >
       <span className="flex items-center gap-2">
         <Icon size={iconSize.text} strokeWidth={2.5} aria-hidden="true" />
