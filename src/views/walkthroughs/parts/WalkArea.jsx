@@ -1,3 +1,4 @@
+import CheckBox from '../../../components/forms/CheckBox';
 import Ground from '../../../components/grounds/Ground';
 import ServiceScene from '../../../components/scenes/ServiceScene';
 import { useJobList } from '../../../hooks/requests/useJobList';
@@ -29,12 +30,7 @@ export default function WalkArea({ area: { slug, name, scene, paint, side, groun
           <div role="group" aria-labelledby={`${slug}-name`} className="walk-checks">
             {checks.map(({ text, service }) => (
               <label key={text} className="walk-check">
-                <input
-                  type="checkbox"
-                  className="check-box"
-                  checked={hasNote(text)}
-                  onChange={() => toggleNote(text, service)}
-                />
+                <CheckBox checked={hasNote(text)} onChange={() => toggleNote(text, service)} />
                 <span>{text}</span>
               </label>
             ))}

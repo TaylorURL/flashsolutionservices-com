@@ -1,6 +1,7 @@
 import { services } from '../../constants/services/ServiceConstants';
 import { useJobList } from '../../hooks/requests/useJobList';
 import ServiceScene from '../scenes/ServiceScene';
+import CheckBox from './CheckBox';
 
 /** Every service as a checkbox with its picture, sharing one list with the rest of the site. */
 export default function JobChoices() {
@@ -20,13 +21,11 @@ export default function JobChoices() {
               className="aspect-[4/3] border-b-2 border-ink"
             />
             <span className="job-choice-name">
-              <input
-                type="checkbox"
+              <CheckBox
                 name="jobs"
                 value={slug}
                 checked={isPicked(slug)}
                 onChange={() => toggle(slug)}
-                className="check-box"
               />
               {name}
             </span>

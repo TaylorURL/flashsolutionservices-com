@@ -65,9 +65,9 @@ export function Screwdriver({ x, y, turn = 0 }) {
 }
 
 /** A caulk gun lying on its side with its tip to the left, placed by the middle of its tube. */
-export function CaulkGun({ x, y, turn = 0 }) {
+export function CaulkGun({ x, y }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+    <g transform={`translate(${x} ${y})`}>
       <path className="f-steel thin" d="M70 -4H176V4H70ZM172 -4V-24H180V4H172Z" />
       <path className="f-trim" d="M-98 -9L-146 -3.5V3.5L-98 9Z" />
       <path className="f-trim" d="M-98 -17H70V17H-98Z" />
@@ -95,6 +95,44 @@ export function Toolbox({ x, y }) {
       <path className="f-steel" d="M-46 -68H-26V-44H-46ZM26 -68H46V-44H26Z" />
       <path className="shade bare" d="M-71 -20H71V-1H-71Z" />
       <path className="seam-light" d="M-60 -48V-28M-46 -80H46" />
+    </g>
+  );
+}
+
+/** A hammer hanging head up, placed by the middle of its head's top. */
+export function Hammer({ x, y, turn = 0 }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+      <path className="f-oak" d="M-8 28H8L12 156Q0 164 -12 156Z" />
+      <path className="f-steel" d="M-28 0H18Q36 0 44 18L38 22Q28 14 18 18V28H-18V22H-28Z" />
+      <path className="seam" d="M-3 46L-5 146M4 46L6 146" />
+    </g>
+  );
+}
+
+/** A tape measure with a little of its tape pulled out to the right, placed by the middle of its case's base. */
+export function TapeMeasure({ x, y }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path className="shade bare" d="M-38 0H106L92 9H-30Z" />
+      <path className="f-lamp" d="M40 -10H94V0H40Z" />
+      <path className="thin" d="M50 -10v5M60 -10v5M70 -10v5M80 -10v5" />
+      <path className="f-rust" d="M-42 0V-64Q-42 -80 -26 -80H16Q40 -80 40 -56V0Z" />
+      <circle className="f-slate-dark" cx="-2" cy="-40" r="24" />
+      <circle className="f-steel thin" cx="-2" cy="-40" r="15" />
+      <path className="f-steel" d="M92 -14H100V4H92Z" />
+    </g>
+  );
+}
+
+/** A taped cardboard box, placed by its bottom left corner. */
+export function Carton({ x, y, width, height }) {
+  const middle = width / 2 - 9;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path className="f-card" d={`M0 0H${width}V${-height}H0Z`} />
+      <path className="f-card-tape thin" d={`M${middle} ${-height}h18v26h-18Z`} />
+      <path className="thin" d="M12 -14h22M12 -22h14" />
     </g>
   );
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Clipboard from '../../../components/boards/Clipboard';
 import Van from '../../../components/figures/Van';
 import Worker from '../../../components/figures/Worker';
 import Ground from '../../../components/grounds/Ground';
@@ -11,26 +12,27 @@ import PrintButton from './PrintButton';
 function AreaBoard() {
   const { hasNote } = useJobList();
   return (
-    <nav aria-label="Areas of the house" className="clipboard walk-board">
-      <div aria-hidden="true" className="clipboard-clip" />
-      <ul className="clipboard-paper">
-        {areas.map(({ slug, name, checks }) => {
-          const ticked = checks.filter((check) => hasNote(check.text)).length;
-          return (
-            <li key={slug} className="border-b-2 border-paint-sky last:border-b-0">
-              <Link
-                to={`#${slug}`}
-                className="flex min-h-[3.25rem] items-center justify-between gap-4 font-display text-[1.375rem] font-bold leading-tight text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-current lg:min-h-[3.75rem] lg:text-[1.625rem]"
-              >
-                {name}
-                <span className="whitespace-nowrap font-sans text-base font-semibold">
-                  {ticked ? `${ticked} ticked` : `${checks.length} checks`}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label="Areas of the house" className="walk-board">
+      <Clipboard>
+        <ul>
+          {areas.map(({ slug, name, checks }) => {
+            const ticked = checks.filter((check) => hasNote(check.text)).length;
+            return (
+              <li key={slug} className="border-b-2 border-paint-sky last:border-b-0">
+                <Link
+                  to={`#${slug}`}
+                  className="flex min-h-[3.25rem] items-center justify-between gap-4 font-display text-[1.375rem] font-bold leading-tight text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-current lg:min-h-[3.75rem] lg:text-[1.625rem]"
+                >
+                  {name}
+                  <span className="whitespace-nowrap font-sans text-base font-semibold">
+                    {ticked ? `${ticked} ticked` : `${checks.length} checks`}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Clipboard>
     </nav>
   );
 }

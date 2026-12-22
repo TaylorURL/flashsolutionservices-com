@@ -24,7 +24,7 @@ function Words({ service: { slug, name, summary, jobs } }) {
         <PickTape slug={slug} describedBy={`${slug}-name`} />
         <Link
           to={servicePath(slug)}
-          aria-label={`More about ${name.toLowerCase()}`}
+          aria-describedby={`${slug}-name`}
           className="inline-flex min-h-control items-center font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
         >
           See the whole job

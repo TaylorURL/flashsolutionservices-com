@@ -1,7 +1,7 @@
 import Worker from '../../../components/figures/Worker';
 import Ground from '../../../components/grounds/Ground';
 import Standing from '../../../components/grounds/Standing';
-import { CaulkGun, Drill, Level, PaintCan, Screwdriver } from '../../../components/scenes/Tools';
+import { Drill, Level, PaintCan, Screwdriver } from '../../../components/tools/Tools';
 
 // What lies on the tool chest: the tools of the work at hand.
 const TOOLS = {
@@ -29,7 +29,6 @@ const TOOLS = {
       <Drill x={330} y={118} />
     </>
   ),
-  caulk: <CaulkGun x={230} y={90} />,
 };
 
 function ToolChest({ slug, jobs }) {

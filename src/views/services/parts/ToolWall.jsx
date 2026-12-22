@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Pegboard from '../../../components/boards/Pegboard';
 import { services } from '../../../constants/services/ServiceConstants';
 
 const TOOLS = {
@@ -81,25 +82,27 @@ const TOOLS = {
 /** Eight tools on a pegboard, one a service. Each leads to its service further down the page. */
 export default function ToolWall({ className = '' }) {
   return (
-    <nav aria-label="Services on this page" className={`pegboard ${className}`}>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-y-8">
-        {services.map(({ slug, name }) => (
-          <li key={slug}>
-            <Link
-              to={`#${slug}`}
-              className="peg-tool group flex h-full flex-col items-center text-center font-semibold leading-tight text-ink"
-            >
-              <svg className="house-art peg-art" viewBox="0 -14 120 158" aria-hidden="true">
-                <path className="peg-hook" d="M60 -10V2" />
-                <g className="peg-swing">{TOOLS[slug]}</g>
-              </svg>
-              <span className="mt-3 underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current">
-                {name}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <nav aria-label="Services on this page" className={className}>
+      <Pegboard framed>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-y-8">
+          {services.map(({ slug, name }) => (
+            <li key={slug}>
+              <Link
+                to={`#${slug}`}
+                className="peg-tool group flex h-full flex-col items-center text-center font-semibold leading-tight text-ink"
+              >
+                <svg className="house-art peg-art" viewBox="0 -14 120 158" aria-hidden="true">
+                  <path className="peg-hook" d="M60 -10V2" />
+                  <g className="peg-swing">{TOOLS[slug]}</g>
+                </svg>
+                <span className="mt-3 underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current">
+                  {name}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Pegboard>
     </nav>
   );
 }

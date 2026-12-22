@@ -1,4 +1,4 @@
-import { Screwdriver } from './Tools';
+import { Screwdriver } from '../tools/Tools';
 
 const COUNTER = 462;
 

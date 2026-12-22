@@ -1,15 +1,4 @@
-import { Drill, PaintCan } from '../../../components/scenes/Tools';
-
-function Box({ x, y, width, height }) {
-  const middle = width / 2 - 9;
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path className="f-card" d={`M0 0H${width}V${-height}H0Z`} />
-      <path className="f-card-tape thin" d={`M${middle} ${-height}h18v26h-18Z`} />
-      <path className="thin" d={`M12 -14h22M12 -22h14`} />
-    </g>
-  );
-}
+import { Carton, Drill, PaintCan } from '../../../components/tools/Tools';
 
 function Shelf({ y }) {
   return (
@@ -29,9 +18,9 @@ function Pile() {
     <>
       <path className="shade bare" d="M452 560H800V574H440Z" />
       <path className="f-oak" d="M470 556L742 300L754 312L486 566Z" />
-      <Box x={600} y={562} width={150} height={92} />
-      <Box x={622} y={470} width={110} height={70} />
-      <Box x={470} y={566} width={118} height={74} />
+      <Carton x={600} y={562} width={150} height={92} />
+      <Carton x={622} y={470} width={110} height={70} />
+      <Carton x={470} y={566} width={118} height={74} />
       <PaintCan x={530} y={490} paint="f-rust" />
     </>
   );
@@ -42,12 +31,12 @@ function Stocked() {
     <>
       <Shelf y={206} />
       <Shelf y={346} />
-      <Box x={490} y={206} width={104} height={74} />
-      <Box x={612} y={206} width={140} height={54} />
+      <Carton x={490} y={206} width={104} height={74} />
+      <Carton x={612} y={206} width={140} height={54} />
       <PaintCan x={540} y={342} paint="f-rust" />
       <Drill x={664} y={346} />
       <path className="shade bare" d="M560 562H760V574H550Z" />
-      <Box x={570} y={564} width={150} height={92} />
+      <Carton x={570} y={564} width={150} height={92} />
     </>
   );
 }

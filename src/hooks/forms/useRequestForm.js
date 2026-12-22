@@ -71,7 +71,10 @@ export function useRequestForm() {
     if (notesWritten.current || !notes.length) return;
     notesWritten.current = true;
     const { details } = form.current.elements;
-    details.value = [...notes, details.value].filter(Boolean).join('\n');
+    // The browser can put back what was in the box, notes included.
+    const lines = details.value.split('\n').map((line) => line.trim());
+    const missing = notes.filter((note) => !lines.includes(note));
+    details.value = [...missing, details.value].filter(Boolean).join('\n');
     setTyped(read(form.current));
   }, [notes]);
 

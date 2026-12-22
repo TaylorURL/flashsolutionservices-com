@@ -1,6 +1,6 @@
 import { Picture, Sideboard } from './Furnishings';
 import Room from './Room';
-import { PaintCan } from './Tools';
+import { PaintCan } from '../tools/Tools';
 
 function Hole() {
   return (

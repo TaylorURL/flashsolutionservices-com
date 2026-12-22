@@ -2,7 +2,7 @@ import Cat from '../figures/Cat';
 import Worker from '../figures/Worker';
 import { Picture, Sideboard } from './Furnishings';
 import Room from './Room';
-import { Toolbox } from './Tools';
+import { Toolbox } from '../tools/Tools';
 
 const FLOOR = 486;
 
