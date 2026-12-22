@@ -1,62 +1,42 @@
-# Ironside Developments site
+# Flash Solution Services site
 
-## Content
+## Facts
 
-- Business facts, services, projects, reviews and the FAQ live in `src/constants/<domain>/`. Change them there, never in a view.
-- State only what the company publishes. Leave an unknown fact out: anything on the page is read as the company's word.
-- Quote reviews word for word, first names only, and mark a cut with an ellipsis. When `rating` changes, change the date in its comment.
-- Name a place or a customer in a photo caption only when the company does.
+- Keep every business fact in `src/constants/companies/CompanyConstants.js` and every service in `src/constants/services/ServiceConstants.js`. Never write one into a view.
+- Leave a fact out until the client gives it: anything on the page is read as the company's word. No place, price, hours, review, license, insurance or response time is known.
+- `phone` and `email` are empty until the client gives them. Test for them before rendering a link.
+  - Setting `phone` adds it to the phone menu, the footer, the contact page and the structured data.
+  - Setting `email` adds it to the footer and the structured data, and makes the request form open the visitor's mail app instead of showing the text to copy.
+- The service area is not stored. When it is known, add `area` to `company`, show it in the footer and the services page, and add `areaServed` in `src/utils/seo/StructuredDataUtility.js`.
+- List no electrical, gas or plumbing job in `ServiceConstants.js`: that work can need a license.
 
 ## Pages
 
-- `npm run build` renders every path in `src/constants/routes/RouteConstants.js` to its own HTML file, with its head tags and the stylesheet inlined. A new page needs a route in `src/App.jsx` and its path in that file, or it answers 404 on the live site.
-- Markup must render the same on the server and in the browser. Never read `window`, the time or storage while rendering.
-- `useSEO` takes module-level constants, one call per view.
+- `npm run build` renders every path in `src/constants/routes/RouteConstants.js` to its own HTML file. A new page needs a route in `src/App.jsx` and its path in that file, or it answers 404 on the live site.
+- Render the same markup on the server and in the browser. Never read `window`, storage or the time while rendering.
+- Call `useSEO` once per view, with module-level constants.
+- Keep `/services#<slug>` working: the home page and the phone menu link to it.
+- Update `src/views/legal/PrivacyView.jsx` in the same change as any new tracker, form backend or stored value.
 
 ## Look
 
-- Dark pages (`bg-night`), one display serif for headings and quotes (`font-display`), brass for lines, the yellow-green of the crew's shirts (`btn-vis`) for the estimate button only.
-- Colors are custom properties in `src/styles/index.css`, named in `tailwind.config.js`. Put `on-dark` on a dark section, so headings turn white and focus rings show.
-- Break up the dark with finished concrete: `.concrete` on a light section or panel, inside `.slab-joints` with `.slab-panel` where panels meet. Text on it is `ink`, never `night-body`, and links there underline in ink.
-- `px-gutter` (or `.page`) is the side margin of every section and of the header. Never set another one.
-- `OpenBox` is the logo's box around a title. `drawn` draws its lines on load, for the box at the top of a page.
-- `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
-- `EstimateBand` closes every page but contact, privacy and not found. Give it a `title`, a `text` and a `photo` that differs from the page's first photo and from the closing photo of the pages beside it in the menu.
-
-## Header
-
-- The header is one solid bar on every page. `EstimateAsks` and the bar carry the same two asks, so a page's first section never needs a third.
-- A first section that fills the screen subtracts `var(--header-height)` from its height, plus `2.25rem` for the preview note.
-- `.bar-link` draws the brass line under the page being read. The names and the lines under them in the phone menu are `navLinks` in `src/constants/routes/RouteConstants.js`.
-
-## Estimate requests
-
-- There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
-- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The photo viewer builds the same link from `job` in `ProjectConstants.js`. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
-- The fields keep their own values (`useEstimateForm` reads them from the form), so what is typed before the script loads survives. The button stays disabled until then.
-- To try the form, block `mailto:` and `window.open` in the page first. It writes to a real business.
-
-## Photos
-
-- Cut each photo to webp at 480, 800, 1200, 1600, 2000 and 2560 wide, as far as the original goes and never past it, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
-- Draw a photo no wider than its largest cut divided by 1.4, or it goes soft on a sharp screen. The photos with 2560 originals can fill a screen: power-trowel, river-oaks-driveway, rebar-grid, tank-rings, tank-terminal, crew-backs. Keep the 640 ones (bayou-vista-patio, house-footing) and stone-joints small.
-- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide, cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection. Where that cut is still heavy, save it as avif (Pillow, quality 50 to 56) and add `type: 'avif'` to its line.
-- Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the largest file in `public/photos/`, not from the originals, or the names come back.
+- Blue tape marks something that needs fixing, or something picked. Use `TapeStrip` for it, and use the `tape` color for nothing else but the logo and the marker under the current page. Blue text and links are `tape-deep`.
+- Keep lettering on tape in `ink`. White on it fails contrast.
+- The yellow `btn-flash` is for the request button only. Every other button is `btn-line`.
+- Change colors in `src/styles/index.css`; `tailwind.config.js` only names them. Put `on-dark` on a dark section, so headings, links and focus rings turn light.
+- Set the side margin with `.page` or `px-gutter` and the vertical space with `.section`. `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
 - `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.
 
-## Slab drawing
+## The visitor's list
 
-- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand. Then run `scripts/flatten-slab.mjs`, which makes the WebP copies phones load.
-- Every layer shares one canvas, so they line up when stacked. The motion is at the end of `src/styles/index.css`. With a mouse on a wide screen the scroll drives it; on touch `useStepsReached` marks the layers still waiting and each drops when its step comes up. Without either, the slab stands finished.
+- Read and change picked services through `useJobList`. The list is empty on the server and the first paint, then comes from session storage.
+- Use `RequestLink` for every link to the contact page that asks for a visit: it counts the picks.
+- There is no backend. Never say a request was sent or received.
 
-## Concrete
-
-- `scripts/draw-concrete.py` draws the repeating grain in `public/concrete/`. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the file by hand.
-
-## Indexing and the preview note
+## Preview and live
 
 - Until `VITE_SITE_INDEXABLE` is `true`, every page says noindex, `robots.txt` blocks crawlers and the preview note shows.
-- To go live on ironsidedevelopments.com, set `VITE_SITE_INDEXABLE` and `VITE_SITE_URL` on Vercel, then redeploy. Keep the domain's MX records: its mail runs on Microsoft 365.
+- To go live on the client's own domain, set `VITE_SITE_INDEXABLE` and `VITE_SITE_URL` on Vercel, then redeploy.
 
 ## Commands
 
