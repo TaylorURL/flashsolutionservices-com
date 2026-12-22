@@ -1,7 +1,7 @@
 // Holds the site offline while TaylorURL has it paused for an unpaid invoice.
 // Anything short of a clear yes from the status endpoint leaves the site up.
 
-const SITE = 'ironsidedevelopments.com';
+const SITE = 'flashsolutionservices.com';
 const STATUS_URL = `https://www.taylorurl.com/api/site-status?site=${SITE}`;
 
 /** How long a page waits on the answer before it loads anyway. */

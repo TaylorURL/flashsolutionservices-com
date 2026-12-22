@@ -1,7 +1,7 @@
 {
   "src": ["src", "api"],
   "entry": ["src/main.jsx", "src/App.jsx", "src/EntryServer.jsx"],
-  "acronyms": ["SEO", "FAQ", "CTA"],
+  "acronyms": ["SEO"],
   "names": ["Trenton", "Trent", "Taylor"],
   "keep": ["api"],
   "keepWhy": {
