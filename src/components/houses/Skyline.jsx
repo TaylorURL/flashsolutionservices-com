@@ -101,7 +101,9 @@ export default function Skyline({ name }) {
         fill={`url(#${pattern})`}
         x={-4 * TILE}
         width={9 * TILE}
-        height="150"
+        // A pattern's last row bleeds into its first, so the top row is left out.
+        y="1"
+        height="149"
       />
     </>
   );

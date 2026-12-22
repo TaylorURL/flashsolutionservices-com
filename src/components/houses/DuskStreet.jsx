@@ -1,10 +1,9 @@
 import Cat from '../figures/Cat';
 import Van from '../figures/Van';
+import FenceRun from './FenceRun';
 import Lantern from './Lantern';
 import Skyline from './Skyline';
 import Street from './Street';
-
-const FENCE_TOP = 172;
 
 function LitWindow({ x, y, width, height }) {
   return (
@@ -43,38 +42,11 @@ function NearHouse({ children }) {
   );
 }
 
-function FenceRun() {
-  return (
-    <>
-      <defs>
-        <pattern
-          id="pickets-dusk"
-          width="22"
-          height="70"
-          patternUnits="userSpaceOnUse"
-          y={FENCE_TOP}
-        >
-          <path className="f-trim" d="M-1 16H23V23H-1ZM-1 46H23V53H-1Z" />
-          <path className="f-trim" d="M4 64V12L11 4L18 12V64Z" />
-        </pattern>
-      </defs>
-      <rect
-        className="bare"
-        fill="url(#pickets-dusk)"
-        x="-3960"
-        y={FENCE_TOP}
-        width="8800"
-        height="68"
-      />
-    </>
-  );
-}
-
 /**
- * The street at dusk: lit windows, the cat on a fence post and the van driving off.
+ * The street at dusk: lit windows and the van driving off. `cat` sits the cat on a fence post.
  * The near house keeps to the left edge and the van to the right, so any width shows both.
  */
-export default function DuskStreet() {
+export default function DuskStreet({ cat }) {
   return (
     <div className="dusk" aria-hidden="true">
       <svg className="house-art dusk-street" viewBox="0 0 330 340">
@@ -91,11 +63,15 @@ export default function DuskStreet() {
             <Lantern x={212} y={140} lit />
           </NearHouse>
         </g>
-        <FenceRun />
-        <path className="f-trim" d="M91 238V160H105V238ZM87 152H109V160H87Z" />
-        <Cat pose="sit" x={99} y={152} />
+        <FenceRun name="dusk" y={172} />
+        {cat && (
+          <>
+            <path className="f-trim" d="M91 238V160H105V238ZM87 152H109V160H87Z" />
+            <Cat pose="sit" x={99} y={152} />
+          </>
+        )}
         <g transform="translate(0 250)">
-          <Street />
+          <Street name="dusk" />
         </g>
       </svg>
       <svg className="house-art dusk-van" viewBox="0 0 330 340">

@@ -4,7 +4,7 @@ import FrontDoor from './FrontDoor';
 const QUESTIONS = [
   {
     q: 'Can I send something that isn’t listed?',
-    a: 'Yes. Write it on the request in your own words. If it isn’t work we take on, we’ll say so.',
+    a: 'Yes. Write it on the request in your own words.',
   },
   {
     q: 'Is any job too small?',

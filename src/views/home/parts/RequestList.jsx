@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { X } from 'lucide-react';
 import RequestLink from '../../../components/layout/RequestLink';
-import { services } from '../../../constants/services/ServiceConstants';
+import { findService } from '../../../constants/services/ServiceConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
-const nameOf = (slug) => services.find((service) => service.slug === slug).name;
+const nameOf = (slug) => findService(slug).name;
 
 /** The slip of paper under the house: every job picked so far, each with a way to take it off. */
 export default function RequestList() {
@@ -19,7 +19,7 @@ export default function RequestList() {
   return (
     <section
       aria-labelledby="your-list"
-      className="house-slip relative z-10 -mt-8 self-start bg-white px-6 pb-9 pt-6 sm:max-w-[25rem] lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:-mt-6"
+      className="house-slip relative z-10 -mt-8 bg-white px-6 pb-9 pt-6 sm:max-w-[25rem] lg:-mt-6"
     >
       <h2
         id="your-list"

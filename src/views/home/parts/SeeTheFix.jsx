@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import RevealScene from '../../../components/scenes/RevealScene';
-import { servicePath, services } from '../../../constants/services/ServiceConstants';
+import { findService, servicePath } from '../../../constants/services/ServiceConstants';
 
 const FIXES = [
   { slug: 'walls', tab: 'Drywall' },
   { slug: 'gutters', tab: 'Gutter' },
   { slug: 'cabinets', tab: 'Cabinet' },
 ];
-
-const nameOf = (slug) => services.find((service) => service.slug === slug).name;
 
 /** One repair at a time, edge to edge, wiped from broken to fixed. */
 export default function SeeTheFix() {
@@ -41,7 +39,9 @@ export default function SeeTheFix() {
         <RevealScene
           key={shown}
           slug={shown}
-          className="h-[min(112vw,80svh)] w-full lg:h-[min(86svh,58vw)]"
+          wide
+          // A wide scene is drawn 1280 by 600, so at this shape none of it is cut.
+          className="mx-auto aspect-[4/3] w-full max-w-[120rem] md:aspect-[32/15]"
         />
       </div>
       <p className="page py-5 text-lg">
@@ -49,7 +49,7 @@ export default function SeeTheFix() {
           to={servicePath(shown)}
           className="inline-flex min-h-control items-center font-semibold underline decoration-2 underline-offset-4 hover:decoration-4"
         >
-          More about {nameOf(shown).toLowerCase()}
+          More about {findService(shown).name.toLowerCase()}
         </Link>
       </p>
     </section>

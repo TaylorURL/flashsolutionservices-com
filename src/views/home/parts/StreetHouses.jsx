@@ -206,7 +206,11 @@ export function SaleHouse() {
       <Siding />
       <Doorway x={40} />
       <PanelDoor x={40} fill="f-sage" />
-      <circle cx="96" cy="272" r="20" stroke="var(--leaf)" style={{ strokeWidth: 11 }} />
+      <path
+        className="f-leaf"
+        fillRule="evenodd"
+        d="M96 246a26 26 0 1 0 0.1 0ZM96 258a14 14 0 1 1 -0.1 0Z"
+      />
       <path className="f-rust thin" d="M96 294L84 286V302ZM96 294L108 286V302Z" />
       <PorchLight x={18} />
       <PorchLight x={166} />

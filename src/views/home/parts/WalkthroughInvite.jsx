@@ -47,7 +47,6 @@ export default function WalkthroughInvite() {
           </div>
           <div className="flex flex-col max-lg:order-first">
             <div className="home-sign-board self-start bg-paint-butter p-6 sm:p-9">
-              {' '}
               <h2 id="walk-your-house" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
                 Walk your house
               </h2>
@@ -57,7 +56,7 @@ export default function WalkthroughInvite() {
               <Link to="/walkthrough" className="btn-line mt-7 self-start bg-white">
                 Open the whole checklist
               </Link>
-            </div>{' '}
+            </div>
             <PegboardTools className="mt-auto pt-10 max-lg:hidden" />
           </div>
         </div>

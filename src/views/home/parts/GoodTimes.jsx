@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { ListHouse, MovingHouse, RentalHouse, SaleHouse, StreetSky } from './StreetHouses';
 
 const TIMES = [
@@ -23,13 +24,26 @@ const TIMES = [
   },
 ];
 
-/** Four reasons people call, as four neighbors on one street. */
+const WIDE = '(min-width: 1024px)';
+
+function onWidth(listener) {
+  const wide = window.matchMedia(WIDE);
+  wide.addEventListener('change', listener);
+  return () => wide.removeEventListener('change', listener);
+}
+
+/** Four times small jobs pile up, as four neighbors on one street. */
 export default function GoodTimes() {
+  const wide = useSyncExternalStore(
+    onWidth,
+    () => window.matchMedia(WIDE).matches,
+    () => false
+  );
   return (
     <section aria-labelledby="good-times" className="bg-paint-sky text-ink">
       <div className="page flex items-end justify-between gap-10 pb-10 pt-14 lg:pb-14 lg:pt-20">
         <h2 id="good-times" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
-          Good times to call
+          Good times to send a list
         </h2>
         <div className="w-full max-w-[36rem] max-md:hidden">
           <StreetSky />
@@ -37,8 +51,8 @@ export default function GoodTimes() {
       </div>
       <ul
         className="home-street"
-        // Scrolls sideways on a phone, so the keyboard has to be able to reach it.
-        tabIndex={0}
+        // Scrolls sideways on anything narrower, so the keyboard has to be able to reach it.
+        tabIndex={wide ? undefined : 0}
         aria-labelledby="good-times"
       >
         {TIMES.map(({ name, text, front }) => (

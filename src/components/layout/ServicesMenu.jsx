@@ -7,19 +7,17 @@ import { servicePath, services } from '../../constants/services/ServiceConstants
 /** The Services button in the wide header, and the panel of all eight it opens. */
 export default function ServicesMenu() {
   const { pathname } = useLocation();
-  const [openOn, setOpenOn] = useState(null);
+  const [open, setOpen] = useState(false);
   const root = useRef(null);
   const button = useRef(null);
-  // Held as the page it was opened on, so going to another page closes it.
-  const open = openOn === pathname;
-  const close = () => setOpenOn(null);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return undefined;
-    const onPress = (event) => !root.current.contains(event.target) && setOpenOn(null);
+    const onPress = (event) => !root.current.contains(event.target) && setOpen(false);
     const onKey = (event) => {
       if (event.key !== 'Escape') return;
-      setOpenOn(null);
+      setOpen(false);
       button.current.focus();
     };
     document.addEventListener('pointerdown', onPress);
@@ -44,7 +42,7 @@ export default function ServicesMenu() {
         aria-expanded={open}
         aria-controls="services-menu"
         aria-current={pathname.startsWith('/services') ? 'true' : undefined}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={() => setOpen(!open)}
         className="bar-link gap-1"
       >
         Services
@@ -77,7 +75,7 @@ export default function ServicesMenu() {
         <Link
           to="/services"
           onClick={close}
-          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-tape-deep underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
+          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
         >
           See every service
         </Link>
