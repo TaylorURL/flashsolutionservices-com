@@ -1349,6 +1349,34 @@ html:has(.walk-slip) {
   }
 }
 
+/* On the widest windows, words in a section that fills the window keep to the margin of `.page`. */
+@media (min-width: 1024px) {
+  .band-right .band-sheet,
+  .band-wide .band-words,
+  .opening-right .opening-text,
+  .opening-under .opening-text,
+  .walk-right .walk-text,
+  .walk-above .walk-text {
+    padding-left: var(--page-edge);
+  }
+
+  .band-wide .band-words,
+  .opening-under .opening-text,
+  .walk-above .walk-text {
+    padding-right: var(--page-edge);
+  }
+
+  .band-wide .band-sheet {
+    padding-left: 2.25rem;
+  }
+
+  .band,
+  .opening,
+  .walk {
+    --page-edge: max(var(--gutter), (100vw - 110rem) / 2 + var(--gutter));
+  }
+}
+
 /* The checklist on paper */
 .print-list {
   display: none;

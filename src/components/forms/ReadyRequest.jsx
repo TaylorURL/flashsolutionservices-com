@@ -50,9 +50,10 @@ export default function ReadyRequest({ text }) {
 
   useEffect(() => {
     heading.current.focus({ preventScroll: true });
-    // On a phone the clipboard is below the form. Beside it, it is already in view and must not jump.
+    // On a phone the clipboard is below the form. Beside it, it is mostly in view already and must not jump.
+    const underHeader = parseFloat(getComputedStyle(section.current).scrollMarginTop);
     const { top, bottom } = section.current.getBoundingClientRect();
-    if (top < 0 || bottom > window.innerHeight) {
+    if (top < underHeader || bottom > window.innerHeight) {
       section.current.scrollIntoView({ block: 'start' });
     }
   }, []);
