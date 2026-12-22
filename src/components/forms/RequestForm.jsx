@@ -2,15 +2,22 @@ import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { useRequestForm } from '../../hooks/forms/useRequestForm';
 import FormField from './FormField';
 import JobChoices from './JobChoices';
-import ReadyRequest from './ReadyRequest';
+import RequestClipboard from './RequestClipboard';
 
+/** The request form, and the clipboard that writes it out. */
 export default function RequestForm() {
-  const { form, errors, request, ready, change, submit } = useRequestForm();
+  const { form, errors, draft, request, ready, change, submit } = useRequestForm();
   const field = (id) => ({ id, error: errors[id] });
 
   return (
-    <div>
-      <form ref={form} noValidate onChange={change} onSubmit={submit} className="grid gap-y-8">
+    <div className="request">
+      <form
+        ref={form}
+        noValidate
+        onChange={change}
+        onSubmit={submit}
+        className="grid content-start gap-y-8"
+      >
         <JobChoices />
         <FormField
           label="What needs fixing"
@@ -50,7 +57,7 @@ export default function RequestForm() {
           <p className="max-w-[40ch] [@media(scripting:none)]:hidden">
             {company.email
               ? 'This opens your email app with the message written. Press send there.'
-              : 'Your request appears below, written out and ready to copy.'}
+              : 'This finishes your request on the clipboard, ready to copy.'}
           </p>
           <noscript>
             <p className="max-w-[40ch]">
@@ -71,7 +78,7 @@ export default function RequestForm() {
           </noscript>
         </div>
       </form>
-      {request && <ReadyRequest key={request.body} text={request.body} />}
+      <RequestClipboard draft={draft} request={request} />
     </div>
   );
 }

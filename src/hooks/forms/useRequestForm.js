@@ -11,6 +11,8 @@ const inBuiltPage = () => false;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const nothingTyped = Object.fromEntries(fields.map((field) => [field, '']));
+
 function read(form) {
   const data = new FormData(form);
   return {
@@ -36,15 +38,17 @@ function check(values) {
 }
 
 /**
- * The request form's messages, and the written request once every field checks out.
+ * The request form's messages, the `draft` of what is filled in so far, and the written request once every field
+ * checks out.
  * The fields keep their own values, so what is typed before the script loads is still there after.
  */
 export function useRequestForm() {
   const form = useRef(null);
   // Until the script runs, the browser would send the form itself and put the visitor's details in the address.
   const ready = useSyncExternalStore(neverChanges, inBrowser, inBuiltPage);
-  const { isPicked, toggle, notes } = useJobList();
+  const { isPicked, picked, toggle, notes } = useJobList();
   const notesWritten = useRef(false);
+  const [typed, setTyped] = useState(nothingTyped);
   const [earlyTicks, setEarlyTicks] = useState([]);
   const [errors, setErrors] = useState({});
   const [request, setRequest] = useState(null);
@@ -52,7 +56,9 @@ export function useRequestForm() {
   // Boxes ticked before the script loaded join the saved list. Two steps, because the saved
   // list is only read once this first effect has run.
   useEffect(() => {
-    setEarlyTicks(read(form.current).jobs);
+    const early = read(form.current);
+    setEarlyTicks(early.jobs);
+    setTyped(early);
   }, []);
   useEffect(() => {
     earlyTicks.filter((slug) => !isPicked(slug)).forEach(toggle);
@@ -66,11 +72,13 @@ export function useRequestForm() {
     notesWritten.current = true;
     const { details } = form.current.elements;
     details.value = [...notes, details.value].filter(Boolean).join('\n');
+    setTyped(read(form.current));
   }, [notes]);
 
   const change = (event) => {
     // A written request no longer matches the form once a field changes.
     setRequest(null);
+    setTyped(read(event.currentTarget));
     // Messages already showing clear as they are fixed; new ones wait for the next submit.
     if (!Object.keys(errors).length) return;
     const current = check(read(event.currentTarget));
@@ -93,5 +101,7 @@ export function useRequestForm() {
     if (written.mailto) window.location.href = written.mailto;
   };
 
-  return { form, errors, request, ready, change, submit };
+  // The ticked jobs come from the list, which the boxes only mirror.
+  const draft = { ...typed, jobs: picked };
+  return { form, errors, draft, request, ready, change, submit };
 }
