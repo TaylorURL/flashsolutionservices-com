@@ -4,7 +4,7 @@ import { useSEO } from '../../hooks/seo/useSEO';
 import ServiceIndex from './parts/ServiceIndex';
 import ServiceSection from './parts/ServiceSection';
 
-export const metadata = {
+const metadata = {
   title: 'Handyman Services | Flash Solution Services',
   description:
     'Drywall and paint, doors and locks, mounting, cabinets, caulk and grout, furniture assembly, gutters and siding, fences and gates. See the jobs we do and start a list.',

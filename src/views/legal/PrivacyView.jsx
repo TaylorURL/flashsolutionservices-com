@@ -2,10 +2,10 @@
 import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
-export const metadata = {
+const metadata = {
   title: 'Privacy | Flash Solution Services',
   description:
-    'What this website keeps in your browser, what it reports when a page breaks, and who hosts it. The request form is not sent to a server.',
+    'What this website keeps in your browser, what it reports when something fails, and who hosts it. The request form is not sent to a server.',
   path: '/privacy',
 };
 
@@ -21,8 +21,8 @@ const sections = [
     body: 'The jobs on your list are saved in session storage in this browser, so they follow you from page to page. They are cleared when you close the tab.',
   },
   {
-    title: 'When a page breaks',
-    body: 'An error report goes to TaylorURL, the company that looks after this website. It holds the error message and where in the code it happened, the page address, and the name and version of your browser. It does not include what you typed in the form.',
+    title: 'When something on a page fails',
+    body: 'An error report goes to TaylorURL, the company that looks after this website. It holds the error message and where in the code it happened, the page address, and which browser and operating system you use. It does not include what you typed in the form.',
   },
   {
     title: 'Hosting',

@@ -23,8 +23,8 @@
 - Blue tape marks something that needs fixing, or something picked. Use `TapeStrip` for it, and use the `tape` color for nothing else but the logo and the marker under the current page. Blue text and links are `tape-deep`.
 - Keep lettering on tape in `ink`. White on it fails contrast.
 - The yellow `btn-flash` is for the request button only. Every other button is `btn-line`.
-- Change colors in `src/styles/index.css`; `tailwind.config.js` only names them. Put `on-dark` on a dark section, so headings, links and focus rings turn light.
-- Set the side margin with `.page` or `px-gutter` and the vertical space with `.section`. `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
+- Change colors in `src/styles/index.css`; `tailwind.config.js` only names them. Put `on-dark` on a dark section, so headings and focus rings turn light.
+- Set the side margin with `.page` or `px-gutter` and the vertical space with `.section`. `.inline-link` is a link inside a sentence.
 - `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.
 
 ## The visitor's list

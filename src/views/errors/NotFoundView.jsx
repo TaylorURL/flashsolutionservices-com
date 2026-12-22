@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import TapeStrip from '../../components/tape/TapeStrip';
 import { useSEO } from '../../hooks/seo/useSEO';
 
-export const metadata = {
+const metadata = {
   title: 'Page Not Found | Flash Solution Services',
   description: 'There is no page at this address. Start from the home page or the services page.',
   robots: 'noindex',
@@ -29,13 +29,25 @@ export default function NotFoundView() {
           </Link>
         </div>
       </div>
-      {/* The patch of cleaner paint a picture leaves behind, with its nail. */}
-      <div className="relative mt-14 flex aspect-[4/3] max-w-md items-center justify-center bg-white lg:mt-0 lg:aspect-square lg:max-w-none">
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-8 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-ink"
-        />
-        <TapeStrip tilt={-5} className="font-display text-3xl font-extrabold lg:text-5xl">Page missing</TapeStrip>
+      {/* A page hanging from its last strip of tape, over the outline of where it was. */}
+      <div aria-hidden="true" className="relative mt-12 max-w-sm lg:mt-0 lg:max-w-none">
+        <svg viewBox="20 20 350 350" className="block w-full">
+          <path d="M140 30h210v270H140z" className="fill-panel" />
+          <g transform="rotate(26 150 42)">
+            <path d="M140 30h210v270H140z" className="fill-white stroke-ink" strokeWidth="2.5" />
+            <text x="164" y="146" className="fill-ink font-display text-[84px] font-extrabold">
+              404
+            </text>
+            <path
+              d="M166 184h158M166 206h158M166 228h158M166 250h92"
+              className="stroke-ink-line"
+              strokeWidth="5"
+            />
+          </g>
+        </svg>
+        <div className="absolute left-[37%] top-[6.5%] w-[30%] -translate-x-1/2 -translate-y-1/2">
+          <TapeStrip tilt={-38} className="block h-9 lg:h-12" />
+        </div>
       </div>
     </div>
   );

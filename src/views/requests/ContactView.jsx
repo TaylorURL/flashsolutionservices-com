@@ -1,7 +1,7 @@
 import RequestForm from '../../components/forms/RequestForm';
 import { useSEO } from '../../hooks/seo/useSEO';
 
-export const metadata = {
+const metadata = {
   title: 'Send Your Repair List | Flash Solution Services',
   description:
     'Check off the jobs that need doing around the house, describe what is wrong and say where it is. Drywall, doors, mounting, caulk, assembly, gutters, fences and more.',

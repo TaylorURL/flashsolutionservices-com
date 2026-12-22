@@ -21,11 +21,23 @@ export default function RequestForm() {
         />
         <FormField label="Name" autoComplete="name" required {...field('name')} />
         <div className="grid items-start gap-x-6 gap-y-8 sm:grid-cols-2">
-          <FormField label="Phone" type="tel" autoComplete="tel" {...field('phone')} />
-          <FormField label="Email" type="email" autoComplete="email" {...field('email')} />
+          <FormField
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            hint="Or leave just an email."
+            {...field('phone')}
+          />
+          <FormField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            hint="Or leave just a phone number."
+            {...field('email')}
+          />
           <FormField
             label="Address or city of the job"
-            autoComplete="street-address"
+            autoComplete="address-line1"
             required
             {...field('address')}
           />

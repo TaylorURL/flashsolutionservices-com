@@ -29,7 +29,6 @@ export default function ServiceSection({ service: { slug, name, summary, jobs } 
         as="button"
         type="button"
         tilt={picked ? -2 : 0}
-        aria-pressed={picked}
         aria-describedby={`${slug}-name`}
         onClick={() => toggle(slug)}
         className={`mt-7 min-h-control text-lg ${picked ? '' : 'before:bg-ink-line hover:before:bg-tape'}`}

@@ -75,7 +75,6 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
     /* Clipped, not hidden: hidden on a scroll container breaks the sticky header. */
     overflow-x: clip;
     scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -121,8 +120,7 @@
   }
 
   a,
-  button,
-  summary {
+  button {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
@@ -132,15 +130,12 @@
     outline-offset: 3px;
   }
 
-  main:focus {
+  main:focus,
+  section:focus {
     outline: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     ::before,
     ::after {
@@ -172,10 +167,6 @@
     @apply border-ink text-ink hover:bg-ink hover:text-white;
   }
 
-  .on-dark .btn-line {
-    @apply border-white text-white hover:bg-white hover:text-ink;
-  }
-
   /* Without scripts a waiting button never wakes, so it must not look ready. */
   @media (scripting: none) {
     .btn-flash:disabled {
@@ -183,18 +174,9 @@
     }
   }
 
-  /* A link on its own line. */
-  .text-link {
-    @apply inline-flex min-h-control items-center gap-2 font-semibold text-tape-deep underline decoration-2 underline-offset-[6px] transition-colors duration-150 hover:text-ink;
-  }
-
   /* A link inside a sentence. */
   .inline-link {
     @apply font-semibold text-tape-deep underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
-  }
-
-  .on-dark :is(.text-link, .inline-link) {
-    @apply text-white hover:text-flash;
   }
 
   .tape {
