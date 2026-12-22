@@ -1,6 +1,6 @@
 {
-  "name": "Ironside Developments",
-  "short_name": "Ironside",
+  "name": "Flash Solution Services",
+  "short_name": "Flash",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -15,6 +15,6 @@
   ],
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#0c121b"
+  "background_color": "#f3f4f1",
+  "theme_color": "#f3f4f1"
 }

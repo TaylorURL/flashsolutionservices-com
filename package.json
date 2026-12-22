@@ -1,9 +1,9 @@
 {
-  "name": "ironsidedevelopments-com",
+  "name": "flashsolutionservices-com",
   "private": true,
   "license": "UNLICENSED",
   "version": "2026.52.0",
-  "description": "Website for Ironside Developments, a concrete contractor in the Houston area",
+  "description": "Website for Flash Solution Services, a handyman service",
   "type": "module",
   "scripts": {
     "dev": "vite",
