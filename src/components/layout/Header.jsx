@@ -4,9 +4,13 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
-import { services } from '../../constants/services/ServiceConstants';
+import { servicePath, services } from '../../constants/services/ServiceConstants';
 import RequestLink from './RequestLink';
+import ServicesMenu from './ServicesMenu';
 import Wordmark from './Wordmark';
+
+// Services has a menu of its own.
+const pageLinks = navLinks.filter((link) => link.to !== '/services');
 
 const iconButton =
   'inline-flex min-h-control min-w-control items-center justify-center rounded border-2 border-ink text-ink';
@@ -40,7 +44,8 @@ export default function Header() {
 
         <div className="flex items-center gap-2.5 md:gap-8">
           <nav aria-label="Main" className="hidden gap-8 md:flex">
-            {navLinks.map((link) => (
+            <ServicesMenu />
+            {pageLinks.map((link) => (
               <NavLink key={link.to} to={link.to} className="bar-link">
                 {link.label}
               </NavLink>
@@ -80,7 +85,7 @@ export default function Header() {
             {services.map((service) => (
               <li key={service.slug}>
                 <Link
-                  to={`/services#${service.slug}`}
+                  to={servicePath(service.slug)}
                   onClick={close}
                   className="flex min-h-control items-center text-lg"
                 >
@@ -89,9 +94,11 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/contact" onClick={close} className="menu-link">
-            Contact
-          </Link>
+          {pageLinks.map((link) => (
+            <Link key={link.to} to={link.to} onClick={close} className="menu-link">
+              {link.label}
+            </Link>
+          ))}
           {company.phone && (
             <a href={phoneHref} className="menu-link tabular-nums">
               {company.phone}
