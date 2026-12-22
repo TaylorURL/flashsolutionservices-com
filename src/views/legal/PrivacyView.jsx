@@ -17,8 +17,8 @@ const sections = [
       : 'What you type stays in your browser. The form writes your request out on the page for you to copy, and this website neither sends it nor keeps it.',
   },
   {
-    title: 'The jobs you pick',
-    body: 'The jobs on your list are saved in session storage in this browser, so they follow you from page to page. They are cleared when you close the tab.',
+    title: 'The list you make',
+    body: 'The jobs you pick and the lines you tick on the walkthrough are saved in session storage in this browser, so they follow you from page to page. They are cleared when you close the tab.',
   },
   {
     title: 'When something on a page fails',

@@ -43,7 +43,8 @@ export function useRequestForm() {
   const form = useRef(null);
   // Until the script runs, the browser would send the form itself and put the visitor's details in the address.
   const ready = useSyncExternalStore(neverChanges, inBrowser, inBuiltPage);
-  const { isPicked, toggle } = useJobList();
+  const { isPicked, toggle, notes } = useJobList();
+  const notesWritten = useRef(false);
   const [earlyTicks, setEarlyTicks] = useState([]);
   const [errors, setErrors] = useState({});
   const [request, setRequest] = useState(null);
@@ -58,6 +59,14 @@ export function useRequestForm() {
     // Runs once per set of early ticks: a box unticked later must stay unticked.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [earlyTicks]);
+
+  // The ticked notes open the text box once; from then on the words in it are the visitor's own.
+  useEffect(() => {
+    if (notesWritten.current || !notes.length) return;
+    notesWritten.current = true;
+    const { details } = form.current.elements;
+    details.value = [...notes, details.value].filter(Boolean).join('\n');
+  }, [notes]);
 
   const change = (event) => {
     // A written request no longer matches the form once a field changes.
