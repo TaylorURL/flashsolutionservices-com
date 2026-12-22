@@ -3,28 +3,30 @@ import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 export const metadata = {
-  title: 'Privacy: What This Website Stores and Sends',
+  title: 'Privacy | Flash Solution Services',
   description:
-    'The estimate form opens your own email app, an error reporter tells us when a page breaks, and there are no analytics or advertising scripts on this site.',
+    'What this website keeps in your browser, what it reports when a page breaks, and who hosts it. The request form is not sent to a server.',
   path: '/privacy',
 };
 
 const sections = [
   {
-    title: 'The estimate form',
-    body: 'The form writes an email and opens it in your own email app. Nothing you type is sent until you press send there, and this website keeps no copy.',
+    title: 'The request form',
+    body: company.email
+      ? 'The form writes an email and opens it in your own email app. Nothing you type is sent until you press send there, and this website keeps no copy.'
+      : 'What you type stays in your browser. The form writes your request out on the page for you to copy, and this website neither sends it nor keeps it.',
   },
   {
-    title: 'Email you send us',
-    body: 'We use what you send to answer you, price your job and do the work.',
+    title: 'The jobs you pick',
+    body: 'The jobs on your list are saved in session storage in this browser, so they follow you from page to page. They are cleared when you close the tab.',
   },
   {
     title: 'When a page breaks',
-    body: 'An error reporter sends the error, the page address and your browser version so it can be fixed. It does not include anything you typed into the form.',
+    body: 'An error report goes to TaylorURL, the company that looks after this website. It holds the error message and where in the code it happened, the page address, and the name and version of your browser. It does not include what you typed in the form.',
   },
   {
     title: 'Hosting',
-    body: 'The company that hosts this website keeps standard request logs, which include IP addresses. Fonts and photos are served from this website, so no other company is contacted when you open a page.',
+    body: 'Vercel hosts this website. Like any web host, it receives your IP address and browser details when you open a page.',
   },
   {
     title: 'Tracking',
@@ -36,23 +38,21 @@ export default function PrivacyView() {
   useSEO(metadata);
 
   return (
-    <article className="on-dark bg-night text-night-body">
-      <div className="page py-14 lg:grid lg:grid-cols-[1fr_1.7fr] lg:items-start lg:gap-16 lg:py-20">
-        <h1 className="text-[5rem] leading-[0.9] sm:text-[8rem] lg:sticky lg:top-[calc(var(--header-height)+3rem)] lg:text-[min(9.5vw,10rem)]">
-          Privacy
-        </h1>
-        <div className="mt-12 lg:mt-0">
-          {sections.map((section) => (
-            <section key={section.title} className="border-t border-night-line py-9 lg:py-10">
-              <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">{section.title}</h2>
-              <p className="mt-3 max-w-[58ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
-                {section.body}
-              </p>
-            </section>
-          ))}
-          <section className="border-t border-night-line pt-9 lg:pt-10">
-            <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">Questions</h2>
-            <p className="mt-3 text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+    <article className="page section lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
+      <h1 className="text-[clamp(3.25rem,8vw,7rem)] leading-[0.95] lg:sticky lg:top-[calc(var(--header-height)+3rem)]">
+        Privacy
+      </h1>
+      <div className="mt-10 lg:mt-2">
+        {sections.map((section) => (
+          <section key={section.title} className="border-t border-ink-line py-8">
+            <h2 className="text-2xl leading-tight sm:text-3xl">{section.title}</h2>
+            <p className="mt-3 max-w-[60ch] text-lg leading-relaxed">{section.body}</p>
+          </section>
+        ))}
+        {company.email && (
+          <section className="border-t border-ink-line py-8">
+            <h2 className="text-2xl leading-tight sm:text-3xl">Questions</h2>
+            <p className="mt-3 text-lg leading-relaxed">
               Send them to{' '}
               <a href={`mailto:${company.email}`} className="inline-link">
                 {company.email}
@@ -60,7 +60,7 @@ export default function PrivacyView() {
               .
             </p>
           </section>
-        </div>
+        )}
       </div>
     </article>
   );
