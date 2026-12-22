@@ -1,81 +1,39 @@
-import { ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { company, mapHref, phoneHref } from '../../constants/companies/CompanyConstants';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
+import { Link, useLocation } from 'react-router-dom';
+import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
-import { services } from '../../constants/services/ServiceConstants';
-import Logo from './Logo';
+import RequestLink from './RequestLink';
+import Wordmark from './Wordmark';
 
-const { street, city, state, zip } = company.address;
-const [road, suite] = street.split(', ');
-
-const pages = [...navLinks.slice(2), { to: '/privacy', label: 'Privacy' }];
-
-const profiles = [
-  { href: company.social.facebook, label: 'Facebook' },
-  { href: company.social.instagram, label: 'Instagram' },
-];
+const links = [...navLinks, { to: '/privacy', label: 'Privacy' }];
 
 const link =
-  'inline-flex min-h-control items-center gap-1.5 text-lg leading-tight text-ink underline decoration-transparent decoration-2 underline-offset-[5px] transition-colors duration-150 hover:decoration-ink lg:min-h-[2.375rem]';
+  'inline-flex min-h-control items-center underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors duration-150 hover:text-white hover:decoration-current';
 
-const panel = 'concrete slab-panel px-gutter py-9 lg:py-10';
-
-function Heading({ children }) {
-  return <h2 className="font-sans text-base font-bold">{children}</h2>;
-}
-
-/** A finished slab, cut into panels, over a dark strip with the logo and the legal name. */
+/** Closes every page: an invitation to send a list, then the page links. `children` is the credit line. */
 export default function Footer({ children }) {
+  // The contact page is the request itself, so it needs no invitation to one.
+  const invites = !/^\/contact\/?$/.test(useLocation().pathname);
+
   return (
-    <footer className="slab-joints text-ink-body">
-      <div className="slab-joints grid grid-cols-2 lg:grid-cols-[1.35fr_1.2fr_0.75fr]">
-        <address className={`col-span-2 flex flex-col not-italic md:col-span-1 ${panel}`}>
-          <Heading>Call or write</Heading>
-          <a
-            href={phoneHref}
-            className="mt-3 w-fit whitespace-nowrap font-display text-[14.5vw] font-semibold leading-none text-ink underline decoration-transparent decoration-[3px] underline-offset-[0.12em] transition-colors duration-150 hover:decoration-ink sm:text-[5rem] md:text-[7.2vw] lg:text-[min(5.6vw,6.5rem)]"
-          >
-            {company.phone}
-          </a>
-          <a href={`mailto:${company.email}`} className={`${link} mt-3 w-fit`}>
-            {company.email}
-          </a>
-          <a
-            href={mapHref}
-            className="group mt-6 w-fit text-lg leading-snug text-ink md:mt-auto md:pt-10"
-          >
-            {road}, {suite}
-            <br />
-            {city}, {state} {zip}
-            <span className="mt-1 flex min-h-control items-center gap-1.5 font-semibold underline decoration-ink-line decoration-2 underline-offset-[5px] group-hover:decoration-ink">
-              Get directions
-              <ArrowUpRight size={iconSize.text} aria-hidden="true" />
-            </span>
-          </a>
-        </address>
-
-        <nav aria-label="Services" className={`col-span-2 md:col-span-1 ${panel}`}>
-          <Heading>Services</Heading>
-          <ul className="mt-3">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link
-                  to={service.to}
-                  className="inline-flex min-h-control items-center py-1.5 font-display text-[1.625rem] font-semibold leading-[1.05] text-ink underline decoration-transparent decoration-2 underline-offset-[5px] transition-colors duration-150 hover:decoration-ink lg:text-[min(2vw,2rem)]"
-                >
-                  {service.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="slab-joints col-span-2 grid grid-cols-2 lg:col-span-1 lg:grid-cols-1">
-          <nav aria-label="Footer" className={panel}>
-            <Heading>Company</Heading>
-            <ul className="mt-2">
-              {pages.map((page) => (
+    <footer className="on-dark bg-ink">
+      {invites && (
+        <div className="page flex flex-col items-start gap-8 pb-14 pt-16 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pb-20 lg:pt-24">
+          <h2 className="max-w-[11ch] text-[clamp(3rem,9vw,8rem)] leading-[0.92]">
+            What needs fixing at your place?
+          </h2>
+          <RequestLink className="!min-h-[4rem] !px-8 !text-lg lg:mb-3" />
+        </div>
+      )}
+      <div className="page">
+        <div
+          className={`flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between ${invites ? 'border-t border-ink-line' : ''}`}
+        >
+          <Link to="/" className="w-fit text-white">
+            <Wordmark className="text-[1.625rem]" />
+          </Link>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-8">
+              {links.map((page) => (
                 <li key={page.to}>
                   <Link to={page.to} className={link}>
                     {page.label}
@@ -84,31 +42,23 @@ export default function Footer({ children }) {
               ))}
             </ul>
           </nav>
-          <div className={panel}>
-            <Heading>Follow the work</Heading>
-            <ul className="mt-2">
-              {profiles.map((profile) => (
-                <li key={profile.href}>
-                  <a href={profile.href} className={link}>
-                    {profile.label}
-                    <ArrowUpRight size={iconSize.text} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {(company.phone || company.email) && (
+            <address className="flex flex-wrap gap-x-8 not-italic">
+              {company.phone && (
+                <a href={phoneHref} className={`${link} tabular-nums`}>
+                  {company.phone}
+                </a>
+              )}
+              {company.email && (
+                <a href={`mailto:${company.email}`} className={link}>
+                  {company.email}
+                </a>
+              )}
+            </address>
+          )}
         </div>
       </div>
-
-      <div className="on-dark bg-night text-night-body">
-        <div className="page flex flex-col items-start gap-6 py-9 sm:flex-row sm:items-center sm:justify-between lg:py-10">
-          <Link to="/" className="inline-block">
-            <Logo className="h-auto w-48 lg:w-56" />
-          </Link>
-          <p>{company.legalName}. Insured, bonded and registered.</p>
-        </div>
-        {children}
-      </div>
+      {children}
     </footer>
   );
 }
