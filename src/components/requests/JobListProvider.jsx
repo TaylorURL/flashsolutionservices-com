@@ -45,13 +45,11 @@ function toggle(slug) {
   save(picked.includes(slug) ? picked.filter((item) => item !== slug) : [...picked, slug]);
 }
 
-const clear = () => save(NONE);
-
 /** Holds the picked services for the whole app, and keeps them for as long as the tab is open. */
 export default function JobListProvider({ children }) {
   const picked = useSyncExternalStore(subscribe, getPicked, getFirstPicked);
   const value = useMemo(
-    () => ({ picked, isPicked: (slug) => picked.includes(slug), toggle, clear }),
+    () => ({ picked, isPicked: (slug) => picked.includes(slug), toggle }),
     [picked]
   );
   return <JobListContext value={value}>{children}</JobListContext>;
