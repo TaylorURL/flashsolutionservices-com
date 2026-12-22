@@ -26,8 +26,8 @@ export default function ServicesView() {
               Small jobs, done right.
             </h1>
             <p className="mt-6 max-w-[34ch] text-xl leading-snug">
-              Pick a tool to see the work it does. Add the jobs you need to your list, then send it
-              to us.
+              Pick a tool to see the work it does. Add the jobs you need to your list, then write
+              your request.
             </p>
           </div>
           <ToolWall className="self-start lg:mb-12" />

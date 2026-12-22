@@ -9,7 +9,7 @@ import WalkOpening from './parts/WalkOpening';
 const metadata = {
   title: 'Walk Your House | Flash Solution Services',
   description:
-    'A room by room checklist of small repairs. Tick what you see at the front door, kitchen, bathroom, living room, bedrooms, garage and yard, then send the list or print it.',
+    'A room by room checklist of small repairs. Tick what you see at the front door, kitchen, bathroom, living room, bedrooms, garage and yard, then put the list in a request or print it.',
   path: '/walkthrough',
 };
 

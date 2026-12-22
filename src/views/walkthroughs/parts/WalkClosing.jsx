@@ -5,7 +5,7 @@ import { useJobList } from '../../../hooks/requests/useJobList';
 import HallDoor from './HallDoor';
 import PrintButton from './PrintButton';
 
-/** Back at the front door: everything ticked on the way around, ready to send or print. */
+/** Back at the front door: everything ticked on the way around, ready for the request form or for paper. */
 export default function WalkClosing() {
   const { notes } = useJobList();
   return (
@@ -16,7 +16,7 @@ export default function WalkClosing() {
             That is the whole house
           </h2>
           <p className="mb-7 mt-5 max-w-[36ch] text-xl leading-snug">
-            Send the list as it is, or add to it on the request form.
+            Your list goes with you to the request form, where you can add to it.
           </p>
           <div className="flex flex-wrap gap-4">
             <RequestLink />

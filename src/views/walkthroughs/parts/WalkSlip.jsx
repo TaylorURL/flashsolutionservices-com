@@ -7,10 +7,10 @@ export default function WalkSlip() {
   return (
     <div className="walk-slip">
       <p className="font-display text-xl font-bold leading-tight text-ink sm:text-2xl">
-        {count} {count === 1 ? 'thing' : 'things'} ticked
+        {count} ticked
       </p>
       <Link to="/contact" className="btn-flash !px-4 sm:!px-6">
-        Take this list
+        Put this in my request
       </Link>
     </div>
   );

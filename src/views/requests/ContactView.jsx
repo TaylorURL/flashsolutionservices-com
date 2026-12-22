@@ -7,7 +7,7 @@ import { PaintCan } from '../../components/tools/Tools';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 const metadata = {
-  title: 'Send Your Repair List | Flash Solution Services',
+  title: 'Write Your Repair List | Flash Solution Services',
   description:
     'Check off the jobs that need doing around the house, describe what is wrong and say where it is. Drywall, doors, mounting, caulk, assembly, gutters, fences and more.',
   path: '/contact',
@@ -20,7 +20,7 @@ export default function ContactView() {
     <div className="paint-mint">
       <div className="page pb-44 pt-10 lg:pb-40 lg:pt-14">
         <header className="text-ink lg:flex lg:items-end lg:justify-between lg:gap-16">
-          <h1 className="text-[clamp(3rem,7.4vw,7.25rem)] leading-[0.93]">Send us your list</h1>
+          <h1 className="text-[clamp(3rem,7.4vw,7.25rem)] leading-[0.93]">Write up your list</h1>
           <p className="mt-5 max-w-[36ch] text-xl leading-snug lg:mb-2">
             Check off the jobs you need, tell us what is wrong and say where the work is.
           </p>
