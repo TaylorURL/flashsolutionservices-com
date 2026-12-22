@@ -10,7 +10,7 @@ function CrackedCaulk() {
       />
       <path
         className="f-ink thin"
-        d="M56 133L70 130L78 133L92 129L99 133L112 131L122 134L136 129L144 133L160 130L172 133L186 129L198 133L186 136L171 137L158 135L143 137L128 136L112 137L96 135L80 137Z"
+        d="M56 133L70 131L82 132L92 129.5L104 132L118 131L136 129.5L146 132L160 130.5L174 132L186 130L198 133L186 134.5L168 134L152 135.5L134 134L116 136L98 134L80 135Z"
       />
       <path className="f-trim thin" d="M88 131Q92 118 100 121Q106 125 100 128Q97 124 94 133Z" />
       <path className="f-trim thin" d="M150 133Q156 144 163 141Q166 137 161 136Q159 139 156 132Z" />
@@ -40,7 +40,7 @@ export default function Bathroom({ fixed }) {
       <path d="M60 60Q58 46 72 46Q80 46 80 53" />
       <path className="f-steel" d="M72 53H88L92 60H68Z" />
       <path className="f-steel" d="M56 108H72Q78 108 78 115H70Q70 113 66 113H56Z" />
-      <circle className="f-steel" cx="62" cy="92" r="5" />
+      <circle className="f-steel" cx="94" cy="112" r="4.5" />
 
       <path className="f-basin" d="M54 134H206L216 144H44Z" />
       {fixed ? (

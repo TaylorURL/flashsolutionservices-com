@@ -67,10 +67,9 @@ export default function Roof({ name, width, overhang, hip, chimney, dormer, join
       <path className="f-lumber thin" d={joists.map((x) => `M${x} 138h11v8h-11Z`).join('')} />
       <path className="f-trim" d={`M${overhang} 146H${wallRight}V150H${overhang}Z`} />
 
-      <Gutter from={joint} to={width - 2} />
+      <Gutter from={fixed ? 2 : joint} to={width - 2} />
       {fixed ? (
         <>
-          <Gutter from={2} to={joint} />
           <path className="f-trim" d={`M5 145h8v5L${overhang - 3} 162V${drop}h-8V166L5 154Z`} />
           <path className="thin" d={`M${overhang - 13} 220h12M${overhang - 13} ${drop - 60}h12`} />
         </>
@@ -95,7 +94,7 @@ export default function Roof({ name, width, overhang, hip, chimney, dormer, join
           />
         </>
       )}
-      <circle className="f-ink bare" cx={joint} cy="138" r="2.5" />
+      {!fixed && <circle className="f-ink bare" cx={joint} cy="138" r="2.5" />}
     </>
   );
 }

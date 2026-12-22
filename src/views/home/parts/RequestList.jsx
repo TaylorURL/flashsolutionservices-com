@@ -19,7 +19,7 @@ export default function RequestList() {
   return (
     <section
       aria-labelledby="your-list"
-      className="house-slip relative z-10 -mt-8 self-start bg-white px-6 pb-9 pt-6 sm:max-w-[25rem] lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:-mt-10"
+      className="house-slip relative z-10 -mt-8 self-start bg-white px-6 pb-9 pt-6 sm:max-w-[25rem] lg:sticky lg:top-[calc(var(--header-height)+1.5rem)] lg:-mt-6"
     >
       <h2
         id="your-list"

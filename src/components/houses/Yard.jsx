@@ -3,7 +3,7 @@ const PICKET = 'v-70l7 -9l7 9v70Z';
 function Gate() {
   return (
     <>
-      <path className="f-trim" d="M0 108H80V115H0ZM0 148H80V155H0Z" />
+      <path className="f-trim" d="M0 108H77V115H0ZM0 148H77V155H0Z" />
       <path className="f-trim" d="M2 148L72 115H80L10 155H2Z" />
       <path className="f-trim" d={[3, 23, 43, 63].map((x) => `M${x} 168${PICKET}`).join('')} />
       <path className="f-steel thin" d="M-3 109H16V113H-3ZM-3 149H16V153H-3Z" />
@@ -44,13 +44,13 @@ export default function Yard({ fixed }) {
       />
 
       <rect className="bare" fill="url(#pickets)" x="-1022" y="86" width="1280" height="88" />
-      <rect className="bare" fill="url(#pickets)" x="360" y="86" width="132" height="88" />
+      <rect className="bare" fill="url(#pickets)" x="356" y="86" width="132" height="88" />
       <rect
         className="house-far-fence bare"
         fill="url(#pickets)"
-        x="492"
+        x="488"
         y="86"
-        width="1012"
+        width="1016"
         height="88"
       />
 
@@ -74,7 +74,6 @@ export default function Yard({ fixed }) {
             <path className="f-steel" d="M70 126H92V131H70Z" />
           </g>
           <path className="f-steel" d="M345 122h5v16h-5Z" />
-          <path className="thin" d="M345 126h-6v8" />
         </>
       )}
       <path

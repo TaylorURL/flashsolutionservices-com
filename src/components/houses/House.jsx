@@ -36,23 +36,23 @@ export default function House() {
         <FaultTape slug="assembly" x={112} y={124} tilt={-3} />
       </Panel>
       <Panel name="bathroom" viewBox={ROOM} drawing={<Bathroom fixed={isPicked('caulk')} />}>
-        <FaultTape slug="caulk" x={40} y={100} tilt={2} />
+        <FaultTape slug="caulk" x={40} y={82} tilt={2} />
       </Panel>
       <Panel
         name="kitchen"
         viewBox={ROOM}
         drawing={<Kitchen cabinetFixed={isPicked('cabinets')} doorFixed={isPicked('doors')} />}
       >
-        <FaultTape slug="cabinets" x={16} y={118} tilt={-2} />
-        <FaultTape slug="doors" x={14} y={32} tilt={3} fromRight />
+        <FaultTape slug="cabinets" x={16} y={127} tilt={-2} />
+        <FaultTape slug="doors" x={14} y={22} tilt={3} fromRight />
       </Panel>
       <Panel
         name="living-room"
         viewBox={ROOM}
         drawing={<LivingRoom wallFixed={isPicked('walls')} screenFixed={isPicked('mounting')} />}
       >
-        <FaultTape slug="walls" x={28} y={36} tilt={-3} />
-        <FaultTape slug="mounting" x={24} y={118} tilt={2} fromRight />
+        <FaultTape slug="walls" x={28} y={30} tilt={-3} />
+        <FaultTape slug="mounting" x={14} y={130} tilt={2} fromRight />
       </Panel>
       <div className="house-panel house-roof">
         <svg className="house-art house-roof-wide" viewBox="0 0 908 150" aria-hidden="true">

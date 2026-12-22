@@ -11,7 +11,7 @@ export default function ServiceIndex() {
         {services.map((service) => (
           <li key={service.slug} className="border-t border-ink-line">
             <Link to={`/services#${service.slug}`} className="group block py-6 lg:py-7">
-              <h3 className="text-[1.75rem] leading-[1.05] underline decoration-transparent decoration-[3px] underline-offset-[6px] transition-colors duration-150 group-hover:decoration-current xl:text-[2rem]">
+              <h3 className="text-[1.75rem] leading-[1.05] underline decoration-transparent decoration-[3px] underline-offset-[6px] transition-colors duration-150 group-hover:decoration-current xl:text-[2.125rem]">
                 {service.name}
               </h3>
               <p className="mt-2 max-w-[38ch]">{service.summary}</p>

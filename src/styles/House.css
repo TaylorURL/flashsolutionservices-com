@@ -219,7 +219,7 @@
   --house-left: 20;
   --roof-top: 14;
   --house-bottom: 1156;
-  --scene: 1384;
+  --scene: 1430;
   --yard-top: 1176;
   --yard-left: -14;
   position: relative;
@@ -281,7 +281,7 @@
     --house-bottom: 668;
     --yard-top: 688;
     --yard-left: 210;
-    --scene: 896;
+    --scene: 930;
   }
 
   .house-bathroom,
@@ -314,11 +314,11 @@
 
 @media (min-width: 1024px) {
   .house-scene {
-    --u: max(0.66px, min(100cqw / 1480, (100svh - var(--header-height) - 1rem) / 724));
+    --u: max(0.66px, min(100cqw / 1480, (100svh - var(--header-height) - 1rem) / 762));
     --house-left: 582;
     --yard-top: 504;
     --yard-left: 82;
-    --scene: 710;
+    --scene: 748;
     width: calc(1480 * var(--u));
     margin-inline: auto;
   }
@@ -352,7 +352,7 @@
   height: 2.75rem;
   align-items: center;
   white-space: nowrap;
-  font-size: 0.875rem;
+  font-size: max(0.875rem, 13.5 * var(--u));
   translate: 0 -50%;
 }
 
@@ -438,4 +438,13 @@
 /* A slip off a paper pad, torn along the bottom. */
 .house-slip {
   filter: drop-shadow(0 1px 0 var(--ink-line)) drop-shadow(0 6px 14px rgba(20, 32, 43, 0.14));
+}
+
+.house-slip::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  margin-top: -1px;
+  background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 14px 7px;
 }
