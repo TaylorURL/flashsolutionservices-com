@@ -41,3 +41,11 @@
 .scene-frame {
   overflow: hidden;
 }
+
+.scene-art .cable {
+  stroke-width: 5;
+}
+
+.scene-art .f-lawn {
+  fill: var(--lawn);
+}
