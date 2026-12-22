@@ -1,3 +1,4 @@
+import Cat from '../figures/Cat';
 import CutFrame from './CutFrame';
 import RoomShell from './RoomShell';
 
@@ -89,11 +90,7 @@ export default function LivingRoom({ wallFixed, screenFixed }) {
       />
       <path className="f-butter" d="M70 138L88 134L93 155L75 160Z" />
       <path className="seam" d="M76 137L81 158M82 135.5L87 156.5" />
-      <path
-        className="f-ink"
-        d="M148 160Q146 149 156 147Q168 143 176 150Q184 146 182 141L187 144L191 141Q194 149 188 154Q186 160 180 160Z"
-      />
-      <path className="sheen-line" d="M156 152Q163 149 168 154" />
+      <Cat pose="sleep" x={168} y={160} />
 
       <path
         className="f-oak-dark"

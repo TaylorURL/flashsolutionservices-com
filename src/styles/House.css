@@ -28,6 +28,7 @@
   --stone: #d6d3c8;
   --screen: #2b3a44;
   --cavity: #33302d;
+  --skin: #cb9068;
 }
 
 .house-art {
@@ -113,6 +114,14 @@
 .house-art .shade {
   fill: var(--ink);
   fill-opacity: 0.1;
+}
+
+.house-art .van-name {
+  fill: var(--ink);
+  stroke: none;
+  font-family: theme('fontFamily.display');
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .house-art .glow {
@@ -213,6 +222,12 @@
 }
 .f-screen {
   fill: var(--screen);
+}
+.f-skin {
+  fill: var(--skin);
+}
+.f-tape {
+  fill: var(--tape);
 }
 .f-cavity {
   fill: var(--cavity);
