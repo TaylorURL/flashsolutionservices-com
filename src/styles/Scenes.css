@@ -51,6 +51,10 @@
 }
 
 /* Auto margins center a drawing that fits and fall to nothing when it does not, which leaves the crop on one side. */
+.scene-wide:is(.scene-start, .scene-end) {
+  justify-content: flex-start;
+}
+
 .scene-wide:is(.scene-start, .scene-end) .scene-art {
   margin-inline: auto;
 }

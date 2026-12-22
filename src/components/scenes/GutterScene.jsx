@@ -92,7 +92,6 @@ function SideYard() {
       <Cloud x={-340} y={96} />
       <Cloud x={-640} y={160} />
       <Tree x={-166} y={562} />
-      <Shrub x={-520} y={562} scale={1.5} />
       <g transform="translate(0 181) scale(0.75)">
         <Fence from={-1080} to={6} pickets={SIDE_PICKETS} />
       </g>
