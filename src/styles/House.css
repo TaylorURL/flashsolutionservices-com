@@ -28,6 +28,12 @@
   --stone: #d6d3c8;
   --screen: #2b3a44;
   --cavity: #33302d;
+  --far-line: #71868e;
+  --far-wall: #eef0e8;
+  --far-roof: #a9bbc1;
+  --far-tree: #b4cbb5;
+  --far-glass: #c3d8dd;
+  --far-lit: var(--far-glass);
   --skin: #cb9068;
 }
 
@@ -122,6 +128,22 @@
   font-family: theme('fontFamily.display');
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.house-art .far {
+  stroke: var(--far-line);
+  stroke-width: 1.4;
+}
+
+.house-art .cloud {
+  fill: #fff;
+  stroke: var(--far-line);
+  stroke-width: 1.6;
+}
+
+.house-art .halo {
+  fill: var(--lamp);
+  fill-opacity: 0.38;
 }
 
 .house-art .glow {
@@ -223,6 +245,21 @@
 .f-screen {
   fill: var(--screen);
 }
+.f-far-wall {
+  fill: var(--far-wall);
+}
+.f-far-roof {
+  fill: var(--far-roof);
+}
+.f-far-tree {
+  fill: var(--far-tree);
+}
+.f-far-glass {
+  fill: var(--far-glass);
+}
+.f-far-lit {
+  fill: var(--far-lit);
+}
 .f-skin {
   fill: var(--skin);
 }
@@ -238,6 +275,7 @@
   container-type: inline-size;
   position: relative;
   overflow: clip;
+  background: var(--sky);
 }
 
 .house-scene {
@@ -245,11 +283,13 @@
   --house-left: 20;
   --roof-top: 14;
   --house-bottom: 1156;
-  --scene: 1430;
+  --house-right: 450;
   --yard-top: 1176;
   --yard-left: -14;
+  --street-top: 1446;
+  --van-left: 22;
   position: relative;
-  height: calc(var(--scene) * var(--u));
+  height: calc((var(--street-top) + 84) * var(--u));
 }
 
 .house-panel {
@@ -293,6 +333,77 @@
   height: calc(204 * var(--u));
 }
 
+.house-skyline,
+.house-lantern,
+.house-street,
+.house-van,
+.house-climber,
+.house-cloud {
+  position: absolute;
+}
+
+.house-skyline {
+  top: calc((var(--house-bottom) - 164) * var(--u));
+  left: 0;
+  width: calc(480 * var(--u));
+  height: calc(150 * var(--u));
+}
+
+.house-lantern {
+  top: calc((var(--house-bottom) - 170) * var(--u));
+  left: calc(var(--house-right) * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(50 * var(--u));
+}
+
+.house-street {
+  top: calc(var(--street-top) * var(--u));
+  left: 0;
+  width: calc(480 * var(--u));
+  height: calc(78 * var(--u));
+}
+
+.house-van {
+  top: calc((var(--street-top) - 91) * var(--u));
+  left: calc(var(--van-left) * var(--u));
+  width: calc(279 * var(--u));
+  height: calc(139.5 * var(--u));
+}
+
+/* Only the wide scene has room beside the house for a ladder. */
+.house-climber {
+  display: none;
+  top: calc(171 * var(--u));
+  left: calc(430 * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(524 * var(--u));
+}
+
+.house-cloud {
+  top: calc(var(--cloud-y) * var(--u));
+  left: calc(var(--cloud-x) * var(--u));
+  width: calc(94 * var(--cloud-size) * var(--u));
+  height: calc(42 * var(--cloud-size) * var(--u));
+}
+
+.house-cloud-first {
+  --cloud-x: 372;
+  --cloud-y: -12;
+  --cloud-size: 0.9;
+}
+
+.house-cloud-second {
+  --cloud-x: 8;
+  --cloud-y: 26;
+  --cloud-size: 0.6;
+}
+
+.house-cloud-third {
+  --cloud-x: 176;
+  --cloud-y: -18;
+  --cloud-size: 0.55;
+}
+
 .house-lawn {
   position: absolute;
   inset: calc((var(--house-bottom) - 16) * var(--u)) 0 0;
@@ -307,7 +418,9 @@
     --house-bottom: 668;
     --yard-top: 688;
     --yard-left: 210;
-    --scene: 930;
+    --house-right: 884;
+    --street-top: 896;
+    --van-left: 150;
   }
 
   .house-art .house-join {
@@ -344,11 +457,13 @@
 
 @media (min-width: 1024px) {
   .house-scene {
-    --u: max(0.66px, min(100cqw / 1480, (100svh - var(--header-height) - 1rem) / 762));
+    --u: max(0.66px, min(100cqw / 1480, (100svh - var(--header-height) - 1rem) / 810));
     --house-left: 582;
     --yard-top: 504;
-    --yard-left: 82;
-    --scene: 748;
+    --house-right: 1430;
+    --yard-left: 40;
+    --street-top: 712;
+    --van-left: 8;
     width: calc(1480 * var(--u));
     margin-inline: auto;
   }
@@ -358,8 +473,31 @@
     inset-inline: -100cqw;
   }
 
-  .house-far-fence {
+  .house-far-fence,
+  .house-walker-waits {
     display: none;
+  }
+
+  .house-climber {
+    display: block;
+  }
+
+  .house-cloud-first {
+    --cloud-x: 392;
+    --cloud-y: 396;
+    --cloud-size: 1.2;
+  }
+
+  .house-cloud-second {
+    --cloud-x: 1340;
+    --cloud-y: 12;
+    --cloud-size: 1.3;
+  }
+
+  .house-cloud-third {
+    --cloud-x: 660;
+    --cloud-y: -2;
+    --cloud-size: 0.8;
   }
 
   .house-words {
