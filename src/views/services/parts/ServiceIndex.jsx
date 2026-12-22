@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { services } from '../../../constants/services/ServiceConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
@@ -12,9 +13,9 @@ export default function ServiceIndex() {
       <ul>
         {services.map(({ slug, name }) => (
           <li key={slug}>
-            <a
-              href={`#${slug}`}
-              className="flex min-h-[2.75rem] items-center gap-3 text-ink-body hover:text-ink hover:underline"
+            <Link
+              to={`#${slug}`}
+              className="flex min-h-control items-center gap-3 text-ink-body hover:text-ink hover:underline"
             >
               <span
                 aria-hidden="true"
@@ -24,7 +25,7 @@ export default function ServiceIndex() {
                 {name}
                 {isPicked(slug) && <span className="sr-only">, on your list</span>}
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
