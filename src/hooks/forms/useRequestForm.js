@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { buildRequest } from '../../services/requests/RequestEmailService';
+import { useJobList } from '../requests/useJobList';
+
+// In the order the form shows them, so the first mistake is the first one down the page.
+const fields = ['details', 'name', 'phone', 'email', 'address', 'days'];
+
+const neverChanges = () => () => {};
+const inBrowser = () => true;
+const inBuiltPage = () => false;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function read(form) {
+  const data = new FormData(form);
+  return {
+    jobs: data.getAll('jobs'),
+    ...Object.fromEntries(fields.map((field) => [field, data.get(field) ?? ''])),
+  };
+}
+
+function check(values) {
+  const errors = {};
+  if (!values.jobs.length && !values.details.trim()) {
+    errors.details = 'Tick a job above, or write what needs fixing here.';
+  }
+  if (!values.name.trim()) errors.name = 'Add your name.';
+  if (!values.phone.trim() && !values.email.trim()) {
+    errors.phone = 'Add a phone number or an email.';
+  }
+  if (values.email.trim() && !EMAIL.test(values.email.trim())) {
+    errors.email = 'Write the email like name@example.com.';
+  }
+  if (!values.address.trim()) errors.address = 'Add the address or the city of the job.';
+  return errors;
+}
+
+/**
+ * The request form's messages, and the written request once every field checks out.
+ * The fields keep their own values, so what is typed before the script loads is still there after.
+ */
+export function useRequestForm() {
+  const form = useRef(null);
+  // Until the script runs, the browser would send the form itself and put the visitor's details in the address.
+  const ready = useSyncExternalStore(neverChanges, inBrowser, inBuiltPage);
+  const { isPicked, toggle } = useJobList();
+  const [earlyTicks, setEarlyTicks] = useState([]);
+  const [errors, setErrors] = useState({});
+  const [request, setRequest] = useState(null);
+
+  // Boxes ticked before the script loaded join the saved list. Two steps, because the saved
+  // list is only read once this first effect has run.
+  useEffect(() => {
+    setEarlyTicks(read(form.current).jobs);
+  }, []);
+  useEffect(() => {
+    earlyTicks.filter((slug) => !isPicked(slug)).forEach(toggle);
+    // Runs once per set of early ticks: a box unticked later must stay unticked.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [earlyTicks]);
+
+  const change = (event) => {
+    // A written request no longer matches the form once a field changes.
+    setRequest(null);
+    // Messages already showing clear as they are fixed; new ones wait for the next submit.
+    if (!Object.keys(errors).length) return;
+    const current = check(read(event.currentTarget));
+    setErrors(Object.fromEntries(Object.entries(current).filter(([field]) => errors[field])));
+  };
+
+  const submit = (event) => {
+    event.preventDefault();
+    const values = read(event.currentTarget);
+    const found = check(values);
+    setErrors(found);
+    const first = fields.find((field) => found[field]);
+    if (first) {
+      setRequest(null);
+      event.currentTarget.elements[first].focus();
+      return;
+    }
+    const written = buildRequest(values);
+    setRequest(written);
+    if (written.mailto) window.location.href = written.mailto;
+  };
+
+  return { form, errors, request, ready, change, submit };
+}
