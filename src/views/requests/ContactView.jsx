@@ -4,7 +4,7 @@ import { useSEO } from '../../hooks/seo/useSEO';
 export const metadata = {
   title: 'Send Your Repair List | Flash Solution Services',
   description:
-    'Tick the jobs that need doing around the house, describe what is wrong and say where it is. Drywall, doors, mounting, caulk, assembly, gutters, fences and more.',
+    'Check off the jobs that need doing around the house, describe what is wrong and say where it is. Drywall, doors, mounting, caulk, assembly, gutters, fences and more.',
   path: '/contact',
 };
 
@@ -16,7 +16,7 @@ export default function ContactView() {
       <header className="lg:sticky lg:top-[calc(var(--header-height)+3rem)]">
         <h1 className="text-[clamp(3rem,6.5vw,6rem)] leading-[0.95]">Send us your list</h1>
         <p className="mt-5 max-w-[36ch] text-xl leading-relaxed">
-          Tick the jobs you need, tell us what is wrong and say where the work is.
+          Check off the jobs you need, tell us what is wrong and say where the work is.
         </p>
       </header>
       <div className="mt-10 lg:mt-2">

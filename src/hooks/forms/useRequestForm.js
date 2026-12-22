@@ -22,7 +22,7 @@ function read(form) {
 function check(values) {
   const errors = {};
   if (!values.jobs.length && !values.details.trim()) {
-    errors.details = 'Tick a job above, or write what needs fixing here.';
+    errors.details = 'Check off a job above, or write what needs fixing here.';
   }
   if (!values.name.trim()) errors.name = 'Add your name.';
   if (!values.phone.trim() && !values.email.trim()) {

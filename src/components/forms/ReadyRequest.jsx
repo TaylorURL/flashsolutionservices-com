@@ -62,11 +62,7 @@ export default function ReadyRequest({ text }) {
 
   return (
     <section className="mt-12 border-t-2 border-ink pt-8">
-      <h2
-        ref={heading}
-        tabIndex={-1}
-        className="scroll-mt-[calc(var(--header-height)+2rem)] text-3xl outline-none sm:text-4xl"
-      >
+      <h2 ref={heading} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
         Your request is ready
       </h2>
       <p className="mt-3 max-w-[52ch] text-lg">
