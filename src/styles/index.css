@@ -22,13 +22,13 @@
 @font-face {
   font-family: 'Bricolage Grotesque Fallback';
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold');
-  size-adjust: 96%;
+  size-adjust: 92%;
 }
 
 @font-face {
   font-family: 'Instrument Sans Fallback';
   src: local('Arial'), local('ArialMT'), local('Helvetica Neue');
-  size-adjust: 102%;
+  size-adjust: 104.5%;
 }
 
 :root {
