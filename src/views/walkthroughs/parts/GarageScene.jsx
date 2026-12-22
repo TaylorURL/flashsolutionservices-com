@@ -44,7 +44,7 @@ function Stocked() {
 /** A rake and a coiled hose on their hooks at the right end of the wall. */
 function YardTools() {
   return (
-    <>
+    <g transform="translate(-20 0)">
       <path className="f-steel" d="M690 120h18v14h-18ZM742 188h36v14h-36Z" />
       <path className="f-oak" d="M694 128H704V420H694Z" />
       <path className="f-steel" d="M694 418H704L742 470L734 474L699 432L664 474L656 470Z" />
@@ -54,7 +54,7 @@ function YardTools() {
       <path className="hose" d="M742 294Q730 350 762 372" />
       <path className="hose-shine" d="M742 294Q730 350 762 372" />
       <path className="f-lamp" d="M754 364L776 372L770 390L750 382Z" />
-    </>
+    </g>
   );
 }
 

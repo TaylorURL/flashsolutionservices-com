@@ -17,7 +17,7 @@ function FallenPage() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[19rem] lg:max-w-[33rem]">
       <svg viewBox="20 20 350 350" className="house-art">
-        <path d="M140 30h210v270H140z" className="bare" fill="#fff" fillOpacity="0.4" />
+        <path d="M140 30h210v270H140z" className="glow bare" />
         <g transform="rotate(26 150 42)">
           <path d="M146 38h210v270H146z" className="shade bare" />
           <path d="M140 30h210v270H140z" className="f-trim" />
