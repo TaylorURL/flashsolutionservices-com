@@ -239,6 +239,9 @@
 .f-leaf {
   fill: var(--leaf);
 }
+.f-lawn {
+  fill: var(--lawn);
+}
 .f-stone {
   fill: var(--stone);
 }
@@ -654,4 +657,72 @@
   height: 7px;
   margin-top: -1px;
   background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 14px 7px;
+}
+
+/* The street that closes every page, in the last light of the day. */
+.dusk-sky {
+  display: flow-root;
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(#1b2c3c 0 55%, #2a4053 55% 72%, #46596a 72%);
+}
+
+.dusk {
+  --d: clamp(0.72px, 0.075vw, 1.35px);
+  position: relative;
+  height: calc(334 * var(--d));
+  margin-top: 1.75rem;
+}
+
+.dusk-street {
+  --far-line: #14202b;
+  --far-wall: #33495b;
+  --far-roof: #22323f;
+  --far-tree: #2b4346;
+  --far-glass: #22323f;
+  --far-lit: #e8bd58;
+  --linen: #60727f;
+  --slate-dark: #26343f;
+  --brick: #6d4540;
+  --rust: #8d4a38;
+  --trim: #a7b4ba;
+  --lawn: #3f5a4a;
+  --stone: #75838a;
+  --slate: #2c3b47;
+}
+
+.dusk-street,
+.dusk-van {
+  position: absolute;
+  top: 0;
+  width: calc(330 * var(--d));
+  height: calc(340 * var(--d));
+}
+
+.dusk-street {
+  left: 0;
+}
+
+.dusk-van {
+  right: calc(16 * var(--d));
+}
+
+.house-art .beam {
+  fill: var(--lamp);
+  fill-opacity: 0.3;
+}
+
+.house-art .puff {
+  stroke: var(--steel);
+  stroke-opacity: 0.6;
+}
+
+@media (min-width: 1024px) {
+  .dusk-street {
+    left: 4vw;
+  }
+
+  .dusk-van {
+    right: 12vw;
+  }
 }
