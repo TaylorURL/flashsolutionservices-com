@@ -14,7 +14,7 @@ export default function SeeTheFix() {
   const [shown, setShown] = useState(FIXES[0].slug);
   return (
     <section aria-labelledby="see-the-fix" className="bg-paint-sage text-ink">
-      <div className="page flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-8 pt-14 lg:pb-10 lg:pt-20">
+      <div className="page flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-7 pt-12">
         <div>
           <h2 id="see-the-fix" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
             See the fix
