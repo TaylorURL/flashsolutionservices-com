@@ -10,8 +10,16 @@ const KEY_MOVES = {
   ArrowUp: KEY_STEP,
 };
 
-/** One repair before and after, with a handle to wipe between them. `className` sets its shape. */
-export default function RevealScene({ slug, className = 'aspect-[4/3] w-full' }) {
+/**
+ * One repair before and after, with a handle to wipe between them. `className` sets its shape.
+ * `wide` and `focus` are those of ServiceScene.
+ */
+export default function RevealScene({
+  slug,
+  wide = false,
+  focus = 'center',
+  className = 'aspect-[4/3] w-full',
+}) {
   // How much of the width still shows the fault, from the left.
   const [broken, setBroken] = useState(50);
   const beforeTouch = useRef(broken);
@@ -26,11 +34,11 @@ export default function RevealScene({ slug, className = 'aspect-[4/3] w-full' })
   return (
     <div className={`reveal ${className}`} style={{ '--broken': `${broken}%` }}>
       <div className="reveal-layer">
-        <ServiceScene slug={slug} fixed />
+        <ServiceScene slug={slug} fixed wide={wide} focus={focus} />
         <span className="reveal-label reveal-label-after">After</span>
       </div>
       <div className="reveal-layer reveal-before">
-        <ServiceScene slug={slug} />
+        <ServiceScene slug={slug} wide={wide} focus={focus} />
         <span className="reveal-label reveal-label-before">Before</span>
       </div>
       <input

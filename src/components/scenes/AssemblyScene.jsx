@@ -1,3 +1,4 @@
+import { CurtainWindow, Picture, Plant, PlainDoor, Sideboard } from './Furnishings';
 import Room from './Room';
 
 /** The bed's headboard, placed by the middle of its feet. */
@@ -140,13 +141,13 @@ function LooseParts() {
 function Nightstand() {
   return (
     <g>
-      <path className="shade bare" d="M676 530H800V518H690Z" />
-      <path className="f-oak-dark" d="M694 498H708L705 532H697ZM786 498H800V532H789Z" />
-      <path className="f-oak-dark" d="M686 402H812V500H686Z" />
-      <path className="thin" d="M700 416H806V452H700ZM700 460H806V490H700Z" />
+      <path className="shade bare" d="M676 530H826L846 518H690Z" />
+      <path className="f-oak-dark" d="M694 498H708L705 532H697ZM804 498H818L815 532H807Z" />
+      <path className="f-oak-dark" d="M686 402H826V500H686Z" />
+      <path className="thin" d="M700 416H812V452H700ZM700 460H812V490H700Z" />
       <circle className="f-lamp thin" cx="752" cy="434" r="5" />
       <circle className="f-lamp thin" cx="752" cy="475" r="5" />
-      <path className="f-oak-dark" d="M676 390H812V404H676Z" />
+      <path className="f-oak-dark" d="M676 390H836V404H676Z" />
       <path className="f-sage" d="M734 390Q712 362 738 332H764Q790 362 768 390Z" />
       <path className="f-steel thin" d="M745 332V318H757V332Z" />
       <path className="f-butter" d="M700 320L720 236H782L802 320Z" />
@@ -157,28 +158,21 @@ function Nightstand() {
   );
 }
 
-function Window() {
-  return (
-    <g>
-      <path className="f-trim" d="M-10 72H132V316H-10Z" />
-      <path className="f-sky thin" d="M-10 86H118V302H-10Z" />
-      <path className="f-leaf bare" d="M0 301V226Q30 200 56 222Q84 196 117 214V301Z" />
-      <path className="glow bare" d="M0 87H74L0 226Z" />
-      <path className="thin" d="M54 86V302M0 190H118" />
-      <path className="f-trim" d="M-10 312H142V328H-10Z" />
-      <path className="f-linen" d="M144 60H88Q92 170 116 230Q104 300 108 384H148Q138 220 144 60Z" />
-      <path className="seam" d="M104 66Q108 170 128 230M124 66V380" />
-      <path d="M0 58H158" />
-      <circle className="f-ink bare" cx="160" cy="58" r="6" />
-    </g>
-  );
-}
-
-export default function AssemblyScene({ fixed }) {
+export default function AssemblyScene({ fixed, wide }) {
   return (
     <>
       <Room paint="f-clay" horizon={470} />
-      <Window />
+      <CurtainWindow x={40} y={58} />
+      {wide && (
+        <>
+          <Plant x={-340} y={530} scale={1.5} />
+          <g transform="translate(-292 -8)">
+            <Sideboard />
+          </g>
+          <PlainDoor x={972} floor={470} paint="f-trim" />
+          <Picture x={1130} y={120} />
+        </>
+      )}
       <Nightstand />
       {fixed ? (
         <>

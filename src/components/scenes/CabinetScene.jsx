@@ -1,3 +1,4 @@
+import { Plant } from './Furnishings';
 import { Screwdriver } from '../tools/Tools';
 
 const COUNTER = 462;
@@ -58,40 +59,119 @@ function OpenCabinet() {
   );
 }
 
+/** The fronts under the counter: where each starts and how wide it is. */
+const FRONTS = [
+  [-870, 200],
+  [-650, 200],
+  [-430, 200],
+  [-210, 210],
+  [20, 190],
+  [230, 240],
+  [490, 190],
+  [1110, 210],
+  [1340, 210],
+  [1570, 210],
+];
+
+/** Counter runs on both sides of the fridge and the tall cupboard. */
+const RUNS = [
+  [-806, 700],
+  [1092, 1606],
+];
+
 function Counter() {
   return (
     <g>
-      <path className="f-sage" d={`M-6 ${COUNTER + 20}H700V606H-6Z`} />
+      {RUNS.map(([from, to]) => (
+        <g key={from}>
+          <path className="f-sage" d={`M${from} ${COUNTER + 20}H${to}V606H${from}Z`} />
+          <path
+            className="shade bare"
+            d={`M${from} ${COUNTER + 20}H${to}V${COUNTER + 30}H${from}Z`}
+          />
+          <path className="f-oak" d={`M${from} ${COUNTER}H${to + 8}V${COUNTER + 20}H${from}Z`} />
+        </g>
+      ))}
       <path
         className="thin"
-        d="M20 500H210V552H20ZM230 500H470V552H230ZM490 500H680V552H490ZM20 566H210V606M20 566V606M230 606V566H470V606M490 606V566H680V606"
+        d={FRONTS.map(
+          ([x, width]) => `M${x} 500h${width}v52h${-width}ZM${x} 606V566h${width}V606`
+        ).join('')}
       />
       <path
         className="f-steel thin"
-        d="M94 520H136V528H94ZM330 520H372V528H330ZM564 520H606V528H564Z"
+        d={FRONTS.map(([x, width]) => `M${x + width / 2 - 21} 520h42v8h-42Z`).join('')}
       />
-      <path className="shade bare" d={`M-6 ${COUNTER + 20}H700V${COUNTER + 30}H-6Z`} />
-      <path className="f-oak" d={`M-6 ${COUNTER}H708V${COUNTER + 20}H-6Z`} />
       <path
         className="seam"
-        d={`M10 ${COUNTER + 8}Q120 ${COUNTER + 14} 260 ${COUNTER + 7}T520 ${COUNTER + 9}T700 ${COUNTER + 7}`}
+        d={`M10 ${COUNTER + 8}Q120 ${COUNTER + 14} 260 ${COUNTER + 7}T520 ${COUNTER + 9}T700 ${COUNTER + 7}M-700 ${COUNTER + 8}Q-400 ${COUNTER + 14} -60 ${COUNTER + 8}M1110 ${COUNTER + 9}Q1300 ${COUNTER + 14} 1590 ${COUNTER + 7}`}
       />
     </g>
   );
 }
 
 function Splash() {
-  const rows = [330, 363, 396, 429];
-  const joints = rows
+  const joints = [330, 363, 396, 429]
     .map((y, row) =>
-      Array.from({ length: 13 }, (_, index) => `M${index * 60 + (row % 2) * 30} ${y}v33`).join('')
+      Array.from(
+        { length: 41 },
+        (_, index) => `M${index * 60 - 800 + (row % 2) * 30} ${y}v33`
+      ).join('')
     )
     .join('');
   return (
     <g>
-      <path className="f-tile thin" d={`M-6 330H700V${COUNTER}H-6Z`} />
-      <path className="grout" d={`M0 363H700M0 396H700M0 429H700${joints}`} />
-      <path className="shade bare" d="M-6 330H700V344H-6Z" />
+      <path className="f-tile bare" d={`M-806 330H1606V${COUNTER}H-806Z`} />
+      <path className="thin" d="M-806 330H1606" />
+      <path className="grout" d={`M-800 363H1600M-800 396H1600M-800 429H1600${joints}`} />
+    </g>
+  );
+}
+
+function Window() {
+  return (
+    <g>
+      <path className="f-trim" d="M-66 52H96V306H-66Z" />
+      <path className="f-sky thin" d="M-52 66H82V292H-52Z" />
+      <path
+        className="f-leaf bare"
+        d="M-51 291V206Q-28 184 -4 206Q22 190 44 208Q62 188 81 200V291Z"
+      />
+      <path className="glow bare" d="M-20 67H48L-51 200V110Z" />
+      <path className="thin" d="M-52 178H82M15 66V292" />
+      <path className="f-linen" d="M-62 56H92V112Q76 124 60 112T28 112T-4 112T-36 112T-62 112Z" />
+      <path className="seam" d="M-36 62V108M-4 62V108M28 62V108M60 62V108" />
+      <path className="f-trim" d="M-76 302H106V318H-76Z" />
+    </g>
+  );
+}
+
+/** Two shut wall cupboards left of the window, a tall one past the fridge and an open shelf beyond it. */
+function MoreCupboards() {
+  return (
+    <g>
+      <path className="f-butter bare" d="M881 328H906V600H881Z" />
+      <path className="shade bare" d="M-448 326H-84V340H-448Z" />
+      <path className="f-sage" d="M-454 34H-96V326H-454Z" />
+      <path className="f-sage" d="M-464 -6H-86V22L-96 36H-454L-464 22Z" />
+      <path className="thin" d="M-464 22H-86" />
+      <CabinetDoor x={-448} />
+      <CabinetDoor x={-274} pull={13} />
+
+      <path className="f-trim" d="M-392 420H-352V462H-392ZM-340 404H-300V462H-340Z" />
+      <path className="f-oak" d="M-396 410H-348V422H-396ZM-344 394H-296V406H-344Z" />
+      <Plant x={-160} y={462} scale={0.8} />
+
+      <path className="f-sage" d="M906 34H1092V606H906Z" />
+      <path className="f-sage" d="M896 -6H1102V22L1092 36H906L896 22Z" />
+      <path className="thin" d="M896 22H1102M922 52H1076V330H922ZM922 352H1076V606M922 352V606" />
+      <path className="seam" d="M946 76H1052V306H946ZM946 376H1052V606M946 376V606" />
+      <path className="f-steel" d="M934 226H945V290H934ZM934 376H945V440H934Z" />
+
+      <path className="shade bare" d="M1150 206H1350V220H1150Z" />
+      <path className="f-trim thin" d="M1160 150H1200V190H1160ZM1290 158H1330V190H1290Z" />
+      <path className="f-rust thin" d="M1222 130H1262V190H1222Z" />
+      <path className="f-oak" d="M1140 190H1346V206H1140Z" />
     </g>
   );
 }
@@ -129,35 +209,21 @@ function FruitBowl() {
 function Fridge() {
   return (
     <g>
-      <path className="f-trim" d="M712 84Q712 72 724 72H812V612H712Z" />
-      <path d="M712 256H806" />
+      <path className="f-trim" d="M712 84Q712 72 724 72H868Q880 72 880 84V612H712Z" />
+      <path d="M712 256H880" />
       <path className="f-steel thin" d="M728 176H738V240H728ZM728 274H738V360H728Z" />
-      <path className="f-lamp thin" d="M758 120H806V172H758Z" />
-      <path className="thin" d="M768 134H800M768 146H800" />
-      <circle className="f-rust thin" cx="782" cy="120" r="5" />
+      <path className="f-lamp thin" d="M762 120H818V176H762Z" />
+      <path className="thin" d="M772 136H808M772 150H800" />
+      <circle className="f-rust thin" cx="790" cy="120" r="5" />
+      <path className="shade bare" d="M866 74H879V606H866Z" />
     </g>
   );
 }
 
-function Window() {
-  return (
-    <g>
-      <path className="f-trim" d="M-10 52H96V306H-10Z" />
-      <path className="f-sky thin" d="M-10 66H82V292H-10Z" />
-      <path className="f-leaf bare" d="M0 291V214Q22 190 44 208Q62 188 81 200V291Z" />
-      <path className="glow bare" d="M0 67H54L0 190Z" />
-      <path className="thin" d="M-10 178H82" />
-      <path className="f-linen" d="M-10 56H92V112Q76 124 60 112T28 112T-10 112Z" />
-      <path className="seam" d="M28 62V108M60 62V108" />
-      <path className="f-trim" d="M-10 302H106V318H-10Z" />
-    </g>
-  );
-}
-
-export default function CabinetScene({ fixed }) {
+export default function CabinetScene({ fixed, wide }) {
   return (
     <>
-      <path className="f-butter bare" d="M0 0H800V600H0Z" />
+      <path className="f-butter bare" d="M-800 0H1600V600H-800Z" />
       <path className="glow bare" d="M0 0H220L60 330H0Z" opacity="0.4" />
       <Splash />
       <Window />
@@ -172,6 +238,7 @@ export default function CabinetScene({ fixed }) {
       <Hinge x={666} y={74} />
       <Hinge x={666} y={264} />
       <Counter />
+      {wide && <MoreCupboards />}
       <Fridge />
       <Kettle />
       <FruitBowl />

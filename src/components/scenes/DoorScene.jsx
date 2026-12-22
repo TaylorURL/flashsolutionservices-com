@@ -1,4 +1,4 @@
-import { Plant } from './Furnishings';
+import { Bookcase, CurtainWindow, Picture, Plant } from './Furnishings';
 import Room from './Room';
 
 const FLOOR = 500;
@@ -154,10 +154,18 @@ function Boots() {
   );
 }
 
-export default function DoorScene({ fixed }) {
+export default function DoorScene({ fixed, wide }) {
   return (
     <>
       <Room paint="f-plaster" horizon={FLOOR} />
+      {wide && (
+        <>
+          <Bookcase x={-352} y={526} />
+          <CurtainWindow x={-120} y={74} />
+          <Bookcase x={920} y={526} />
+          <Picture x={1092} y={130} />
+        </>
+      )}
       <CoatHooks />
       <Boots />
       <path className="f-trim" d="M640 96H740V226H640Z" />

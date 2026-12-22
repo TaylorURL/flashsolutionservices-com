@@ -1,4 +1,4 @@
-import { Picture, Sideboard } from './Furnishings';
+import { Bookcase, CurtainWindow, Picture, PlainDoor, Sideboard } from './Furnishings';
 import Room from './Room';
 import { PaintCan } from '../tools/Tools';
 
@@ -61,26 +61,37 @@ function Debris() {
 function Armchair() {
   return (
     <g>
-      <path className="shade bare" d="M612 532H800V514H640Z" />
-      <path className="f-oak-dark" d="M650 506H668L664 536H655Z" />
-      <path className="f-rust" d="M690 300Q690 246 742 242H810V480H690Z" />
-      <path className="seam" d="M716 268Q708 300 712 380M762 250V380" />
-      <circle className="f-ink bare" cx="762" cy="300" r="3.5" />
-      <path className="f-rust" d="M690 400H810V446H690Z" />
-      <path className="f-rust" d="M690 446H810V512H690Z" />
+      <path className="shade bare" d="M612 532H904L930 514H640Z" />
+      <path className="f-oak-dark" d="M650 506H668L664 536H655ZM876 506H894L889 536H880Z" />
+      <path className="f-rust" d="M690 300Q690 246 742 242H802Q854 246 854 300V480H690Z" />
+      <path className="seam" d="M716 268Q708 300 712 380M772 250V380M828 268Q836 300 832 380" />
+      <circle className="f-ink bare" cx="772" cy="300" r="3.5" />
+      <path className="f-rust" d="M690 400H854V446H690Z" />
+      <path className="f-rust" d="M690 446H854V512H690Z" />
       <path className="f-butter" d="M716 332L778 312L802 388L736 408Z" />
       <path className="seam" d="M730 328L752 402M746 322L768 396M762 318L784 392" />
       <path className="f-rust" d="M636 370Q636 340 666 340T698 370V512H636Z" />
       <path className="thin" d="M650 372Q650 354 666 354T684 372V504" />
       <path className="shade bare" d="M684 372V510H697V370Q694 352 682 346Q688 360 684 372Z" />
+      <path className="f-rust" d="M846 370Q846 340 876 340T908 370V512H846Z" />
+      <path className="thin" d="M860 372Q860 354 876 354T894 372V504" />
+      <path className="shade bare" d="M894 372V510H907V370Q904 352 892 346Q898 360 894 372Z" />
     </g>
   );
 }
 
-export default function WallScene({ fixed }) {
+export default function WallScene({ fixed, wide }) {
   return (
     <>
       <Room paint="f-fern" />
+      {wide && (
+        <>
+          <Bookcase x={-352} y={512} />
+          <PlainDoor x={-130} paint="f-butter" />
+          <CurtainWindow x={974} y={66} />
+          <PlainDoor x={1240} paint="f-butter" />
+        </>
+      )}
       <Sideboard />
       {fixed ? (
         <>
