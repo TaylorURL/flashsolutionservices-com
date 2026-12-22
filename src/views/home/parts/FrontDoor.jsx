@@ -27,7 +27,7 @@ export default function FrontDoor({ className }) {
           <path className="home-lawn" d="M140 530H460V700H140Z" />
           <path className="f-stone" d="M258 530H342L430 700H170Z" />
           <Van x={318} y={512} scale={0.78} />
-          <Worker pose="wave" x={290} y={684} scale={3.3} />
+          <Worker pose="carry" x={284} y={684} scale={3.3} />
         </g>
         <path className="f-trim" d="M118 690V34H482V690H452V64H148V690Z" />
         <path className="f-trim" d="M106 18H494V40H106Z" />

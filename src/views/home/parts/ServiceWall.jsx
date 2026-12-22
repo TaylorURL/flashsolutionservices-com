@@ -5,6 +5,7 @@ import { servicePath, services } from '../../../constants/services/ServiceConsta
 import { useJobList } from '../../../hooks/requests/useJobList';
 import FloorTools from './FloorTools';
 import RequestList from './RequestList';
+import WallShelf from './WallShelf';
 
 // How each picture hangs, in the order of the services: its place on the wall, its shape and its moulding.
 const BESIDE_LIST = [
@@ -74,7 +75,12 @@ export default function ServiceWall() {
     <section aria-labelledby="what-we-fix" className="bg-paint-clay">
       <div className="page">
         <div className="grid gap-x-[5vw] lg:grid-cols-[minmax(20rem,25rem)_1fr]">
-          <RequestList />
+          <div className="flex flex-col">
+            <div className="grow">
+              <RequestList />
+            </div>
+            <WallShelf className="mt-16 max-lg:hidden" />
+          </div>
           <div className="pt-16 lg:pt-24">
             <h2 id="what-we-fix" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
               What we fix

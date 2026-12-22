@@ -16,13 +16,10 @@ export default function HowItGoes() {
       >
         How it goes
       </h2>
-      <ol className="grid border-y-2 border-ink md:grid-cols-3">
+      <ol className="grid gap-0.5 border-y-2 border-ink bg-ink md:grid-cols-3">
         {steps.map(({ step, text }) => (
-          <li
-            key={step}
-            className="flex flex-col border-ink max-md:border-b-2 max-md:last:border-b-0 md:border-r-2 md:last:border-r-0"
-          >
-            <StepScene step={step} className="aspect-[4/3] w-full md:aspect-[5/6]" />
+          <li key={step} className="flex flex-col">
+            <StepScene step={step} className="aspect-[4/3] w-full md:aspect-square" />
             <p className="grow border-t-2 border-ink bg-white px-gutter py-6 font-display text-[clamp(1.5rem,2.6vw,2.75rem)] font-extrabold leading-[1.05] tracking-tight md:px-[2.5vw] md:py-9">
               {text}
             </p>

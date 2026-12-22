@@ -1,7 +1,7 @@
 /** Two clouds and a few birds, for the open sky over the roofs. */
-export function StreetSky({ className }) {
+export function StreetSky() {
   return (
-    <svg className={`house-art !h-auto ${className}`} viewBox="0 0 560 130" aria-hidden="true">
+    <svg className="house-art !h-auto" viewBox="0 0 560 130" aria-hidden="true">
       <path
         className="f-trim"
         d="M24 116Q8 114 12 98Q16 84 34 88Q40 58 74 62Q92 32 126 50Q158 42 164 72Q194 70 192 96Q192 116 172 116Z"

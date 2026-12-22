@@ -189,8 +189,9 @@
   fill: var(--lawn);
 }
 
-/* The figures are drawn small; up close their ink line stays as fine as the door's. */
-.home-doorway * {
+/* Drawings shown far larger than they were drawn keep the ink line they started with. */
+.home-doorway *,
+.home-reveal .scene-art * {
   vector-effect: non-scaling-stroke;
 }
 

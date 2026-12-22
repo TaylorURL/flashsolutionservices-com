@@ -31,7 +31,9 @@ export default function GoodTimes() {
         <h2 id="good-times" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
           Good times to call
         </h2>
-        <StreetSky className="max-w-[36rem] max-md:hidden" />
+        <div className="w-full max-w-[36rem] max-md:hidden">
+          <StreetSky />
+        </div>
       </div>
       <ul
         className="home-street"

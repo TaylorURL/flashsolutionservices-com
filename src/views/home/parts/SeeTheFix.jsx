@@ -37,11 +37,11 @@ export default function SeeTheFix() {
           ))}
         </div>
       </div>
-      <div className="border-y-2 border-ink">
+      <div className="home-reveal border-y-2 border-ink">
         <RevealScene
           key={shown}
           slug={shown}
-          className="h-[min(112vw,80svh)] w-full lg:h-[78svh]"
+          className="h-[min(112vw,80svh)] w-full lg:h-[min(86svh,58vw)]"
         />
       </div>
       <p className="page py-5 text-lg">
