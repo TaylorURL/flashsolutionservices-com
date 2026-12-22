@@ -72,7 +72,7 @@ function FramedService({ service, hanging }) {
 /** The visitor's slip and the eight services, as pictures hung on one painted wall. */
 export default function ServiceWall() {
   return (
-    <section aria-labelledby="what-we-fix" className="bg-paint-clay">
+    <section aria-labelledby="what-we-fix" className="border-t-2 border-ink bg-paint-clay">
       <div className="page">
         <div className="grid gap-x-[5vw] lg:grid-cols-[minmax(20rem,25rem)_1fr]">
           <div className="flex flex-col">
