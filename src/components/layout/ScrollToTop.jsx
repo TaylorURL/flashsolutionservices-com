@@ -18,13 +18,18 @@ export default function ScrollToTop() {
       first.current = false;
       return;
     }
-    if (navigationType === 'POP') {
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    // An anchor typed into the address bar also arrives as POP, but the router never wrote its history entry.
+    const typed = target && window.history.state === null;
+    if (navigationType === 'POP' && !typed) {
       window.scrollTo({ top: positions.current.get(key) ?? 0, behavior: 'instant' });
       return;
     }
-    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
     if (target) {
       target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // Without a tabindex a section cannot take focus, and Tab would carry on from the link just followed.
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
       return;
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
