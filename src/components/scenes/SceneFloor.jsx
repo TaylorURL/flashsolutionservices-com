@@ -7,18 +7,25 @@ const JOINTS = [0.62, 0.24, 0.82, 0.42];
 const SPREAD = 1.45;
 
 /**
- * The baseboard and wood floor of every room, `width` units wide from `x`. Boards fan out from the middle of the width.
+ * The baseboard and wood floor of every room, `width` units wide from `x`. Boards fan out from `middle`:
+ * a floor drawn beside a scene passes 400, the middle of the scene, and its boards line up with the ones there.
  * It runs from 58 units above `horizon`, the line where wall meets floor, down to 600. The svg around it needs the
  * classes `house-art scene-art` and cuts off the board ends at its sides.
  */
-export default function SceneFloor({ width, x = 0, horizon = 486, floor = 'f-oak' }) {
+export default function SceneFloor({
+  width,
+  x = 0,
+  middle = x + width / 2,
+  horizon = 486,
+  floor = 'f-oak',
+}) {
   const end = x + width;
-  const middle = x + width / 2;
   const drop = BOTTOM - horizon;
   const at = (from, share) =>
     `${(middle + (from - middle) * (1 + (SPREAD - 1) * share)).toFixed(0)} ${(horizon + drop * share).toFixed(0)}`;
-  const half = Math.ceil(width / 2 / BOARD);
-  const boards = Array.from({ length: half * 2 + 1 }, (_, index) => index - half);
+  const first = Math.floor((Math.min(x, middle) - middle) / BOARD);
+  const last = Math.ceil((Math.max(end, middle) - middle) / BOARD);
+  const boards = Array.from({ length: last - first + 1 }, (_, index) => index + first);
   const start = (board) => middle + board * BOARD - 20;
 
   return (
