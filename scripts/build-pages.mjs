@@ -20,6 +20,17 @@ if (!sheet) throw new Error('No stylesheet link in the built page');
 const css = readFileSync(join(dist, sheet[1]), 'utf8');
 template = template.replace(sheet[0], () => `<style>${css}</style>`);
 
+const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
+
+// The scripts a view needs, asked for in the head so they do not wait for the first script to run.
+function viewScripts(view, found = new Set()) {
+  const { file, imports = [] } = manifest[view];
+  if (found.has(file)) return found;
+  found.add(file);
+  imports.forEach((key) => viewScripts(key, found));
+  return found;
+}
+
 function headHTML({ title, canonical, meta, jsonLd }) {
   return [
     `<title>${escape(title)}</title>`,
@@ -37,9 +48,13 @@ function headHTML({ title, canonical, meta, jsonLd }) {
 }
 
 function writePage(path, file) {
-  const { html, ...head } = renderPage(path);
+  const { html, view, ...head } = renderPage(path);
+  const preloads = [...viewScripts(view)]
+    .filter((file) => !template.includes(file))
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`)
+    .join('\n    ');
   const page = template
-    .replace('<!--head-->', () => headHTML(head))
+    .replace('<!--head-->', () => `${headHTML(head)}\n    ${preloads}`)
     .replace('<!--app-->', () => html);
   if (page === template) throw new Error('The page template lost its placeholders');
   mkdirSync(dirname(join(dist, file)), { recursive: true });
@@ -62,5 +77,6 @@ writeFileSync(
     : 'User-agent: *\nDisallow: /\n'
 );
 
+rmSync(join(dist, '.vite'), { recursive: true, force: true });
 rmSync(server, { recursive: true, force: true });
 console.log(`Wrote ${pagePaths.length} pages, 404.html, sitemap.xml and robots.txt`);

@@ -20,7 +20,7 @@ export default function FormField({ id, label, as = 'input', hint, error, ...res
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={described || undefined}
         // iOS zooms the page into any field set smaller than 16px.
-        className="mt-2 block min-h-[3.25rem] w-full rounded-sm border border-ink-body bg-white px-4 py-3 text-[max(1.0625rem,16px)] text-ink transition-colors duration-150 hover:border-ink aria-[invalid=true]:border-danger"
+        className="mt-2 block min-h-[3.25rem] w-full rounded-sm border-2 border-ink bg-white px-4 py-3 text-[max(1.0625rem,16px)] text-ink aria-[invalid=true]:border-danger"
         {...rest}
       />
       {error && <FieldError id={`${id}-error`}>{error}</FieldError>}

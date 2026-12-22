@@ -1,9 +1,13 @@
+import '../../styles/Home.css';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema } from '../../utils/seo/StructuredDataUtility';
+import GoodTimes from './parts/GoodTimes';
 import HouseHero from './parts/HouseHero';
 import HowItGoes from './parts/HowItGoes';
-import RequestList from './parts/RequestList';
-import ServiceIndex from './parts/ServiceIndex';
+import Questions from './parts/Questions';
+import SeeTheFix from './parts/SeeTheFix';
+import ServiceWall from './parts/ServiceWall';
+import WalkthroughInvite from './parts/WalkthroughInvite';
 
 const metadata = {
   title: 'Flash Solution Services | Handyman services',
@@ -20,11 +24,12 @@ export default function HomeView() {
   return (
     <>
       <HouseHero />
-      <div className="page grid gap-x-[5vw] lg:grid-cols-[minmax(20rem,25rem)_1fr]">
-        <RequestList />
-        <ServiceIndex />
-      </div>
+      <ServiceWall />
+      <SeeTheFix />
+      <GoodTimes />
       <HowItGoes />
+      <WalkthroughInvite />
+      <Questions />
     </>
   );
 }

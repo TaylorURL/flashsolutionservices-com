@@ -1,20 +1,31 @@
-const steps = ['Send the list of what needs fixing.', 'We look it over with you.', 'We fix it.'];
+import StepScene from '../../../components/scenes/StepScene';
 
+const steps = [
+  { step: 'list', text: 'Send the list of what needs fixing.' },
+  { step: 'look', text: 'We look it over with you.' },
+  { step: 'fix', text: 'We fix it.' },
+];
+
+/** Three rooms side by side with no gap, so the job reads left to right as one strip. */
 export default function HowItGoes() {
   return (
-    <section aria-labelledby="how-it-goes" className="bg-panel">
-      <div className="page section grid gap-8 lg:grid-cols-[minmax(20rem,25rem)_1fr] lg:gap-x-[5vw]">
-        <h2 id="how-it-goes" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
-          How it goes
-        </h2>
-        <ol className="font-display text-[clamp(1.75rem,3.4vw,3rem)] font-bold leading-[1.1] tracking-tight text-ink">
-          {steps.map((step) => (
-            <li key={step} className="border-t border-ink-line py-5 first:border-t-0 first:pt-0">
-              {step}
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section aria-labelledby="how-it-goes" className="bg-paint-butter text-ink">
+      <h2
+        id="how-it-goes"
+        className="page pb-10 pt-14 text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] lg:pb-14 lg:pt-20"
+      >
+        How it goes
+      </h2>
+      <ol className="grid gap-0.5 border-y-2 border-ink bg-ink md:grid-cols-3">
+        {steps.map(({ step, text }) => (
+          <li key={step} className="flex flex-col">
+            <StepScene step={step} className="aspect-[4/3] w-full md:aspect-square" />
+            <p className="grow border-t-2 border-ink bg-white px-gutter py-6 font-display text-[clamp(1.5rem,2.6vw,2.75rem)] font-extrabold leading-[1.05] tracking-tight md:px-[2.5vw] md:py-9">
+              {text}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

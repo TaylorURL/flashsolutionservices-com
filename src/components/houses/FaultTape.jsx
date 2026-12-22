@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { services } from '../../constants/services/ServiceConstants';
+import { findService } from '../../constants/services/ServiceConstants';
 import { useJobList } from '../../hooks/requests/useJobList';
 import TapeStrip from '../tape/TapeStrip';
 
@@ -13,7 +13,7 @@ export default function FaultTape({ slug, x, y, roomyY = y, repair, tilt, fromRi
   const { isPicked, toggle } = useJobList();
   // Only a press peels the tape: a list kept from an earlier page shows its repairs already done.
   const [pressed, setPressed] = useState(false);
-  const { fault } = services.find((service) => service.slug === slug);
+  const { fault } = findService(slug);
   const fixed = isPicked(slug);
   const place = {
     '--tight-y': y,

@@ -11,11 +11,18 @@ export default {
     extend: {
       colors: {
         wall: token('wall'),
-        panel: token('panel'),
         ink: { DEFAULT: token('ink'), body: token('ink-body'), line: token('ink-line'), pale: token('ink-pale') },
         tape: { DEFAULT: token('tape'), deep: token('tape-deep') },
         flash: { DEFAULT: token('flash'), hover: token('flash-hover') },
         danger: token('danger'),
+        paint: {
+          clay: token('paint-clay'),
+          mint: token('paint-mint'),
+          butter: token('paint-butter'),
+          sage: token('paint-sage'),
+          sky: token('paint-sky'),
+          grass: token('paint-grass'),
+        },
       },
       fontFamily: {
         sans: ['Instrument Sans', 'Instrument Sans Fallback', 'system-ui', 'sans-serif'],

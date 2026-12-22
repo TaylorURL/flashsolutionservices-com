@@ -1,0 +1,207 @@
+.house-art.scene-art {
+  stroke-width: 3;
+}
+
+.house-art.scene-art .thin {
+  stroke-width: 1.8;
+}
+
+.house-art.scene-art .bare {
+  stroke: none;
+}
+
+.house-art.scene-art .seam {
+  stroke-width: 1.6;
+}
+
+.house-art.scene-art .grout {
+  stroke-width: 2;
+}
+
+.house-art.scene-art .scrape,
+.house-art.scene-art .crack {
+  stroke-width: 2.4;
+}
+
+.house-art.scene-art .sheen-line {
+  stroke-width: 1.8;
+}
+
+.scene-art .dusk {
+  fill: var(--ink);
+  fill-opacity: 0.28;
+}
+
+.scene-frame {
+  overflow: hidden;
+}
+
+/* The drawing keeps the height of its frame, and what lies past its sides shows as far as the frame reaches. */
+.scene-wide {
+  display: flex;
+  justify-content: center;
+}
+
+.scene-wide .house-art.scene-art {
+  flex: none;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: visible;
+}
+
+/* Auto margins center a drawing that fits and fall to nothing when it does not, which leaves the crop on one side. */
+.scene-wide:is(.scene-start, .scene-end) {
+  justify-content: flex-start;
+}
+
+.scene-wide:is(.scene-start, .scene-end) .scene-art {
+  margin-inline: auto;
+}
+
+.scene-end {
+  flex-direction: row-reverse;
+}
+
+.scene-art .cable {
+  stroke-width: 5;
+}
+
+.scene-art .f-lawn {
+  fill: var(--lawn);
+}
+
+.reveal {
+  --grip: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.reveal-before {
+  clip-path: inset(0 calc(100% - var(--broken)) 0 0);
+}
+
+.reveal-label {
+  position: absolute;
+  top: 1rem;
+  padding: 0.375rem 0.875rem;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.reveal-label-before {
+  left: 1rem;
+}
+
+.reveal-label-after {
+  right: 1rem;
+}
+
+@media (max-width: 639px) {
+  .reveal {
+    --grip: 3rem;
+  }
+
+  .reveal-label {
+    top: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .reveal-label-before {
+    left: 0.75rem;
+  }
+
+  .reveal-label-after {
+    right: 0.75rem;
+  }
+}
+
+/* Wider than the picture by one grip, so the middle of the thumb reaches both edges.
+   The thumb is as tall as the picture, because iOS moves a range only when the thumb itself is touched. */
+.reveal-range {
+  position: absolute;
+  top: 0;
+  left: calc(var(--grip) / -2);
+  width: calc(100% + var(--grip));
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.reveal-range::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.reveal-range::-webkit-slider-thumb {
+  width: var(--grip);
+  height: 100%;
+  appearance: none;
+  background: transparent;
+}
+
+.reveal-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.reveal-range::-moz-range-thumb {
+  width: var(--grip);
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.reveal-line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--broken);
+  width: 0.5rem;
+  translate: -50% 0;
+  border-inline: 2px solid var(--ink);
+  background: var(--tape);
+  pointer-events: none;
+}
+
+.reveal-handle {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  display: grid;
+  width: var(--grip);
+  height: var(--grip);
+  place-items: center;
+  translate: -50% -50%;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--tape);
+  color: var(--ink);
+}
+
+.reveal-range:focus-visible + .reveal-line .reveal-handle {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+/* The figures are drawn at house size and enlarged here, so their lines thin out to match the scene. */
+.house-art.scene-art .scene-figure {
+  stroke-width: 0.9;
+}
+
+.house-art.scene-art .scene-figure :is(.thin, .sheen-line) {
+  stroke-width: 0.6;
+}

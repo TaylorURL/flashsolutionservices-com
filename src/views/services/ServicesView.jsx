@@ -1,8 +1,11 @@
-import RequestLink from '../../components/layout/RequestLink';
+import Worker from '../../components/figures/Worker';
+import Ground from '../../components/grounds/Ground';
+import Standing from '../../components/grounds/Standing';
 import { services } from '../../constants/services/ServiceConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
-import ServiceIndex from './parts/ServiceIndex';
-import ServiceSection from './parts/ServiceSection';
+import NotListed from './parts/NotListed';
+import ServiceBand from './parts/ServiceBand';
+import ToolWall from './parts/ToolWall';
 
 const metadata = {
   title: 'Handyman Services | Flash Solution Services',
@@ -15,28 +18,32 @@ export default function ServicesView() {
   useSEO(metadata);
 
   return (
-    <div className="page section">
-      <h1 className="max-w-[12ch] text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.92]">
-        Small jobs, done right.
-      </h1>
-      <p className="mt-6 max-w-[44ch] text-xl leading-relaxed">
-        Add the ones you need to your list, then send it to us.
-      </p>
-      <div className="mt-14 lg:mt-20 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 xl:gap-24">
-        <ServiceIndex />
-        <div>
-          {services.map((service) => (
-            <ServiceSection key={service.slug} service={service} />
-          ))}
-          <section className="border-t-2 border-ink pt-10 lg:pt-14">
-            <h2 className="text-3xl leading-tight sm:text-4xl">Not on this page? Ask us.</h2>
-            <p className="mb-7 mt-3 max-w-[48ch] text-lg leading-relaxed">
-              Write any other repair in the box on the request form.
+    <>
+      <section className="paint-butter flex flex-col text-ink lg:min-h-[min(calc(100svh-var(--header-height)),56vw)]">
+        <div className="page grid gap-10 pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:pt-16">
+          <div>
+            <h1 className="max-w-[9ch] text-[clamp(3.25rem,7.4vw,7.5rem)] leading-[0.92]">
+              Small jobs, done right.
+            </h1>
+            <p className="mt-6 max-w-[34ch] text-xl leading-snug">
+              Pick a tool to see the work it does. Add the jobs you need to your list, then write
+              your request.
             </p>
-            <RequestLink />
-          </section>
+          </div>
+          <ToolWall className="self-start lg:mb-12" />
         </div>
-      </div>
-    </div>
+        <Ground className="mt-28 lg:mt-auto">
+          <Standing box="-60 -120 120 124" className="services-worker">
+            <Worker pose="carry" />
+          </Standing>
+        </Ground>
+      </section>
+
+      {services.map((service) => (
+        <ServiceBand key={service.slug} service={service} />
+      ))}
+
+      <NotListed />
+    </>
   );
 }

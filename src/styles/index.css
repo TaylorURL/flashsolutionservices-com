@@ -35,7 +35,6 @@
   color-scheme: light;
 
   --wall: #f3f4f1;
-  --panel: #e6e9e6;
   --ink: #14202b;
   --ink-body: #3f4c57;
   --ink-line: rgba(20, 32, 43, 0.22);
@@ -46,6 +45,14 @@
   --flash: #ffc51f;
   --flash-hover: #ffd45c;
   --danger: #b3261e;
+
+  /* The house's own paints, for a whole section as well as a room. Lettering on them is ink, never tape-deep. */
+  --paint-clay: #e9bfa6;
+  --paint-mint: #c4ddd0;
+  --paint-butter: #f3dc9c;
+  --paint-sage: #a5bd9b;
+  --paint-sky: #d3e6ea;
+  --paint-grass: #a9bf86;
 
   /* The one side margin of every section, so words and logo share an edge. */
   --gutter: 1.25rem;

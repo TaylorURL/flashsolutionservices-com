@@ -1,0 +1,209 @@
+/* The baseboard takes the top third of a floor, so the two keep their proportion at any height. */
+.ground {
+  --board: 34%;
+  --seam: rgba(20, 32, 43, 0.3);
+  position: relative;
+  height: 7.5rem;
+  border-block: 2.5px solid var(--ink);
+}
+
+.ground-tile,
+.ground-stone {
+  background:
+    linear-gradient(var(--ink) 0 0) 0 var(--board) / 100% 2.5px no-repeat,
+    linear-gradient(var(--seam) 0 0) 0 6% / 100% 1.5px no-repeat,
+    linear-gradient(var(--trim) 0 0) 0 0 / 100% var(--board) no-repeat,
+    var(--floor);
+}
+
+.house-art.ground-boards {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ground-tile {
+  --floor: conic-gradient(var(--check) 25%, var(--trim) 0 50%, var(--check) 0 75%, var(--trim) 0) 0
+    100% / 5rem 5rem;
+}
+
+.ground-stone {
+  --floor:
+    repeating-linear-gradient(90deg, transparent 0 14rem, var(--seam) 14rem calc(14rem + 1.5px)),
+    var(--stone);
+}
+
+.ground-grass,
+.ground-lawn {
+  height: 5rem;
+  border-top: 0;
+  background: var(--lawn);
+}
+
+.ground-grass::before,
+.ground-lawn::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 2.5px solid var(--ink);
+}
+
+.house-art.ground-fence {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  height: 88px;
+}
+
+.house-art.standing {
+  position: absolute;
+  bottom: 28%;
+  width: auto;
+  stroke-width: 1.4;
+}
+
+.house-art.standing .thin {
+  stroke-width: 0.9;
+}
+
+.house-art.standing .bare {
+  stroke: none;
+}
+
+@media (min-width: 1024px) {
+  .ground {
+    height: 9rem;
+  }
+
+  .ground-grass,
+  .ground-lawn {
+    height: 6rem;
+  }
+}
+
+/* A checkbox drawn like the rest: ink edge, tape when ticked. */
+.check-box {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  margin: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  background: #fff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.check-box:checked::before {
+  content: '';
+  width: 1rem;
+  height: 0.5rem;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+.check-box:checked {
+  background: var(--tape);
+}
+
+/* Painted board with holes for hooks. Framed, it hangs on a wall; bare, it is the wall. */
+.pegboard {
+  background:
+    radial-gradient(circle, var(--oak-dark) 2px, transparent 2.6px) 0 0 / 1.375rem 1.375rem,
+    var(--peg-paint, var(--lumber));
+}
+
+.pegboard-framed {
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 1.75rem 1rem 1.5rem;
+}
+
+/* Questions and answers */
+.question-sheet {
+  border: 2.5px solid var(--ink);
+  background: var(--trim);
+  padding: 0.5rem 1.25rem;
+}
+
+.question + .question {
+  border-top: 2px solid var(--ink-line);
+}
+
+.question summary {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary svg {
+  flex: none;
+  transition: rotate 150ms ease-out;
+}
+
+.question[open] summary svg {
+  rotate: 45deg;
+}
+
+.question p {
+  max-width: 58ch;
+  padding-bottom: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .question-sheet {
+    padding: 1rem 2.5rem;
+  }
+}
+
+/* A clipboard, for lists that go with the visitor */
+.clipboard {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--oak-dark);
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 2.25rem 0.75rem 0.75rem;
+}
+
+.clipboard-paper {
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+@media (min-width: 1024px) {
+  .clipboard {
+    padding: 2.5rem 1rem 1rem;
+  }
+
+  .clipboard-paper {
+    padding: 1.5rem 1.75rem 1.25rem;
+  }
+}
+
+.house-art.clipboard-clip {
+  position: absolute;
+  top: -1.375rem;
+  left: 50%;
+  z-index: 1;
+  width: 8.5rem;
+  height: auto;
+  translate: -50% 0;
+}

@@ -4,9 +4,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
-import { services } from '../../constants/services/ServiceConstants';
+import { servicePath, services } from '../../constants/services/ServiceConstants';
+import MenuStreet from '../houses/MenuStreet';
 import RequestLink from './RequestLink';
+import ServicesMenu from './ServicesMenu';
 import Wordmark from './Wordmark';
+
+// Services has a menu of its own.
+const pageLinks = navLinks.filter((link) => link.to !== '/services');
 
 const iconButton =
   'inline-flex min-h-control min-w-control items-center justify-center rounded border-2 border-ink text-ink';
@@ -40,7 +45,8 @@ export default function Header() {
 
         <div className="flex items-center gap-2.5 md:gap-8">
           <nav aria-label="Main" className="hidden gap-8 md:flex">
-            {navLinks.map((link) => (
+            <ServicesMenu />
+            {pageLinks.map((link) => (
               <NavLink key={link.to} to={link.to} className="bar-link">
                 {link.label}
               </NavLink>
@@ -62,42 +68,53 @@ export default function Header() {
       <dialog
         ref={menu}
         aria-label="Menu"
-        className="phone-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-wall text-ink-body md:hidden"
+        className="phone-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-paint-sky text-ink md:hidden"
       >
-        <div className="page flex h-header items-center justify-between border-b border-ink-line">
-          <Link to="/" onClick={close} className="text-ink">
-            <Wordmark className="text-[1.375rem] sm:text-[1.625rem]" />
-          </Link>
-          <button type="button" aria-label="Close the menu" onClick={close} className={iconButton}>
-            <X size={iconSize.large} aria-hidden="true" />
-          </button>
-        </div>
-        <nav aria-label="Phone menu" className="page pb-10 pt-6">
-          <Link to="/services" onClick={close} className="menu-link">
-            Services
-          </Link>
-          <ul className="mb-6 mt-1 border-b border-ink-line pb-6">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link
-                  to={`/services#${service.slug}`}
-                  onClick={close}
-                  className="flex min-h-control items-center text-lg"
-                >
-                  {service.name}
-                </Link>
-              </li>
+        <div className="flex min-h-full flex-col">
+          <div className="page flex h-header shrink-0 items-center justify-between border-b border-ink-line bg-wall">
+            <Link to="/" onClick={close} className="text-ink">
+              <Wordmark className="text-[1.375rem] sm:text-[1.625rem]" />
+            </Link>
+            <button
+              type="button"
+              aria-label="Close the menu"
+              onClick={close}
+              className={iconButton}
+            >
+              <X size={iconSize.large} aria-hidden="true" />
+            </button>
+          </div>
+          <nav aria-label="Phone menu" className="page pb-8 pt-4">
+            <Link to="/services" onClick={close} className="menu-link">
+              Services
+            </Link>
+            <ul className="mb-3 grid gap-x-4 border-b border-ink-line pb-4 justify-between min-[360px]:grid-cols-[auto_auto] sm:grid-cols-2">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={servicePath(service.slug)}
+                    onClick={close}
+                    className="flex min-h-control items-center text-[0.9375rem] max-[379px]:text-sm sm:text-lg"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {pageLinks.map((link) => (
+              <Link key={link.to} to={link.to} onClick={close} className="menu-link">
+                {link.label}
+              </Link>
             ))}
-          </ul>
-          <Link to="/contact" onClick={close} className="menu-link">
-            Contact
-          </Link>
-          {company.phone && (
-            <a href={phoneHref} className="menu-link tabular-nums">
-              {company.phone}
-            </a>
-          )}
-        </nav>
+            {company.phone && (
+              <a href={phoneHref} className="menu-link tabular-nums">
+                {company.phone}
+              </a>
+            )}
+            <RequestLink onClick={close} className="mt-4 w-full" />
+          </nav>
+          <MenuStreet />
+        </div>
       </dialog>
     </header>
   );

@@ -2,28 +2,34 @@ import { useMemo, useSyncExternalStore } from 'react';
 import { services } from '../../constants/services/ServiceConstants';
 import { JobListContext } from '../../context/requests/JobListContext';
 
-const STORAGE_KEY = 'picked-jobs';
-const NONE = [];
+const STORAGE_KEY = 'job-list';
+const EMPTY = { picked: [], notes: [] };
+// What is typed on the request form, and the notes already written into it. Never stored: it goes with the page.
+let draft = { typed: {}, notes: [] };
 const listeners = new Set();
 let current = null;
 
 function readStored() {
   try {
     const stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    if (!Array.isArray(stored)) return NONE;
-    return services.map((service) => service.slug).filter((slug) => stored.includes(slug));
+    const isService = (slug) => services.some((service) => service.slug === slug);
+    const picked = stored.picked.filter(isService);
+    const notes = stored.notes.filter(
+      (note) => typeof note.text === 'string' && picked.includes(note.service)
+    );
+    return { picked, notes };
   } catch {
-    return NONE;
+    return EMPTY;
   }
 }
 
-function getPicked() {
+function getList() {
   current ??= readStored();
   return current;
 }
 
 // The server and the first paint have no list, so the built markup matches in every browser.
-const getFirstPicked = () => NONE;
+const getFirstList = () => EMPTY;
 
 function subscribe(listener) {
   listeners.add(listener);
@@ -40,17 +46,57 @@ function save(next) {
   listeners.forEach((listener) => listener());
 }
 
+const without = (list, item) => list.filter((other) => other !== item);
+
 function toggle(slug) {
-  const picked = getPicked();
-  save(picked.includes(slug) ? picked.filter((item) => item !== slug) : [...picked, slug]);
+  const { picked, notes } = getList();
+  if (!picked.includes(slug)) save({ picked: [...picked, slug], notes });
+  else {
+    save({ picked: without(picked, slug), notes: notes.filter((note) => note.service !== slug) });
+  }
 }
 
-/** Holds the picked services for the whole app, and keeps them for as long as the tab is open. */
+/** `picks` marks the note that put its service on the list, so the last note of a service takes it off again. */
+function toggleNote(text, service) {
+  const { picked, notes } = getList();
+  const note = notes.find((item) => item.text === text);
+  if (!note) {
+    const picks = !picked.includes(service);
+    save({
+      picked: picks ? [...picked, service] : picked,
+      notes: [...notes, { text, service, picks }],
+    });
+    return;
+  }
+  const rest = without(notes, note);
+  const heir = note.picks && rest.find((item) => item.service === note.service);
+  save({
+    picked: note.picks && !heir ? without(picked, note.service) : picked,
+    notes: rest.map((item) => (item === heir ? { ...item, picks: true } : item)),
+  });
+}
+
+const getDraft = () => draft;
+
+function keepDraft(changes) {
+  draft = { ...draft, ...changes };
+}
+
+/** Holds the visitor's list for the whole app, and keeps it for as long as the tab is open. */
 export default function JobListProvider({ children }) {
-  const picked = useSyncExternalStore(subscribe, getPicked, getFirstPicked);
-  const value = useMemo(
-    () => ({ picked, isPicked: (slug) => picked.includes(slug), toggle }),
-    [picked]
-  );
+  const list = useSyncExternalStore(subscribe, getList, getFirstList);
+  const value = useMemo(() => {
+    const notes = list.notes.map((note) => note.text);
+    return {
+      picked: list.picked,
+      isPicked: (slug) => list.picked.includes(slug),
+      toggle,
+      notes,
+      hasNote: (text) => notes.includes(text),
+      toggleNote,
+      getDraft,
+      keepDraft,
+    };
+  }, [list]);
   return <JobListContext value={value}>{children}</JobListContext>;
 }
