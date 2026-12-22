@@ -35,7 +35,9 @@ export default function NotFoundView() {
           aria-hidden="true"
           className="absolute left-1/2 top-8 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-ink"
         />
-        <TapeStrip tilt={-5} className="font-display text-3xl font-extrabold lg:text-5xl">Page missing</TapeStrip>
+        <TapeStrip tilt={-5} className="font-display text-3xl font-extrabold lg:text-5xl">
+          Page missing
+        </TapeStrip>
       </div>
     </div>
   );
