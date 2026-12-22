@@ -10,10 +10,10 @@ export default function ServicesMenu() {
   const [open, setOpen] = useState(false);
   const root = useRef(null);
   const button = useRef(null);
-  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return undefined;
+    const close = () => setOpen(false);
     const onPress = (event) => !root.current.contains(event.target) && setOpen(false);
     const onKey = (event) => {
       if (event.key !== 'Escape') return;
@@ -22,9 +22,12 @@ export default function ServicesMenu() {
     };
     document.addEventListener('pointerdown', onPress);
     document.addEventListener('keydown', onKey);
+    // The menu outlives a page, so Back and Forward have to shut it.
+    window.addEventListener('popstate', close);
     return () => {
       document.removeEventListener('pointerdown', onPress);
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('popstate', close);
     };
   }, [open]);
 
@@ -33,7 +36,7 @@ export default function ServicesMenu() {
       ref={root}
       className="relative"
       onBlur={(event) => {
-        if (event.relatedTarget && !root.current.contains(event.relatedTarget)) close();
+        if (event.relatedTarget && !root.current.contains(event.relatedTarget)) setOpen(false);
       }}
     >
       <button
@@ -62,7 +65,7 @@ export default function ServicesMenu() {
             <li key={service.slug}>
               <Link
                 to={servicePath(service.slug)}
-                onClick={close}
+                onClick={() => setOpen(false)}
                 aria-current={pathname === servicePath(service.slug) ? 'page' : undefined}
                 className="group flex h-full flex-col rounded px-3 py-2.5 transition-colors duration-150 hover:bg-paint-sky aria-[current]:bg-paint-sky"
               >
@@ -74,7 +77,7 @@ export default function ServicesMenu() {
         </ul>
         <Link
           to="/services"
-          onClick={close}
+          onClick={() => setOpen(false)}
           className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
         >
           See every service

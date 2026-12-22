@@ -22,7 +22,7 @@ const barButton =
 /** The bar at the top of every page. On phones its links open as a full screen over the page. */
 export default function Header() {
   const menu = useRef(null);
-  const { pathname, key } = useLocation();
+  const { pathname } = useLocation();
   const close = () => menu.current?.close();
 
   // Covers the back button; a link in the menu closes it on the press.
@@ -45,8 +45,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2.5 md:gap-8">
           <nav aria-label="Main" className="hidden gap-8 md:flex">
-            {/* A new one for every page visited, so it is shut after Back and Forward too. */}
-            <ServicesMenu key={key} />
+            <ServicesMenu />
             {pageLinks.map((link) => (
               <NavLink key={link.to} to={link.to} className="bar-link">
                 {link.label}
@@ -95,7 +94,7 @@ export default function Header() {
                   <Link
                     to={servicePath(service.slug)}
                     onClick={close}
-                    className="flex min-h-control items-center text-[0.9375rem] sm:text-lg"
+                    className="flex min-h-control items-center text-[0.9375rem] max-[379px]:text-sm sm:text-lg"
                   >
                     {service.name}
                   </Link>
