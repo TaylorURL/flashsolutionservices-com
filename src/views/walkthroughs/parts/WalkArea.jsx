@@ -31,6 +31,7 @@ export default function WalkArea({ area: { slug, name, scene, paint, side, groun
               <label key={text} className="walk-check">
                 <input
                   type="checkbox"
+                  className="check-box"
                   checked={hasNote(text)}
                   onChange={() => toggleNote(text, service)}
                 />
