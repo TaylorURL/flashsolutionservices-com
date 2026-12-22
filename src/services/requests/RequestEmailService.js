@@ -27,6 +27,6 @@ export function buildRequest({ jobs, details, name, phone, email, address, days 
     body,
     mailto:
       company.email &&
-      `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`,
   };
 }

@@ -6,7 +6,7 @@ export default function JobChoices() {
   const { isPicked, toggle } = useJobList();
   return (
     <fieldset className="min-w-0">
-      <legend className="font-semibold text-ink">Jobs on your list</legend>
+      <legend className="font-semibold text-ink">Which jobs do you need?</legend>
       <div className="mt-2 grid border-t border-ink-line sm:grid-cols-2 sm:gap-x-8">
         {services.map(({ slug, name }) => (
           <label
