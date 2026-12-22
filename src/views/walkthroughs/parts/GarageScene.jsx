@@ -81,7 +81,7 @@ const PANELS = [128, 224, 320, 416];
 /** A garage with its things in a pile, or up on two new shelves. */
 export default function GarageScene({ fixed }) {
   return (
-    <div className="scene-frame h-full w-full">
+    <div className="scene-frame garage-frame h-full w-full">
       <svg
         className="house-art scene-art"
         viewBox="0 0 800 600"

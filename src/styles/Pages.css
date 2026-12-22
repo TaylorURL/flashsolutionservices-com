@@ -776,6 +776,14 @@
   background: var(--trim);
 }
 
+.holder-tubes .holder-item:nth-child(odd)::after {
+  border-left: 2.5px solid var(--ink);
+}
+
+.holder-tubes .holder-item:nth-child(even)::after {
+  border-right: 2.5px solid var(--ink);
+}
+
 .holder-tubes .house-art.holder-mark {
   align-self: center;
   height: 6rem;
@@ -1048,6 +1056,14 @@
 
   .holder-tubes .holder-item::after {
     height: 1.75rem;
+  }
+
+  .holder-tubes .holder-item:not(:first-child)::after {
+    border-left: 0;
+  }
+
+  .holder-tubes .holder-item:not(:last-child)::after {
+    border-right: 0;
   }
 
   .holder-tubes .house-art.holder-mark {
@@ -1705,6 +1721,20 @@
 
   .walk:not(.walk-above) .walk-scene {
     aspect-ratio: auto;
+  }
+
+  /* A narrow frame crops the garage door, never the things beside it. */
+  .garage-frame {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .garage-frame .scene-art {
+    flex: none;
+    width: auto;
+    min-width: 100%;
+    height: 100%;
+    aspect-ratio: 61 / 60;
   }
 
   .walk-left .walk-scene {
