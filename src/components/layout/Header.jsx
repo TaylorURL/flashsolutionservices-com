@@ -11,7 +11,8 @@ import Wordmark from './Wordmark';
 const iconButton =
   'inline-flex min-h-control min-w-control items-center justify-center rounded border-2 border-ink text-ink';
 
-const barButton = '!min-h-control !px-4 max-[359px]:!px-3 max-[359px]:!text-sm';
+const barButton =
+  '!min-h-control !px-4 max-[389px]:!px-2 max-[389px]:!text-sm max-[339px]:!whitespace-normal';
 
 /** The bar at the top of every page. On phones its links open as a full screen over the page. */
 export default function Header() {
