@@ -100,9 +100,9 @@ export function Toolbox({ x, y }) {
 }
 
 /** A hammer hanging head up, placed by the middle of its head's top. */
-export function Hammer({ x, y, turn = 0 }) {
+export function Hammer({ x, y }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+    <g transform={`translate(${x} ${y})`}>
       <path className="f-oak" d="M-8 28H8L12 156Q0 164 -12 156Z" />
       <path className="f-steel" d="M-28 0H18Q36 0 44 18L38 22Q28 14 18 18V28H-18V22H-28Z" />
       <path className="seam" d="M-3 46L-5 146M4 46L6 146" />

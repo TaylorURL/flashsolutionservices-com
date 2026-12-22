@@ -114,7 +114,7 @@ export const pageLayouts = {
     signsAs: 'row',
     jobsAs: 'carton',
     ground: 'wood',
-    desk: 'oak',
+    desk: 'slate',
     paper: 'lid',
     flip: true,
     titles: {
@@ -145,7 +145,7 @@ export const pageLayouts = {
     opening: 'right',
     focus: 'center',
     order: ['signs', 'tell', 'jobs'],
-    paints: { opening: 'sky', signs: 'butter', jobs: 'sky', questions: 'grass' },
+    paints: { opening: 'sky', signs: 'butter', jobs: 'sky', questions: 'clay' },
     walls: { signs: 'planks' },
     signsAs: 'right',
     jobsAs: 'pickets',

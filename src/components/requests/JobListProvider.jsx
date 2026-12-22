@@ -4,6 +4,8 @@ import { JobListContext } from '../../context/requests/JobListContext';
 
 const STORAGE_KEY = 'job-list';
 const EMPTY = { picked: [], notes: [] };
+// What is typed on the request form, and the notes already written into it. Never stored: it goes with the page.
+let draft = { typed: {}, notes: [] };
 const listeners = new Set();
 let current = null;
 
@@ -74,6 +76,12 @@ function toggleNote(text, service) {
   });
 }
 
+const getDraft = () => draft;
+
+function keepDraft(changes) {
+  draft = { ...draft, ...changes };
+}
+
 /** Holds the visitor's list for the whole app, and keeps it for as long as the tab is open. */
 export default function JobListProvider({ children }) {
   const list = useSyncExternalStore(subscribe, getList, getFirstList);
@@ -86,6 +94,8 @@ export default function JobListProvider({ children }) {
       notes,
       hasNote: (text) => notes.includes(text),
       toggleNote,
+      getDraft,
+      keepDraft,
     };
   }, [list]);
   return <JobListContext value={value}>{children}</JobListContext>;

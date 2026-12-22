@@ -1,13 +1,15 @@
 import { useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
+import { services } from '../../constants/services/ServiceConstants';
 import ServiceScene from './ServiceScene';
 
 const KEY_STEP = 5;
+// How far each key moves the handle to the right.
 const KEY_MOVES = {
   ArrowLeft: -KEY_STEP,
-  ArrowDown: -KEY_STEP,
+  ArrowDown: KEY_STEP,
   ArrowRight: KEY_STEP,
-  ArrowUp: KEY_STEP,
+  ArrowUp: -KEY_STEP,
 };
 
 /**
@@ -22,6 +24,7 @@ export default function RevealScene({
 }) {
   // How much of the width still shows the fault, from the left.
   const [broken, setBroken] = useState(50);
+  const { name } = services.find((service) => service.slug === slug);
   const beforeTouch = useRef(broken);
 
   const nudge = (event) => {
@@ -43,14 +46,16 @@ export default function RevealScene({
       </div>
       <input
         type="range"
+        // The repair shows to the right of the handle, so its share grows from right to left.
+        dir="rtl"
         className="reveal-range"
         min="0"
         max="100"
         step="0.1"
-        value={broken}
-        aria-label="Slide between before and after"
+        value={100 - broken}
+        aria-label={`${name}, before and after`}
         aria-valuetext={`${Math.round(100 - broken)}% fixed`}
-        onChange={(event) => setBroken(Number(event.target.value))}
+        onChange={(event) => setBroken(100 - Number(event.target.value))}
         onKeyDown={nudge}
         onPointerDown={() => {
           beforeTouch.current = broken;

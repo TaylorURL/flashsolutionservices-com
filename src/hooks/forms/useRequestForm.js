@@ -46,19 +46,31 @@ export function useRequestForm() {
   const form = useRef(null);
   // Until the script runs, the browser would send the form itself and put the visitor's details in the address.
   const ready = useSyncExternalStore(neverChanges, inBrowser, inBuiltPage);
-  const { isPicked, picked, toggle, notes } = useJobList();
+  const { isPicked, picked, toggle, notes, getDraft, keepDraft } = useJobList();
   const notesWritten = useRef(false);
   const [typed, setTyped] = useState(nothingTyped);
   const [earlyTicks, setEarlyTicks] = useState([]);
   const [errors, setErrors] = useState({});
   const [request, setRequest] = useState(null);
 
+  const keep = (values) => {
+    setTyped(values);
+    keepDraft({ typed: values });
+  };
+
   // Boxes ticked before the script loaded join the saved list. Two steps, because the saved
   // list is only read once this first effect has run.
   useEffect(() => {
+    const { typed: kept } = getDraft();
+    const { elements } = form.current;
+    fields.forEach((field) => {
+      elements[field].value ||= kept[field] ?? '';
+    });
     const early = read(form.current);
     setEarlyTicks(early.jobs);
-    setTyped(early);
+    keep(early);
+    // Runs once: from then on the fields are the visitor's.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     earlyTicks.filter((slug) => !isPicked(slug)).forEach(toggle);
@@ -66,22 +78,29 @@ export function useRequestForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [earlyTicks]);
 
-  // The ticked notes open the text box once; from then on the words in it are the visitor's own.
+  // The ticked notes go into the text box once. A line the visitor took out stays out, and a note unticked since the
+  // last look at the form comes out.
   useEffect(() => {
-    if (notesWritten.current || !notes.length) return;
+    const written = getDraft().notes;
+    if (notesWritten.current || (!notes.length && !written.length)) return;
     notesWritten.current = true;
     const { details } = form.current.elements;
+    const lines = details.value
+      .split('\n')
+      .filter((line) => !written.includes(line.trim()) || notes.includes(line.trim()));
     // The browser can put back what was in the box, notes included.
-    const lines = details.value.split('\n').map((line) => line.trim());
-    const missing = notes.filter((note) => !lines.includes(note));
-    details.value = [...missing, details.value].filter(Boolean).join('\n');
-    setTyped(read(form.current));
+    const present = [...written, ...lines.map((line) => line.trim())];
+    const missing = notes.filter((note) => !present.includes(note));
+    details.value = [...missing, lines.join('\n')].filter(Boolean).join('\n');
+    keepDraft({ notes });
+    keep(read(form.current));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notes]);
 
   const change = (event) => {
     // A written request no longer matches the form once a field changes.
     setRequest(null);
-    setTyped(read(event.currentTarget));
+    keep(read(event.currentTarget));
     // Messages already showing clear as they are fixed; new ones wait for the next submit.
     if (!Object.keys(errors).length) return;
     const current = check(read(event.currentTarget));
