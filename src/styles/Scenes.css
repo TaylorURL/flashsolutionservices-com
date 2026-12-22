@@ -1,0 +1,43 @@
+.house-art.scene-art {
+  stroke-width: 3;
+}
+
+.house-art.scene-art .thin {
+  stroke-width: 1.8;
+}
+
+.house-art.scene-art .bare {
+  stroke: none;
+}
+
+.house-art.scene-art .seam {
+  stroke-width: 1.6;
+}
+
+.house-art.scene-art .grout {
+  stroke-width: 2;
+}
+
+.house-art.scene-art .scrape,
+.house-art.scene-art .crack {
+  stroke-width: 2.4;
+}
+
+.house-art.scene-art .sheen-line {
+  stroke-width: 1.8;
+}
+
+/* Raw wood where paint has rubbed off. */
+.scene-art .raw-line {
+  stroke: var(--lumber);
+  stroke-width: 3;
+}
+
+.scene-art .dusk {
+  fill: var(--ink);
+  fill-opacity: 0.28;
+}
+
+.scene-frame {
+  overflow: hidden;
+}
