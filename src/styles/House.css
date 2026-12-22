@@ -1,0 +1,503 @@
+.house-stage {
+  --clay: #e9bfa6;
+  --mint: #c4ddd0;
+  --butter: #f3dc9c;
+  --plaster: #e6e2d6;
+  --fern: #a5bd9b;
+  --sage: #7f9c86;
+  --rust: #c9623f;
+  --lamp: #f4c95d;
+  --oak: #d9ad74;
+  --oak-dark: #a87446;
+  --lumber: #ecd2a0;
+  --card: #cf9f68;
+  --card-dark: #ab7b48;
+  --brick: #b9604a;
+  --slate: #56636b;
+  --slate-dark: #3d4a53;
+  --steel: #b7c0c4;
+  --linen: #f5efe2;
+  --trim: #fdfcf8;
+  --tile: #eef2ee;
+  --check: #dcd3c0;
+  --basin: #d5dfdd;
+  --sky: #d3e6ea;
+  --leaf: #6f9460;
+  --lawn: #a9bf86;
+  --stone: #d6d3c8;
+  --screen: #2b3a44;
+  --cavity: #33302d;
+}
+
+.house-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.house-art .thin {
+  stroke-width: 1.2;
+}
+
+.house-art .bare {
+  stroke: none;
+}
+
+.house-art .seam {
+  stroke-width: 1;
+  stroke-opacity: 0.35;
+}
+
+.house-art .seam-light {
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-opacity: 0.22;
+}
+
+.house-art .grout {
+  stroke: var(--sage);
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+}
+
+.house-art .scrape,
+.house-art .crack {
+  stroke-width: 1.6;
+}
+
+.house-art .scrape {
+  stroke: var(--rust);
+}
+
+.house-art .leaf-line {
+  stroke-width: 1.4;
+  stroke-opacity: 0.5;
+}
+
+.house-art .tuft {
+  stroke-width: 1.4;
+  stroke-opacity: 0.6;
+}
+
+.house-art .on-cavity {
+  stroke: var(--steel);
+}
+
+.house-art .sheen-line {
+  stroke: var(--steel);
+  stroke-width: 1.2;
+}
+
+.house-art .bead-edge {
+  stroke-width: 6.5;
+}
+
+.house-art .bead {
+  stroke: var(--trim);
+  stroke-width: 3.5;
+}
+
+.house-art .fresh-paint {
+  fill: #fff;
+  fill-opacity: 0.16;
+}
+
+.house-art .shade {
+  fill: var(--ink);
+  fill-opacity: 0.1;
+}
+
+.house-art .glow {
+  fill: #fff;
+  fill-opacity: 0.45;
+}
+
+.house-art .light {
+  fill: #fff6d8;
+  fill-opacity: 0.45;
+}
+
+.house-art .sheen {
+  fill: #fff;
+  fill-opacity: 0.12;
+}
+
+.f-ink {
+  fill: var(--ink);
+}
+.f-clay {
+  fill: var(--clay);
+}
+.f-mint {
+  fill: var(--mint);
+}
+.f-butter {
+  fill: var(--butter);
+}
+.f-plaster {
+  fill: var(--plaster);
+}
+.f-fern {
+  fill: var(--fern);
+}
+.f-sage {
+  fill: var(--sage);
+}
+.f-rust {
+  fill: var(--rust);
+}
+.f-lamp {
+  fill: var(--lamp);
+}
+.f-oak {
+  fill: var(--oak);
+}
+.f-oak-dark {
+  fill: var(--oak-dark);
+}
+.f-lumber {
+  fill: var(--lumber);
+}
+.f-card {
+  fill: var(--card);
+}
+.f-card-dark {
+  fill: var(--card-dark);
+}
+.f-card-tape {
+  fill: var(--lumber);
+}
+.f-brick {
+  fill: var(--brick);
+}
+.f-slate {
+  fill: var(--slate);
+}
+.f-slate-dark {
+  fill: var(--slate-dark);
+}
+.f-steel {
+  fill: var(--steel);
+}
+.f-linen {
+  fill: var(--linen);
+}
+.f-trim {
+  fill: var(--trim);
+}
+.f-tile {
+  fill: var(--tile);
+}
+.f-check {
+  fill: var(--check);
+}
+.f-basin {
+  fill: var(--basin);
+}
+.f-sky {
+  fill: var(--sky);
+}
+.f-leaf {
+  fill: var(--leaf);
+}
+.f-stone {
+  fill: var(--stone);
+}
+.f-screen {
+  fill: var(--screen);
+}
+.f-cavity {
+  fill: var(--cavity);
+}
+
+/* One house unit, --u, is one unit of every drawing, so rooms, roof and tape stay in step at any size. */
+.house-stage {
+  container-type: inline-size;
+  position: relative;
+  overflow: clip;
+}
+
+.house-scene {
+  --u: calc(100cqw / 470);
+  --house-left: 20;
+  --roof-top: 14;
+  --house-bottom: 1156;
+  --scene: 1430;
+  --yard-top: 1176;
+  --yard-left: -14;
+  position: relative;
+  height: calc(var(--scene) * var(--u));
+}
+
+.house-panel {
+  position: absolute;
+  left: calc(var(--house-left) * var(--u));
+  width: calc(430 * var(--u));
+  height: calc(244 * var(--u));
+}
+
+.house-bedroom {
+  top: calc((var(--roof-top) + 150) * var(--u));
+}
+
+.house-bathroom {
+  top: calc((var(--roof-top) + 394) * var(--u));
+}
+
+.house-kitchen {
+  top: calc((var(--roof-top) + 638) * var(--u));
+}
+
+.house-living-room {
+  top: calc((var(--roof-top) + 882) * var(--u));
+}
+
+.house-roof {
+  top: calc(var(--roof-top) * var(--u));
+  left: calc((var(--house-left) - 18) * var(--u));
+  width: calc(466 * var(--u));
+  height: calc(150 * var(--u));
+}
+
+.house-roof-wide {
+  display: none;
+}
+
+.house-yard {
+  top: calc(var(--yard-top) * var(--u));
+  left: calc(var(--yard-left) * var(--u));
+  width: calc(500 * var(--u));
+  height: calc(204 * var(--u));
+}
+
+.house-lawn {
+  position: absolute;
+  inset: calc((var(--house-bottom) - 16) * var(--u)) 0 0;
+  border-top: 2px solid var(--ink);
+  background: var(--lawn);
+}
+
+@media (min-width: 640px) {
+  .house-scene {
+    --u: calc(100cqw / 920);
+    --house-left: 36;
+    --house-bottom: 668;
+    --yard-top: 688;
+    --yard-left: 210;
+    --scene: 930;
+  }
+
+  .house-art .house-join {
+    display: none;
+  }
+
+  .house-bathroom,
+  .house-living-room {
+    left: calc((var(--house-left) + 418) * var(--u));
+  }
+
+  .house-bathroom {
+    top: calc((var(--roof-top) + 150) * var(--u));
+  }
+
+  .house-kitchen,
+  .house-living-room {
+    top: calc((var(--roof-top) + 394) * var(--u));
+  }
+
+  .house-roof {
+    left: calc((var(--house-left) - 30) * var(--u));
+    width: calc(908 * var(--u));
+  }
+
+  .house-roof-wide {
+    display: block;
+  }
+
+  .house-roof-tall {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .house-scene {
+    --u: max(0.66px, min(100cqw / 1480, (100svh - var(--header-height) - 1rem) / 762));
+    --house-left: 582;
+    --yard-top: 504;
+    --yard-left: 82;
+    --scene: 748;
+    width: calc(1480 * var(--u));
+    margin-inline: auto;
+  }
+
+  /* The lawn runs past the scene to both edges of the window. */
+  .house-lawn {
+    inset-inline: -100cqw;
+  }
+
+  .house-far-fence {
+    display: none;
+  }
+
+  .house-words {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    pointer-events: none;
+  }
+
+  .house-words > * {
+    pointer-events: auto;
+  }
+}
+
+.fault {
+  --y: var(--tight-y);
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  display: inline-flex;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  white-space: nowrap;
+  font-size: max(0.875rem, 13.5 * var(--u));
+  translate: 0 -50%;
+}
+
+.fault-left {
+  left: calc(var(--x) * var(--u));
+}
+
+.fault-right {
+  right: calc(var(--x) * var(--u));
+  justify-content: flex-end;
+}
+
+/* The longest label takes two lines where one would run through the kitchen wall. */
+.fault-cabinets .fault-tape {
+  max-width: 9.4em;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (min-width: 385px) and (max-width: 639px),
+  (min-width: 810px) and (max-width: 1023px),
+  (min-width: 1300px) and (min-height: 770px) {
+  .fault {
+    --y: var(--roomy-y);
+  }
+
+  .fault-cabinets .fault-tape {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
+.fault-tape {
+  padding: 0.375rem 0.875rem;
+  filter: drop-shadow(0 1px 1px rgba(20, 32, 43, 0.35));
+  transition: transform 150ms ease-out;
+}
+
+.fault-check {
+  position: absolute;
+  display: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* A fixed fault is a check mark at its repair; the tape still peels from where it was stuck. */
+.fault[aria-pressed='true'] {
+  top: calc(var(--repair-y) * var(--u));
+  right: auto;
+  left: calc(var(--repair-x) * var(--u));
+  justify-content: center;
+  translate: -50% -50%;
+}
+
+.fault[aria-pressed='true'] .fault-tape {
+  position: absolute;
+  top: calc(50% + (var(--y) - var(--repair-y)) * var(--u));
+  left: calc(50% + (var(--x) - var(--repair-x)) * var(--u));
+  width: max-content;
+  translate: 0 -50%;
+  visibility: hidden;
+}
+
+.fault-right[aria-pressed='true'] .fault-tape {
+  right: calc(50% - (430 - var(--x) - var(--repair-x)) * var(--u));
+  left: auto;
+}
+
+.fault[aria-pressed='true'] .fault-check {
+  display: inline-flex;
+}
+
+@media (hover: hover) {
+  .fault:hover .fault-tape {
+    transform: rotate(calc(var(--tilt) - 2deg)) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fault-pressed[aria-pressed='true'] .fault-tape {
+    animation: tape-peel 460ms ease-in;
+  }
+
+  .fault-pressed[aria-pressed='true'] .fault-check {
+    animation: check-in 160ms 300ms ease-out backwards;
+  }
+}
+
+@keyframes tape-peel {
+  0% {
+    visibility: visible;
+    transform: rotate(var(--tilt));
+    transform-origin: 0 50%;
+  }
+  45% {
+    transform: perspective(300px) rotateY(-38deg) rotate(-14deg) translateY(-6px);
+    transform-origin: 0 50%;
+    opacity: 1;
+  }
+  100% {
+    visibility: visible;
+    transform: perspective(300px) translate(26px, 90px) rotateY(-50deg) rotate(28deg);
+    transform-origin: 0 50%;
+    opacity: 0;
+  }
+}
+
+@keyframes check-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* A slip off a paper pad, torn along the bottom. */
+.house-slip {
+  filter: drop-shadow(0 1px 0 var(--ink-line)) drop-shadow(0 6px 14px rgba(20, 32, 43, 0.14));
+}
+
+.house-slip::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 7px;
+  margin-top: -1px;
+  background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 14px 7px;
+}
