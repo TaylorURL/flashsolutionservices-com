@@ -40,8 +40,9 @@ export default function SeeTheFix() {
           key={shown}
           slug={shown}
           wide
-          // A wide scene is drawn 1280 by 600, so at this shape none of it is cut.
-          className="mx-auto aspect-[4/3] w-full max-w-[120rem] md:aspect-[32/15]"
+          // The whole height always shows. The band fits under its heading in one window where it can,
+          // and stays between 1280 and 1600 of the drawing's units wide.
+          className="aspect-[4/3] w-full md:aspect-auto md:h-[max(37.5vw,min(46.875vw,100svh-17rem))]"
         />
       </div>
       <p className="page py-5 text-lg">
