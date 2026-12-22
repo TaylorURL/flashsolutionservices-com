@@ -1,13 +1,54 @@
 const PICKET = 'v-70l7 -9l7 9v70Z';
 
-function Gate() {
+const GATE_PICKETS = [0.03, 0.29, 0.55, 0.81];
+
+function ShutGate() {
   return (
-    <>
-      <path className="f-trim" d="M0 108H77V115H0ZM0 148H77V155H0Z" />
-      <path className="f-trim" d="M2 148L72 115H80L10 155H2Z" />
-      <path className="f-trim" d={[3, 23, 43, 63].map((x) => `M${x} 168${PICKET}`).join('')} />
+    <g transform="translate(265 2)">
+      <path className="f-rust" d="M0 108H77V115H0ZM0 148H77V155H0Z" />
+      <path className="f-rust" d="M2 148L70 115H77L10 155H2Z" />
+      <path className="f-rust" d={[3, 23, 43, 63].map((x) => `M${x} 168${PICKET}`).join('')} />
       <path className="f-steel thin" d="M-3 109H16V113H-3ZM-3 149H16V153H-3Z" />
-    </>
+      <path className="f-steel" d="M66 126H92V131H66Z" />
+      <circle className="f-ink bare" cx="74" cy="128.5" r="2" />
+    </g>
+  );
+}
+
+/** The gate swung toward the viewer. `along` runs from the hinge to the free end, `down` from top to bottom. */
+function openGatePoint(along, down) {
+  const top = 101 + 3 * along;
+  const bottom = 170 + 24 * along;
+  return `${(266 + 52 * along).toFixed(1)} ${(top + down * (bottom - top)).toFixed(1)}`;
+}
+
+function openGateBar(from, to) {
+  const thick = 0.1;
+  return `M${openGatePoint(0, from)}L${openGatePoint(0.97, to)}L${openGatePoint(0.97, to + thick)}L${openGatePoint(0, from + thick)}Z`;
+}
+
+function OpenGate() {
+  const pickets = GATE_PICKETS.map((start) => {
+    const end = start + 0.18;
+    const corners = [
+      [start, 1],
+      [start, 0],
+      [start + 0.09, -0.12],
+      [end, 0],
+      [end, 1],
+    ];
+    return `M${corners.map(([along, down]) => openGatePoint(along, down)).join('L')}Z`;
+  });
+  return (
+    <g>
+      <path className="shade bare" d="M266 172L318 196H334L280 172Z" />
+      <path className="f-rust" d={openGateBar(0.1, 0.1) + openGateBar(0.7, 0.7)} />
+      <path className="f-rust" d={openGateBar(0.68, 0.14)} />
+      <path className="f-rust" d={pickets.join('')} />
+      <path className="f-steel thin" d="M262 109H275V113H262ZM262 151H275V155H262Z" />
+      <path className="f-steel" d="M311 138L327 141V147L311 144Z" />
+      <path className="f-steel" d="M341 124H349V138H341Z" />
+    </g>
   );
 }
 
@@ -23,7 +64,7 @@ export default function Yard({ fixed }) {
 
       <path
         className="f-oak-dark"
-        d="M104 172Q110 130 106 92L96 70L102 68L112 88L118 62L124 63L120 96Q118 136 126 172Z"
+        d="M102 168Q108 130 105 92L94 70L101 67L112 86L119 62L126 63L124 96Q124 136 130 168Z"
       />
       <path
         className="f-leaf"
@@ -60,22 +101,7 @@ export default function Yard({ fixed }) {
         d="M40 186q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8M186 192q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8M432 190q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8"
       />
 
-      {fixed ? (
-        <g transform="translate(265 2)">
-          <Gate />
-          <path className="f-steel" d="M66 126H92V131H66Z" />
-          <circle className="f-ink bare" cx="74" cy="128.5" r="2" />
-        </g>
-      ) : (
-        <>
-          <path className="scrape" d="M322 200Q338 194 344 180M314 196Q328 191 334 180" />
-          <g transform="translate(265 2) skewY(19) scale(0.62 1)">
-            <Gate />
-            <path className="f-steel" d="M70 126H92V131H70Z" />
-          </g>
-          <path className="f-steel" d="M345 122h5v16h-5Z" />
-        </>
-      )}
+      {fixed ? <ShutGate /> : <OpenGate />}
       <path
         className="f-trim"
         d="M254 176V84H264V176ZM346 176V84H356V176ZM251 84L259 74L267 84ZM343 84L351 74L359 84Z"

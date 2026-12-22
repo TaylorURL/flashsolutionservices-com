@@ -30,7 +30,7 @@ export default function RequestList() {
         Your list
       </h2>
       <p role="status" className="sr-only">
-        {picked.length > 0 && `On your list: ${picked.map(nameOf).join(', ')}.`}
+        {picked.length ? `On your list: ${picked.map(nameOf).join(', ')}.` : 'Your list is empty.'}
       </p>
       {picked.length ? (
         <ul className="mt-4 border-t border-ink-line">

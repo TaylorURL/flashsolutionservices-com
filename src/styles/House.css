@@ -95,6 +95,20 @@
   stroke-width: 1.2;
 }
 
+.house-art .bead-edge {
+  stroke-width: 6.5;
+}
+
+.house-art .bead {
+  stroke: var(--trim);
+  stroke-width: 3.5;
+}
+
+.house-art .fresh-paint {
+  fill: #fff;
+  fill-opacity: 0.16;
+}
+
 .house-art .shade {
   fill: var(--ink);
   fill-opacity: 0.1;
@@ -202,10 +216,6 @@
 .f-cavity {
   fill: var(--cavity);
 }
-.f-grime {
-  fill: var(--card-dark);
-  fill-opacity: 0.45;
-}
 
 /* One house unit, --u, is one unit of every drawing, so rooms, roof and tape stay in step at any size. */
 .house-stage {
@@ -284,6 +294,10 @@
     --scene: 930;
   }
 
+  .house-art .house-join {
+    display: none;
+  }
+
   .house-bathroom,
   .house-living-room {
     left: calc((var(--house-left) + 418) * var(--u));
@@ -345,6 +359,7 @@
 }
 
 .fault {
+  --y: var(--tight-y);
   position: absolute;
   top: calc(var(--y) * var(--u));
   display: inline-flex;
@@ -357,12 +372,32 @@
 }
 
 .fault-left {
-  left: calc(var(--left) * var(--u));
+  left: calc(var(--x) * var(--u));
 }
 
 .fault-right {
-  right: calc(var(--right) * var(--u));
+  right: calc(var(--x) * var(--u));
   justify-content: flex-end;
+}
+
+/* The longest label takes two lines where one would run through the kitchen wall. */
+.fault-cabinets .fault-tape {
+  max-width: 9.4em;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (min-width: 385px) and (max-width: 639px),
+  (min-width: 810px) and (max-width: 1023px),
+  (min-width: 1300px) and (min-height: 770px) {
+  .fault {
+    --y: var(--roomy-y);
+  }
+
+  .fault-cabinets .fault-tape {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 .fault-tape {
@@ -384,9 +419,27 @@
   color: var(--ink);
 }
 
+/* A fixed fault is a check mark at its repair; the tape still peels from where it was stuck. */
+.fault[aria-pressed='true'] {
+  top: calc(var(--repair-y) * var(--u));
+  right: auto;
+  left: calc(var(--repair-x) * var(--u));
+  justify-content: center;
+  translate: -50% -50%;
+}
+
 .fault[aria-pressed='true'] .fault-tape {
   position: absolute;
+  top: calc(50% + (var(--y) - var(--repair-y)) * var(--u));
+  left: calc(50% + (var(--x) - var(--repair-x)) * var(--u));
+  width: max-content;
+  translate: 0 -50%;
   visibility: hidden;
+}
+
+.fault-right[aria-pressed='true'] .fault-tape {
+  right: calc(50% - (430 - var(--x) - var(--repair-x)) * var(--u));
+  left: auto;
 }
 
 .fault[aria-pressed='true'] .fault-check {

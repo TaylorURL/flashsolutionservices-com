@@ -110,9 +110,9 @@ export default function LivingRoom({ wallFixed, screenFixed }) {
       <path className="f-butter thin" d="M289 137H295V152H289Z" />
       <path className="f-trim thin" d="M295 132H300V152H295Z" />
 
-      {!wallFixed && <DrywallHole />}
+      {wallFixed ? <path className="fresh-paint bare" d="M74 54H140V108H74Z" /> : <DrywallHole />}
       {screenFixed ? <WallTV /> : <FloorTV />}
-      <CutFrame foundation />
+      <CutFrame foundation joined />
     </>
   );
 }

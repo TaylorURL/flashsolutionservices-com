@@ -1,20 +1,17 @@
 import CutFrame from './CutFrame';
 import RoomShell from './RoomShell';
 
-function CrackedCaulk() {
+const SOUND_BEAD = 'M56 131H204';
+const PEELING_BEAD =
+  'M56 131H76M85 131H103M126 131H136M145 131H158Q173 131 175 120Q176 107 164 107Q155 109 159 116';
+
+function Caulk({ sound }) {
+  const bead = sound ? SOUND_BEAD : PEELING_BEAD;
   return (
     <g>
-      <path
-        className="f-grime bare"
-        d="M56 134L62 126L74 130L83 123L96 130L110 127L118 131L134 122L146 130L160 126L170 131L184 125L196 134Z"
-      />
-      <path
-        className="f-ink thin"
-        d="M56 133L70 131L82 132L92 129.5L104 132L118 131L136 129.5L146 132L160 130.5L174 132L186 130L198 133L186 134.5L168 134L152 135.5L134 134L116 136L98 134L80 135Z"
-      />
-      <path className="f-trim thin" d="M88 131Q92 118 100 121Q106 125 100 128Q97 124 94 133Z" />
-      <path className="f-trim thin" d="M150 133Q156 144 163 141Q166 137 161 136Q159 139 156 132Z" />
-      <path className="thin" d="M84 129L80 118L84 110M136 129L141 116L137 106M172 131L178 120" />
+      {!sound && <path className="f-cavity bare" d="M54 129H206V134H54Z" />}
+      <path className="bead-edge" d={bead} />
+      <path className="bead" d={bead} />
     </g>
   );
 }
@@ -43,11 +40,7 @@ export default function Bathroom({ fixed }) {
       <circle className="f-steel" cx="94" cy="112" r="4.5" />
 
       <path className="f-basin" d="M54 134H206L216 144H44Z" />
-      {fixed ? (
-        <path className="f-trim thin" d="M52 130Q53 129 56 129H204Q208 129 208 131L209 136H51Z" />
-      ) : (
-        <CrackedCaulk />
-      )}
+      <Caulk sound={fixed} />
       <path className="f-trim" d="M42 142H218Q223 142 223 147T218 152H42Q37 152 37 147T42 142Z" />
       <path className="f-trim" d="M44 152H216L212 206H48Z" />
       <path className="seam" d="M56 162H204L201 197H59Z" />
@@ -97,7 +90,7 @@ export default function Bathroom({ fixed }) {
 
       <path className="f-sage" d="M250 201H330L338 213H246Z" />
       <path className="seam" d="M254 204H329L334 210H251Z" />
-      <CutFrame />
+      <CutFrame joined />
     </>
   );
 }
