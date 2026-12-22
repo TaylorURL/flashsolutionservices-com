@@ -1,9 +1,10 @@
-.house-stage {
-  --clay: #e9bfa6;
-  --mint: #c4ddd0;
-  --butter: #f3dc9c;
+/* On the root, so any drawing on any page can use the paints. */
+:root {
+  --clay: var(--paint-clay);
+  --mint: var(--paint-mint);
+  --butter: var(--paint-butter);
   --plaster: #e6e2d6;
-  --fern: #a5bd9b;
+  --fern: var(--paint-sage);
   --sage: #7f9c86;
   --rust: #c9623f;
   --lamp: #f4c95d;
@@ -21,9 +22,9 @@
   --tile: #eef2ee;
   --check: #dcd3c0;
   --basin: #d5dfdd;
-  --sky: #d3e6ea;
+  --sky: var(--paint-sky);
   --leaf: #6f9460;
-  --lawn: #a9bf86;
+  --lawn: var(--paint-grass);
   --stone: #d6d3c8;
   --screen: #2b3a44;
   --cavity: #33302d;
