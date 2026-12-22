@@ -38,9 +38,10 @@
   - `Cat`: `pose` is sleep, sit, walk or loaf. Put it in a page once; the footer shows it only where the page has none, set in `Footer.jsx`.
   - `Worker`: `pose` is ladder, carry, kneel or wave. Never name the worker or call them the owner.
   - `Van`: `ladder` straps one to the roof. Its lettering stays readable when flipped. Never put a phone number or a plate on it.
-- `src/components/scenes/` holds one close-up per service, before and after, 800 by 600. Show one with `ServiceScene`, or `RevealScene` to wipe between the two. Keep each under 12 KB gzipped.
+- `src/components/scenes/` holds one close-up per service, before and after, 800 by 600. Show one with `ServiceScene`, or `RevealScene` to wipe between the two. `wide` keeps the full height and carries the room out to the sides, for a frame wider than 4 to 3. Keep each under 12 KB gzipped.
 - `DuskStreet` closes every page. It is the day street with darker paints, set on `.dusk-street`; recolor it there, not in the drawing.
 - `MenuStreet` closes the phone menu. It shares `Skyline`, `FenceRun` and `Street` with the hero and the footer.
+- Use the shared parts before drawing another: `CheckBox`, `Clipboard`, `Pegboard`, `QuestionList`, and `Ground` with `Standing` for a floor and what stands on it. `components/tools/Tools.jsx` has the hand tools. Their styles are in `src/styles/Parts.css`.
 - Give every SVG pattern an id no other drawing on the page uses. Chrome draws nothing from a pattern in a hidden svg, so a shared id can empty a drawing elsewhere. `name` sets it on the shared ones.
 - Nothing moves unless it is tapped or dragged, and with reduced motion it changes without moving.
 

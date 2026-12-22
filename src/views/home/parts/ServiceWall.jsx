@@ -95,9 +95,8 @@ export default function ServiceWall() {
             <FramedService key={service.slug} service={service} hanging={UNDER_LIST[index]} />
           ))}
         </ul>
-        <FloorTools className="home-standing mt-14 lg:mt-10" />
       </div>
-      <div className="home-floor" />
+      <FloorTools />
     </section>
   );
 }
