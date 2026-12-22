@@ -1,35 +1,32 @@
 import { company } from '../../constants/companies/CompanyConstants';
+import { services } from '../../constants/services/ServiceConstants';
 
-/** The kinds of work a visitor can pick on the estimate form. */
-export const jobTypes = [
-  'Driveway',
-  'Patio',
-  'Foundation or house pad',
-  'Garage or shop slab',
-  'Sidewalk',
-  'Repair or replacement',
-  'Commercial or industrial',
-  'Dirt work or civil',
-  'Municipal or utility',
-  'Something else',
-];
+const line = (label, value) => value.trim() && `${label}: ${value.trim()}`;
 
-// The site has no backend: a request is an email written here and sent from the visitor's own mail app.
-// The plain text comes back too, so the page can show it when no mail app opens.
-export function buildEstimateRequest({ name, phone, email, address, job, details }) {
-  const subject = `Estimate request: ${job}`;
+/**
+ * Writes a visitor's request as plain text. The site has no backend, so the text is shown on the page.
+ * `mailto` opens the same text in the visitor's mail app, and is '' while the company has no email.
+ *
+ * @param {{ jobs: string[], details: string, name: string, phone: string, email: string, address: string, days: string }} request
+ */
+export function buildRequest({ jobs, details, name, phone, email, address, days }) {
+  const picked = services.filter((service) => jobs.includes(service.slug));
   const body = [
-    `Name: ${name.trim()}`,
-    phone.trim() && `Phone: ${phone.trim()}`,
-    email.trim() && `Email: ${email.trim()}`,
-    `Job: ${job}`,
-    `Job address: ${address.trim()}`,
-    details.trim() && `\n${details.trim()}`,
+    line('Name', name),
+    line('Phone', phone),
+    line('Email', email),
+    line('Job address', address),
+    line('Best days', days),
+    picked.length > 0 && `\nJobs:\n${picked.map((service) => `- ${service.name}`).join('\n')}`,
+    details.trim() && `\nWhat needs fixing:\n${details.trim()}`,
   ]
     .filter(Boolean)
     .join('\n');
+  const subject = `Repair request from ${name.trim()}`;
   return {
     body,
-    mailto: `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    mailto:
+      company.email &&
+      `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
   };
 }
