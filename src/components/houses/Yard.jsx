@@ -1,3 +1,6 @@
+import Worker from '../figures/Worker';
+import Lantern from './Lantern';
+
 const PICKET = 'v-70l7 -9l7 9v70Z';
 
 const GATE_PICKETS = [0.03, 0.29, 0.55, 0.81];
@@ -52,7 +55,21 @@ function OpenGate() {
   );
 }
 
-export default function Yard({ fixed }) {
+function Mailbox() {
+  return (
+    <g transform="translate(462 208)">
+      <path className="shade bare" d="M-6 1Q8 5 24 0L6 -4Z" />
+      <path className="f-oak" d="M-4 0V-44H4V0Z" />
+      <path className="f-slate" d="M-20 -44V-56Q-20 -66 -11 -66H14Q22 -66 22 -56V-44Z" />
+      <path className="f-slate-dark" d="M-20 -44V-56Q-20 -66 -11 -66T-2 -56V-44Z" />
+      <path className="f-rust thin" d="M8 -56V-74H18V-68H11V-56Z" />
+      <path className="thin" d="M-13 -54H-9" />
+    </g>
+  );
+}
+
+/** The fence, the front walk and whoever is on it. `finished` is every fault in the house fixed. */
+export default function Yard({ fixed, finished, climbing }) {
   return (
     <>
       <defs>
@@ -84,18 +101,19 @@ export default function Yard({ fixed }) {
         d="M400 152Q406 146 412 151M424 142Q432 136 438 142M438 158Q446 152 452 158"
       />
 
-      <rect className="bare" fill="url(#pickets)" x="-1022" y="86" width="1280" height="88" />
-      <rect className="bare" fill="url(#pickets)" x="356" y="86" width="132" height="88" />
+      <rect className="bare" fill="url(#pickets)" x="-2982" y="86" width="3240" height="88" />
+      <rect className="bare" fill="url(#pickets)" x="356" y="86" width="176" height="88" />
       <rect
         className="house-far-fence bare"
         fill="url(#pickets)"
-        x="488"
+        x="532"
         y="86"
-        width="1016"
+        width="968"
         height="88"
       />
 
-      <path className="f-stone" d="M284 176H328L336 184H278ZM274 188H342L352 200H264Z" />
+      <path className="f-stone" d="M280 176H332L402 290H236Z" />
+      <path className="seam" d="M274 190H341M266 206H351M256 226H363M245 250H378" />
       <path
         className="tuft"
         d="M40 186q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8M186 192q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8M432 190q2 -8 0 -12m4 12q1 -6 6 -9m-14 9q-1 -5 -5 -8"
@@ -106,6 +124,11 @@ export default function Yard({ fixed }) {
         className="f-trim"
         d="M254 176V84H264V176ZM346 176V84H356V176ZM251 84L259 74L267 84ZM343 84L351 74L359 84Z"
       />
+      <Lantern x={351} y={75} lit={finished} />
+      <Mailbox />
+      <g className={climbing ? 'house-walker-waits' : undefined}>
+        <Worker pose={finished ? 'wave' : 'carry'} x={408} y={212} flip />
+      </g>
     </>
   );
 }
