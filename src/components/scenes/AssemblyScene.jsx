@@ -54,8 +54,8 @@ function MadeBed() {
         className="f-oak"
         d="M132 474Q132 466 140 466H156Q164 466 164 474V566H132ZM636 474Q636 466 644 466H660Q668 466 668 474V566H636Z"
       />
-      <path className="f-oak" d="M164 538H636V558H164Z" />
-      <path className="seam" d="M142 476V560M654 476V560M180 549Q400 544 620 551" />
+      <path className="f-oak" d="M164 528H636V560H164Z" />
+      <path className="seam" d="M142 476V560M654 476V560M180 545Q400 539 620 547" />
     </g>
   );
 }

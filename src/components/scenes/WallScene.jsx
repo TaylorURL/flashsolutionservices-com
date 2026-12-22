@@ -1,4 +1,4 @@
-import { Picture } from './Furnishings';
+import { Picture, Sideboard } from './Furnishings';
 import Room from './Room';
 import { PaintCan } from './Tools';
 
@@ -54,32 +54,6 @@ function Debris() {
         className="f-ink bare"
         d="M334 532h3v3h-3zM422 540h3v3h-3zM490 526h3v3h-3zM280 526h3v3h-3z"
       />
-    </g>
-  );
-}
-
-function Sideboard() {
-  return (
-    <g>
-      <path className="shade bare" d="M-10 524H214L236 512H190Z" />
-      <path className="f-ink" d="M168 478H184L180 526H172Z" />
-      <path className="f-oak-dark" d="M-10 336H196V480H-10Z" />
-      <path className="thin" d="M-10 352H90V466H-10M104 352H182V466H104Z" />
-      <path className="seam" d="M0 372Q46 380 90 370M0 404Q40 396 90 406M0 440Q50 448 90 438" />
-      <path className="seam" d="M104 376Q146 384 182 374M104 412Q140 404 182 414M104 444H182" />
-      <circle className="f-lamp thin" cx="80" cy="408" r="5" />
-      <circle className="f-lamp thin" cx="114" cy="408" r="5" />
-      <path className="f-oak-dark" d="M-10 322H206V338H-10Z" />
-      <path className="f-slate" d="M52 322Q24 288 58 252H88Q122 288 94 322Z" />
-      <path className="seam-light" d="M54 306Q44 286 60 264" />
-      <path className="f-steel thin" d="M66 252V236H80V252Z" />
-      <path className="f-linen" d="M30 238L50 134H96L116 238Z" />
-      <path className="seam" d="M58 142L46 230M73 142V230M88 142L100 230" />
-      <path className="light bare" d="M34 234L52 138H94L112 234Z" />
-      <path className="f-rust thin" d="M130 306H192V322H130Z" />
-      <path className="f-butter thin" d="M136 292H186V306H136Z" />
-      <path className="f-sky thin" d="M132 280H178V292H132Z" />
-      <path className="thin" d="M138 306V322M180 292V306" />
     </g>
   );
 }

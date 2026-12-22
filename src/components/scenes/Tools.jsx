@@ -80,3 +80,21 @@ export function CaulkGun({ x, y, turn = 0 }) {
     </g>
   );
 }
+
+/** A closed toolbox, placed by the middle of its base. */
+export function Toolbox({ x, y }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path className="shade bare" d="M-74 0H98L82 -12H-70Z" />
+      <path
+        className="f-slate-dark"
+        d="M-32 -88V-108Q-32 -116 -24 -116H24Q32 -116 32 -108V-88H20V-104H-20V-88Z"
+      />
+      <path className="f-rust" d="M-72 -66L-54 -90H54L72 -66V0H-72Z" />
+      <path className="thin" d="M-72 -58H72" />
+      <path className="f-steel" d="M-46 -68H-26V-44H-46ZM26 -68H46V-44H26Z" />
+      <path className="shade bare" d="M-71 -20H71V-1H-71Z" />
+      <path className="seam-light" d="M-60 -48V-28M-46 -80H46" />
+    </g>
+  );
+}
