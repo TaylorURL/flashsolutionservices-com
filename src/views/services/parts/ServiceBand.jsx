@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Ground from '../../../components/grounds/Ground';
 import PickTape from '../../../components/requests/PickTape';
 import ServiceScene from '../../../components/scenes/ServiceScene';
-import { bandLayouts } from '../../../constants/services/ServicePageConstants';
+import { bandLayouts, horizonOf } from '../../../constants/services/ServicePageConstants';
 import { servicePath } from '../../../constants/services/ServiceConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
@@ -35,12 +35,12 @@ function Words({ service: { slug, name, summary, jobs } }) {
 }
 
 /**
- * One service as a room, its scene on the left or the right. A wide scene takes most of the band, with the words
- * on a sheet of paper over its edge. Picking the service repairs the scene.
+ * One service as a room, its scene on the left or the right. A wide scene fills the band, with the words on a sheet
+ * of paper in front of it. Picking the service repairs the scene.
  */
 export default function ServiceBand({ service }) {
   const { slug, paint } = service;
-  const { side, wide, ground } = bandLayouts[slug];
+  const { side, focus, wide = false, ground } = bandLayouts[slug];
   const fixed = useJobList().isPicked(slug);
   return (
     <section
@@ -48,12 +48,12 @@ export default function ServiceBand({ service }) {
       aria-labelledby={`${slug}-name`}
       className={`band band-${side} ${wide ? 'band-wide' : ''} paint-${paint} text-ink`}
     >
-      <ServiceScene slug={slug} fixed={fixed} className="band-scene" />
+      <ServiceScene slug={slug} fixed={fixed} wide={wide} focus={focus} className="band-scene" />
       <div className="band-words">
         <div className="band-sheet">
           <Words service={service} />
         </div>
-        <Ground kind={ground} className="band-ground" />
+        {!wide && <Ground kind={ground} horizon={horizonOf(slug)} className="band-ground" />}
       </div>
     </section>
   );

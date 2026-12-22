@@ -1,10 +1,10 @@
 import { areas } from '../../constants/walkthroughs/WalkthroughConstants';
+import { useJobList } from '../../hooks/requests/useJobList';
 import { useSEO } from '../../hooks/seo/useSEO';
 import PrintList from './parts/PrintList';
 import WalkArea from './parts/WalkArea';
 import WalkClosing from './parts/WalkClosing';
 import WalkOpening from './parts/WalkOpening';
-import WalkSlip from './parts/WalkSlip';
 
 const metadata = {
   title: 'Walk Your House | Flash Solution Services',
@@ -15,15 +15,23 @@ const metadata = {
 
 export default function WalkthroughView() {
   useSEO(metadata);
+  const { notes } = useJobList();
+  const latest = notes.at(-1);
 
   return (
     <>
       <WalkOpening />
       <div>
         {areas.map((area) => (
-          <WalkArea key={area.slug} area={area} />
+          <WalkArea
+            key={area.slug}
+            area={area}
+            isLatest={area.checks.some((check) => check.text === latest)}
+          />
         ))}
-        <WalkSlip />
+        <p role="status" className="sr-only">
+          {notes.length > 0 && `${notes.length} ticked`}
+        </p>
       </div>
       <WalkClosing />
       <PrintList />

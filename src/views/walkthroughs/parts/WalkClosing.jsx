@@ -1,9 +1,8 @@
 import Clipboard from '../../../components/boards/Clipboard';
-import Cat from '../../../components/figures/Cat';
 import Ground from '../../../components/grounds/Ground';
-import Standing from '../../../components/grounds/Standing';
 import RequestLink from '../../../components/layout/RequestLink';
 import { useJobList } from '../../../hooks/requests/useJobList';
+import HallDoor from './HallDoor';
 import PrintButton from './PrintButton';
 
 /** Back at the front door: everything ticked on the way around, ready to send or print. */
@@ -11,7 +10,7 @@ export default function WalkClosing() {
   const { notes } = useJobList();
   return (
     <section aria-labelledby="walk-done" className="paint-sage text-ink">
-      <div className="page grid items-start gap-10 pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:pt-24">
+      <div className="page walk-done">
         <div>
           <h2 id="walk-done" className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95]">
             That is the whole house
@@ -40,12 +39,11 @@ export default function WalkClosing() {
             </p>
           )}
         </Clipboard>
+        <div className="walk-door">
+          <HallDoor />
+        </div>
       </div>
-      <Ground className="mt-16">
-        <Standing box="-32 -50 54 54" className="walk-cat">
-          <Cat pose="sit" />
-        </Standing>
-      </Ground>
+      <Ground />
     </section>
   );
 }

@@ -18,7 +18,7 @@ export default function ContactView() {
 
   return (
     <div className="paint-mint">
-      <div className="page pb-44 pt-10 lg:pb-72 lg:pt-14">
+      <div className="page pb-44 pt-10 lg:pb-40 lg:pt-14">
         <header className="text-ink lg:flex lg:items-end lg:justify-between lg:gap-16">
           <h1 className="text-[clamp(3rem,7.4vw,7.25rem)] leading-[0.93]">Send us your list</h1>
           <p className="mt-5 max-w-[36ch] text-xl leading-snug lg:mb-2">

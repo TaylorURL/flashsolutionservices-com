@@ -1,34 +1,38 @@
 /**
- * How each service is set out, so no two pages in a row look the same.
+ * How each service is set out, so no two pages, and no two sections in a row, look the same.
  *
- * `bandLayouts` is for the page that lists them all: `side` is where the scene stands, `wide` lets it take most of
- * the band, and `ground` is the floor under the words.
+ * `bandLayouts` is for the page that lists them all: `side` is where the scene stands and `ground` is the floor under
+ * the words. A `wide` scene fills the band behind the words. `focus` is the side of the scene kept in view.
  *
  * `pageLayouts` is for the page of one service. `opening` puts the scene to the left or right of the name, or under
- * it. `order` is the order of the middle sections, each with its heading in `titles`. `signsAs` and `jobsAs` choose
- * how those two are drawn, `accent` is the paint of the section with the jobs, and `cat` is how the cat sits. `wall` replaces the
- * service's own paint in the opening and behind the signs.
+ * it. `order` is the order of the middle sections, each with its heading in `titles`.
+ *
+ * `paints` and `walls` are the color and the covering behind a section. `signsAs` places the picture and the notes,
+ * `jobsAs` is what holds the jobs, and `jobsGround` is the floor under it where that is not `ground`. `desk` is the
+ * table seen from above, `paper` what the visitor's notes are written on. `flip` puts the answers on the left.
  */
 export const bandLayouts = {
-  walls: { side: 'right', ground: 'wood' },
-  doors: { side: 'left', ground: 'wood' },
-  mounting: { side: 'left', wide: true, ground: 'wood' },
-  cabinets: { side: 'right', ground: 'tile' },
-  caulk: { side: 'left', ground: 'tile' },
-  assembly: { side: 'right', wide: true, ground: 'wood' },
-  gutters: { side: 'left', ground: 'grass' },
-  fences: { side: 'left', wide: true, ground: 'grass' },
+  walls: { side: 'right', focus: 'start', ground: 'wood' },
+  doors: { side: 'left', focus: 'center', ground: 'wood' },
+  mounting: { side: 'left', focus: 'center', wide: true },
+  cabinets: { side: 'right', focus: 'center', ground: 'tile' },
+  caulk: { side: 'left', focus: 'center', ground: 'tile' },
+  assembly: { side: 'right', focus: 'center', wide: true },
+  gutters: { side: 'left', focus: 'start', ground: 'grass' },
+  fences: { side: 'left', focus: 'center', wide: true },
 };
 
 export const pageLayouts = {
   walls: {
     opening: 'right',
+    focus: 'start',
     order: ['signs', 'jobs', 'tell'],
-    signsAs: 'scatter',
+    paints: { signs: 'butter', jobs: 'clay', questions: 'sage' },
+    signsAs: 'left',
     jobsAs: 'chest',
-    accent: 'butter',
     ground: 'wood',
-    cat: 'loaf',
+    desk: 'slate',
+    paper: 'pad',
     titles: {
       signs: 'Signs a wall needs work',
       jobs: 'What we do to walls',
@@ -37,12 +41,15 @@ export const pageLayouts = {
   },
   doors: {
     opening: 'left',
+    focus: 'center',
     order: ['jobs', 'signs', 'tell'],
+    paints: { signs: 'sky', jobs: 'mint', questions: 'clay' },
     signsAs: 'row',
-    jobsAs: 'tags',
-    accent: 'mint',
+    jobsAs: 'keys',
     ground: 'wood',
-    cat: 'sit',
+    desk: 'oak',
+    paper: 'envelope',
+    flip: true,
     titles: {
       signs: 'Signs a door is off',
       jobs: 'What we do with doors',
@@ -51,12 +58,14 @@ export const pageLayouts = {
   },
   mounting: {
     opening: 'under',
+    focus: 'center',
     order: ['tell', 'jobs', 'signs'],
-    signsAs: 'scatter',
-    jobsAs: 'chest',
-    accent: 'sky',
+    paints: { signs: 'sage', jobs: 'sky', questions: 'butter' },
+    signsAs: 'big',
+    jobsAs: 'pegboard',
     ground: 'wood',
-    cat: 'sleep',
+    desk: 'slate',
+    paper: 'plan',
     titles: {
       signs: 'Signs it should go up',
       jobs: 'What we put up',
@@ -65,12 +74,15 @@ export const pageLayouts = {
   },
   cabinets: {
     opening: 'right',
+    focus: 'center',
     order: ['jobs', 'tell', 'signs'],
-    signsAs: 'row',
-    jobsAs: 'chest',
-    accent: 'mint',
+    paints: { signs: 'mint', jobs: 'clay', questions: 'sky' },
+    signsAs: 'right',
+    jobsAs: 'cupboards',
     ground: 'tile',
-    cat: 'loaf',
+    desk: 'tile',
+    paper: 'card',
+    flip: true,
     titles: {
       signs: 'Signs a cabinet needs a hand',
       jobs: 'What we fix on cabinets',
@@ -79,12 +91,15 @@ export const pageLayouts = {
   },
   caulk: {
     opening: 'under',
+    focus: 'center',
     order: ['signs', 'tell', 'jobs'],
-    signsAs: 'scatter',
-    jobsAs: 'tags',
-    accent: 'butter',
+    paints: { signs: 'butter', jobs: 'mint', questions: 'clay' },
+    walls: { jobs: 'tile' },
+    signsAs: 'big',
+    jobsAs: 'tubes',
     ground: 'tile',
-    cat: 'sit',
+    desk: 'tile',
+    paper: 'envelope',
     titles: {
       signs: 'Signs a seam has failed',
       jobs: 'What we seal',
@@ -93,12 +108,15 @@ export const pageLayouts = {
   },
   assembly: {
     opening: 'left',
+    focus: 'center',
     order: ['signs', 'tell', 'jobs'],
+    paints: { signs: 'mint', jobs: 'butter', questions: 'sage' },
     signsAs: 'row',
-    jobsAs: 'chest',
-    accent: 'sage',
+    jobsAs: 'carton',
     ground: 'wood',
-    cat: 'sleep',
+    desk: 'oak',
+    paper: 'lid',
+    flip: true,
     titles: {
       signs: 'Signs to hand it over',
       jobs: 'What we put together',
@@ -107,12 +125,16 @@ export const pageLayouts = {
   },
   gutters: {
     opening: 'under',
-    order: ['jobs', 'signs', 'tell'],
-    signsAs: 'row',
-    jobsAs: 'tags',
-    accent: 'clay',
+    focus: 'center',
+    order: ['jobs', 'tell', 'signs'],
+    paints: { signs: 'mint', jobs: 'butter', questions: 'sky' },
+    walls: { signs: 'siding', jobs: 'siding' },
+    signsAs: 'left',
+    jobsAs: 'gutter',
     ground: 'grass',
-    cat: 'loaf',
+    jobsGround: 'lawn',
+    desk: 'slate',
+    paper: 'pad',
     titles: {
       signs: 'Signs you can see from the ground',
       jobs: 'What we fix outside',
@@ -121,13 +143,17 @@ export const pageLayouts = {
   },
   fences: {
     opening: 'right',
+    focus: 'center',
     order: ['signs', 'tell', 'jobs'],
-    signsAs: 'scatter',
-    jobsAs: 'tags',
-    wall: 'sky',
-    accent: 'sky',
+    paints: { opening: 'sky', signs: 'butter', jobs: 'sky', questions: 'grass' },
+    walls: { signs: 'planks' },
+    signsAs: 'right',
+    jobsAs: 'pickets',
     ground: 'grass',
-    cat: 'sit',
+    jobsGround: 'lawn',
+    desk: 'grass',
+    paper: 'board',
+    flip: true,
     titles: {
       signs: 'Signs a fence is giving up',
       jobs: 'What we do to fences',
@@ -135,3 +161,12 @@ export const pageLayouts = {
     },
   },
 };
+
+const HORIZONS = { doors: 500, assembly: 470 };
+
+/** Where the wall meets the floor in a service's scene, for a `Ground` beside it. */
+export const horizonOf = (slug) => HORIZONS[slug];
+
+/** The classes that paint a section of a service's page and cover its wall. */
+export const wallOf = ({ paints, walls }, section) =>
+  `paint-${paints[section]} ${walls?.[section] ? `wall-${walls[section]}` : ''}`;

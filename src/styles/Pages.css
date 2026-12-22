@@ -17,6 +17,33 @@
   background-color: var(--paint-grass);
 }
 
+/* What an outside wall or a wet room is covered with, laid over the paint of its section. */
+.wall-siding {
+  background-image: repeating-linear-gradient(
+    transparent 0 3.25rem,
+    rgba(20, 32, 43, 0.08) 3.25rem 3.5rem,
+    rgba(20, 32, 43, 0.22) 3.5rem calc(3.5rem + 1.5px)
+  );
+}
+
+.wall-tile {
+  --grout: rgba(255, 255, 255, 0.72);
+  background-image:
+    linear-gradient(var(--grout) 3px, transparent 0),
+    linear-gradient(90deg, var(--grout) 3px, transparent 0);
+  background-size: 6rem 6rem;
+}
+
+.wall-planks {
+  background-color: var(--lumber);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 8.75rem,
+    rgba(20, 32, 43, 0.08) 8.75rem 9rem,
+    rgba(20, 32, 43, 0.28) 9rem calc(9rem + 2px)
+  );
+}
+
 .pick-blank::before {
   background-color: #fff;
 }
@@ -63,9 +90,55 @@
   translate: -50% 0;
 }
 
-.standing.services-cat {
-  right: 12%;
-  height: 5.5rem;
+/* Two ways to ask, on a corkboard and a clipboard, with the workbench between them */
+.unlisted {
+  display: grid;
+  gap: 3rem;
+  padding-top: 3.5rem;
+}
+
+.cork {
+  border: 0.875rem solid var(--oak-dark);
+  outline: 2.5px solid var(--ink);
+  background:
+    radial-gradient(circle, rgba(20, 32, 43, 0.16) 1.5px, transparent 2px) 0 0 / 1.125rem 1.375rem,
+    radial-gradient(circle, rgba(20, 32, 43, 0.1) 1.5px, transparent 2px) 0.5rem 0.625rem / 1.375rem
+      1.125rem,
+    var(--oak);
+  padding: 1.75rem 1.25rem;
+}
+
+.cork-note {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--trim);
+  box-shadow: 0 5px 0 rgba(20, 32, 43, 0.14);
+  padding: 2.5rem 1.5rem 1.75rem;
+  rotate: -1deg;
+}
+
+/* The pin. */
+.cork-note::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--rust);
+}
+
+.unlisted .clipboard {
+  margin-bottom: 3rem;
+}
+
+.house-art.workbench {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
 }
 
 /* One service as a room */
@@ -94,18 +167,16 @@
   padding: 0 var(--gutter) 2.5rem;
 }
 
+.band-wide {
+  border-bottom: 2.5px solid var(--ink);
+}
+
 .band-wide .band-sheet {
   position: relative;
   margin-top: -2.25rem;
   background: #fff;
   border: 2.5px solid var(--ink);
   padding: 1.75rem 1.5rem 2rem;
-}
-
-@media (max-width: 1023px) {
-  .band-wide .band-ground {
-    display: none;
-  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -121,8 +192,24 @@
     translate: none;
   }
 
-  .standing.services-cat {
-    height: 7rem;
+  .unlisted {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
+    gap: 3rem;
+    padding-top: 6rem;
+  }
+
+  .cork,
+  .unlisted .clipboard {
+    align-self: start;
+    margin-bottom: 5rem;
+  }
+
+  .house-art.workbench {
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    align-self: end;
+    margin-bottom: -4.5rem;
   }
 
   .band {
@@ -158,10 +245,10 @@
     padding: 3.5rem var(--gutter);
   }
 
-  /* The scenes hold their wall and floor at this share of the height, so the room runs on behind the words. */
+  /* The same share of the height as in the scene, so the room runs on behind the words. */
   .band-ground {
     flex: none;
-    height: 28.6%;
+    height: var(--floor-share);
   }
 
   .band-ground.ground-grass {
@@ -171,23 +258,40 @@
 
   .band-wide .band-scene {
     position: absolute;
-    inset-block: 0;
-    width: 70%;
+    inset: 0;
+    border-bottom: 0;
   }
 
-  .band-wide.band-left .band-scene {
+  /* The boards fan out from the middle of the scene next door, so they carry on from the ones in it. */
+  .band-ground.ground-wood {
+    --scene: 1;
+    overflow: clip;
+  }
+
+  .band-ground .house-art.ground-boards {
     left: 0;
-    border-right: 2.5px solid var(--ink);
+    width: calc((2 + var(--scene)) * 100%);
   }
 
-  .band-wide.band-right .band-scene {
-    right: 0;
-    border-left: 2.5px solid var(--ink);
+  :is(.band-left, .opening-left, .walk-left) .band-ground .house-art.ground-boards {
+    left: calc((1 + var(--scene)) * -100%);
   }
 
-  /* Beside its scene the lawn is under the fence, so the wall above it is sky. */
-  .band-wide.paint-grass {
-    background-color: var(--paint-sky);
+  .opening .band-ground.ground-wood {
+    --scene: 1.7027;
+  }
+
+  .walk .band-ground.ground-wood {
+    --scene: 1.2222;
+  }
+
+  /* The card stands in front of the room, so the subject moves out from behind it. */
+  .band-wide.band-left .scene-art {
+    translate: -14% 0;
+  }
+
+  .band-wide.band-right .scene-art {
+    translate: 10% 0;
   }
 
   .band-wide .band-words {
@@ -211,20 +315,6 @@
     width: clamp(23rem, 31vw, 34rem);
     margin: 0;
     padding: 2.25rem 2.25rem 2.5rem;
-  }
-
-  .band-wide .band-ground {
-    position: absolute;
-    bottom: 0;
-    width: 30%;
-  }
-
-  .band-wide.band-left .band-ground {
-    right: 0;
-  }
-
-  .band-wide.band-right .band-ground {
-    left: 0;
   }
 }
 
@@ -312,33 +402,61 @@
   }
 
   .opening-under .opening-scene {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 9 / 4;
     max-height: 60rem;
     width: 100%;
   }
 }
 
-/* Notes taped to the wall */
+/* A picture of the fault and four notes taped to the wall */
 .signs-wall {
   padding-block: 4rem 4.5rem;
 }
 
 .signs:has(.ground-grass) .signs-wall,
-.jobs:has(.ground-grass) .jobs-wall {
+.answers:has(.ground-grass) .answers-wall {
   padding-bottom: 9rem;
 }
 
 .signs-title,
 .jobs-title {
-  max-width: 11ch;
+  max-width: 12ch;
   font-size: clamp(2.75rem, 6vw, 5.5rem);
   line-height: 0.95;
 }
 
+.snapshot {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 2.75rem;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 0.625rem;
+  rotate: -1.2deg;
+}
+
+.snapshot .house-art {
+  height: auto;
+  overflow: hidden;
+  outline: 2px solid var(--ink);
+}
+
+.snapshot .snapshot-tape {
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  z-index: 1;
+  width: 7.5rem;
+  height: 2rem;
+  margin-left: -3.75rem;
+}
+
 .signs-notes {
   display: grid;
-  gap: 2.5rem 1.5rem;
-  margin-top: 3.5rem;
+  gap: 2rem 1.5rem;
+  margin-top: 3rem;
 }
 
 .signs-note {
@@ -346,9 +464,9 @@
   border: 2px solid var(--ink);
   background: var(--trim);
   box-shadow: 0 5px 0 rgba(20, 32, 43, 0.14);
-  padding: 2.25rem 1.5rem 1.75rem;
+  padding: 1.625rem 1.25rem 1.25rem;
   font-family: theme('fontFamily.display');
-  font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
   font-weight: 700;
   line-height: 1.15;
   transform: rotate(var(--turn));
@@ -358,9 +476,9 @@
   position: absolute;
   top: -0.875rem;
   left: 50%;
-  width: 6.5rem;
-  height: 1.75rem;
-  margin-left: -3.25rem;
+  width: 6rem;
+  height: 1.625rem;
+  margin-left: -3rem;
 }
 
 .signs-note:nth-child(even) .signs-tape {
@@ -371,70 +489,155 @@
   .signs-notes {
     grid-template-columns: 1fr 1fr;
   }
-
-  .signs-note:nth-child(even) {
-    margin-top: 2rem;
-    margin-bottom: -2rem;
-  }
 }
 
 @media (min-width: 1024px) {
   .signs-wall {
-    padding-block: 6rem 7rem;
-  }
-
-  .signs-scatter .signs-wall {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4rem;
+    gap: 3.5rem 4.5rem;
+    padding-block: 5.5rem 6rem;
   }
 
-  .signs-scatter .signs-notes {
-    gap: 3.5rem 2.5rem;
-    margin-top: 0.75rem;
+  .snapshot,
+  .signs-notes {
+    margin-top: 0;
+  }
+
+  .signs-note {
+    padding: 2.25rem 1.5rem 1.75rem;
+  }
+
+  .signs-left .signs-wall {
+    grid-template: 'title notes' auto 'picture notes' 1fr / minmax(0, 6fr) minmax(0, 7fr);
+  }
+
+  .signs-right .signs-wall {
+    grid-template: 'notes title' auto 'notes picture' 1fr / minmax(0, 7fr) minmax(0, 6fr);
+  }
+
+  .signs-row .signs-wall {
+    grid-template: 'title picture' auto 'notes notes' auto / minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .signs-big .signs-wall {
+    grid-template: 'title title' auto 'picture notes' auto / minmax(0, 8fr) minmax(0, 5fr);
+    column-gap: 0;
+  }
+
+  .signs-title {
+    grid-area: title;
+  }
+
+  .snapshot {
+    grid-area: picture;
+  }
+
+  .signs-notes {
+    grid-area: notes;
+  }
+
+  .signs-left .signs-notes,
+  .signs-right .signs-notes {
+    align-content: center;
+    gap: 3.25rem 2rem;
+  }
+
+  .signs-left .signs-note:nth-child(even),
+  .signs-right .signs-note:nth-child(odd) {
+    translate: 0 1.5rem;
+  }
+
+  .signs-right .snapshot,
+  .signs-row .snapshot {
+    rotate: 1.4deg;
   }
 
   .signs-row .signs-title {
-    max-width: none;
+    align-self: end;
+    max-width: 10ch;
+    font-size: clamp(3.5rem, 7.6vw, 7.5rem);
   }
 
   .signs-row .signs-notes {
     grid-template-columns: 1.15fr 0.95fr 1.1fr 0.9fr;
     gap: 1.75rem;
-    margin-top: 5rem;
   }
 
-  .signs-row .signs-note {
-    min-height: 15rem;
+  .signs-big .signs-title {
+    max-width: none;
+  }
+
+  .signs-big .snapshot {
+    max-width: none;
+    rotate: -0.6deg;
+  }
+
+  /* The notes lap over the edge of the picture. */
+  .signs-big .signs-notes {
+    z-index: 1;
+    grid-template-columns: 1fr;
+    align-content: space-evenly;
+    margin-left: -4.5rem;
+  }
+
+  .signs-big .signs-note:nth-child(even) {
+    translate: 2.5rem 0;
   }
 }
 
-/* The jobs: a tool chest, or tags on a rail */
+/* The jobs, each on something from that kind of work */
 .jobs-wall {
   position: relative;
-  padding-block: 4rem 0;
+  padding-block: 4rem 3.5rem;
+}
+
+.holder {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.25rem;
+}
+
+.holder-list {
+  position: relative;
+  display: grid;
+  font-family: theme('fontFamily.display');
+  font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.holder-item {
+  position: relative;
+}
+
+.house-art.holder-top {
+  width: 86%;
+  height: auto;
+  margin: 0 auto -2px;
+}
+
+.house-art.holder-mark {
+  flex: none;
+  width: auto;
+  height: 5.75rem;
 }
 
 .house-art.standing.jobs-worker {
   display: none;
 }
 
-.chest {
-  position: relative;
-  z-index: 1;
-  width: 100%;
+/* Holders that stand on the floor below the wall. */
+.jobs:is(.jobs-chest, .jobs-cupboards, .jobs-carton, .jobs-pickets) .jobs-wall {
+  padding-bottom: 0;
+}
+
+.holder-chest {
   max-width: 36rem;
-  margin: 2rem auto -3.5rem;
+  margin-inline: auto;
+  margin-bottom: -3.5rem;
 }
 
-.house-art.chest-tools {
-  width: 86%;
-  height: auto;
-  margin: 0 auto -2px;
-}
-
-.chest-body {
-  display: grid;
+.holder-chest .holder-list {
   gap: 0.5rem;
   border: 2.5px solid var(--ink);
   border-radius: 6px;
@@ -442,18 +645,13 @@
   padding: 0.75rem;
 }
 
-.chest-drawer {
-  position: relative;
+.holder-chest .holder-item {
   border: 2px solid var(--ink);
   background: var(--trim);
   padding: 1rem 5.5rem 1rem 1.125rem;
-  font-family: theme('fontFamily.display');
-  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.15;
 }
 
-.chest-drawer::after {
+.holder-chest .holder-item::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -466,82 +664,280 @@
   background: var(--steel);
 }
 
-.chest-wheels {
-  display: flex;
-  justify-content: space-between;
-  padding-inline: 1.75rem;
-}
-
-.chest-wheels::before,
-.chest-wheels::after {
-  content: '';
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: -0.375rem;
+.holder-keys .holder-list {
   border: 2.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--slate);
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--ink-line) 2px, transparent 0) 0 0.875rem / 100% 100% no-repeat,
+    var(--oak);
+  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  padding: 1.5rem 1rem;
+  gap: 0.75rem;
 }
 
-.tag-rail {
-  position: relative;
-  display: grid;
-  gap: 1.125rem;
-  margin-top: 2.5rem;
-  padding-block: 1.25rem 3rem;
+.holder-keys .holder-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.tag-rail::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 1.75rem 0.875rem;
-  width: 0.875rem;
+.holder-keys .holder-label {
+  flex: 1;
   border: 2px solid var(--ink);
-  background: var(--oak-dark);
+  border-radius: 1.75rem 6px 6px 1.75rem;
+  background: var(--trim);
+  padding: 0.875rem 1rem 0.875rem 1.5rem;
 }
 
-.tag {
-  position: relative;
-  padding-left: 3.25rem;
+.holder-pegboard .holder-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 0.75rem;
 }
 
-.tag::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 1.125rem;
-  width: 2.75rem;
-  border-top: 2.5px solid var(--ink);
+.holder-pegboard .holder-item,
+.holder-carton .holder-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  text-align: center;
 }
 
-.tag-card {
-  position: relative;
-  display: block;
+.holder-pegboard .holder-label {
   border: 2px solid var(--ink);
   background: var(--trim);
-  padding: 1.125rem 1rem 1.125rem 2.25rem;
-  font-family: theme('fontFamily.display');
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.12;
+  padding: 0.5rem 0.75rem;
 }
 
-.tag-card::before {
+.holder-pegboard .holder-item:last-child:nth-child(odd),
+.holder-carton .holder-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.holder-cupboards {
+  margin-bottom: -3.5rem;
+}
+
+.holder-cupboards .holder-list {
+  gap: 0.625rem;
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  background: var(--fern);
+  padding: 2.25rem 0.75rem 1.5rem;
+}
+
+.holder-cupboards .holder-list::before {
+  content: '';
+  position: absolute;
+  inset: 0 -0.75rem auto;
+  height: 1.375rem;
+  border: 2.5px solid var(--ink);
+  background: var(--oak);
+}
+
+.holder-cupboards .holder-item {
+  border: 2.5px solid var(--ink);
+  background: var(--fern);
+  outline: 1.5px solid var(--ink-line);
+  outline-offset: -0.625rem;
+  padding: 1.25rem 4rem 1.25rem 1.375rem;
+}
+
+.holder-cupboards .holder-item::after {
   content: '';
   position: absolute;
   top: 50%;
-  left: 0.75rem;
-  width: 0.75rem;
-  height: 0.75rem;
+  right: 1.375rem;
+  width: 0.625rem;
+  height: 2.25rem;
   translate: 0 -50%;
   border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--slate);
+  border-radius: 3px;
+  background: var(--steel);
+}
+
+.holder-tubes .holder-list {
+  grid-template-columns: 1fr 1fr;
+  row-gap: 2rem;
+}
+
+.holder-tubes .holder-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.625rem 1.25rem;
+}
+
+/* The ledge under each tube meets the next one, so a row stands on a single shelf. */
+.holder-tubes .holder-item::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.25rem;
+  border-block: 2.5px solid var(--ink);
+  background: var(--trim);
+}
+
+.holder-tubes .house-art.holder-mark {
+  align-self: center;
+  height: 6rem;
+  margin-bottom: -1.0625rem;
+}
+
+.holder-tubes .holder-label {
+  display: flex;
+  flex: 1;
+  min-height: 11rem;
+  align-items: center;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(
+    var(--tube) 1.75rem,
+    var(--ink) 1.75rem calc(1.75rem + 2px),
+    var(--trim) 0 calc(100% - 2.75rem - 2px),
+    var(--ink) 0 calc(100% - 2.75rem),
+    var(--tube) 0
+  );
+  padding: 2.25rem 0.75rem 3.25rem;
+}
+
+.holder-tubes .holder-item {
+  --tube: var(--rust);
+}
+
+.holder-tubes .holder-item:nth-child(2) {
+  --tube: var(--butter);
+}
+
+.holder-tubes .holder-item:nth-child(3) {
+  --tube: var(--sage);
+}
+
+.holder-tubes .holder-item:nth-child(4) {
+  --tube: var(--slate);
+}
+
+.holder-carton {
+  margin-bottom: -3.5rem;
+}
+
+.house-art.holder-flaps {
+  height: auto;
+  margin-bottom: -2.5px;
+}
+
+.holder-carton .holder-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  border: 2.5px solid var(--ink);
+  background:
+    linear-gradient(90deg, transparent calc(100% - 1.25rem), rgba(20, 32, 43, 0.12) 0), var(--card);
+  padding: 1.25rem 1rem 1.5rem;
+}
+
+.holder-carton .holder-item {
+  border: 2px solid var(--ink);
+  background: var(--linen);
+  padding: 0.75rem 0.75rem 1rem;
+}
+
+.holder-gutter .holder-list {
+  gap: 1rem;
+  padding: 1.5rem 0 0 1.25rem;
+}
+
+.holder-gutter-pipe {
+  position: relative;
+  height: 2.75rem;
+  margin-inline: calc(var(--gutter) * -1);
+  border: 2.5px solid var(--ink);
+  border-inline: 0;
+  background: linear-gradient(
+    var(--trim) 0.75rem,
+    var(--ink-line) 0 calc(0.75rem + 2px),
+    var(--trim) 0
+  );
+  box-shadow: 0 0.75rem 0 rgba(20, 32, 43, 0.12);
+}
+
+.house-art.holder-leaves {
+  position: absolute;
+  bottom: 100%;
+  left: 46%;
+  width: 11rem;
+  height: auto;
+}
+
+.holder-gutter .holder-item {
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  background: var(--trim);
+  padding: 0.625rem 1rem 0.625rem 0.75rem;
+  gap: 1rem;
+}
+
+.holder-gutter .house-art.holder-mark {
+  height: 4.25rem;
+}
+
+/* On a phone a downspout runs behind the left edge of the tags. */
+.holder-gutter .holder-list::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto -3.5rem 0;
+  width: 2rem;
+  border: 2.5px solid var(--ink);
+  border-block: 0;
+  background: var(--trim);
+}
+
+.holder-pickets {
+  margin-bottom: -2.5rem;
+}
+
+.holder-pickets .holder-list {
+  gap: 0.5rem;
+  padding-block: 0.75rem 1.5rem;
+}
+
+.holder-pickets .holder-list::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 1.5rem;
+  width: 2.25rem;
+  border: 2.5px solid var(--ink);
+  background: var(--trim);
+}
+
+.house-art.holder-board {
+  position: absolute;
+  inset: 0;
+}
+
+.holder-pickets .holder-label {
+  position: relative;
+  display: block;
+  padding: 1.375rem 2.5rem 1.375rem 1.375rem;
 }
 
 @media (min-width: 1024px) {
   .jobs-wall {
-    padding-top: 6rem;
+    padding-block: 5.5rem 6rem;
+  }
+
+  .jobs-title {
+    max-width: none;
+  }
+
+  .holder {
+    margin-top: 3.5rem;
+  }
+
+  .house-art.holder-mark {
+    height: 9rem;
+  }
+
+  .house-art.holder-top {
+    width: 40rem;
   }
 
   .jobs-chest .jobs-wall {
@@ -550,179 +946,494 @@
     gap: 4rem;
   }
 
-  .chest {
+  .jobs-chest .jobs-title,
+  .jobs-pickets .jobs-title {
+    max-width: 11ch;
+  }
+
+  .holder-chest {
+    width: 100%;
     max-width: 40rem;
     margin: 0 0 -5rem auto;
   }
 
+  .holder-chest .house-art.holder-top {
+    width: 86%;
+  }
+
   .house-art.standing.jobs-worker {
-    display: block;
     left: calc(var(--gutter) + 8vw);
+    display: block;
     height: clamp(17rem, 24vw, 26rem);
   }
 
-  .house-art.standing.jobs-worker.jobs-walker {
-    right: calc(var(--gutter) + 6vw);
-    left: auto;
-    height: 20rem;
+  .jobs-pickets .house-art.standing.jobs-worker {
+    left: calc(var(--gutter) + 6vw);
+    height: clamp(16rem, 20vw, 21rem);
   }
 
-  .jobs-tags .jobs-wall {
-    min-height: 51rem;
+  .holder:is(.holder-keys, .holder-cupboards, .holder-carton, .holder-gutter) .holder-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .tag-rail {
-    display: flex;
+  .holder-keys .holder-list {
+    padding: 2rem 2rem 2.25rem;
     gap: 1.5rem;
-    align-items: flex-start;
-    margin-top: 3.5rem;
-    padding: 0 1.5rem;
   }
 
-  .tag-rail::before {
-    inset: 0 0 auto;
-    width: auto;
-    height: 1.25rem;
+  .holder-keys .holder-item {
+    flex-direction: column;
+    gap: 0;
   }
 
-  .tag {
-    flex: 1;
-    padding: 4.5rem 0 0;
+  .holder-keys .holder-label {
+    display: grid;
+    width: 100%;
+    min-height: 9rem;
+    align-content: center;
+    border-radius: 2.5rem 2.5rem 6px 6px;
+    padding: 1.25rem;
+    text-align: center;
   }
 
-  .tag:nth-child(even) {
-    padding-top: 7.5rem;
+  .holder-pegboard .holder-list {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+    padding: 2.75rem 2rem 2.5rem;
   }
 
-  .tag::before {
-    top: 0.75rem;
+  .holder-pegboard .house-art.holder-mark {
+    height: 12rem;
+  }
+
+  .holder-pegboard .holder-item:last-child:nth-child(odd),
+  .holder-carton .holder-item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .holder:is(.holder-cupboards, .holder-carton) {
+    margin-bottom: -5rem;
+  }
+
+  .holder-cupboards .holder-list {
+    gap: 0.875rem;
+    padding: 2.75rem 1rem 1.75rem;
+  }
+
+  .holder-cupboards .holder-item {
+    min-height: 19rem;
+    padding: 5rem 1.75rem 2rem;
+  }
+
+  .holder-cupboards .holder-item::after {
+    top: 2.25rem;
+    right: 1.75rem;
+    height: 3rem;
+    translate: none;
+  }
+
+  .holder-cupboards .house-art.holder-top {
+    width: 52rem;
+    max-width: 90%;
+    margin-left: 4%;
+  }
+
+  .holder-tubes .holder-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .holder-tubes .holder-item {
+    padding: 0 12% 1.75rem;
+  }
+
+  .holder-tubes .holder-item::after {
+    height: 1.75rem;
+  }
+
+  .holder-tubes .house-art.holder-mark {
+    margin-bottom: -1.625rem;
+  }
+
+  .holder-tubes .holder-label {
+    min-height: 19rem;
+    padding: 2.5rem 1.25rem 3.75rem;
+  }
+
+  .holder-carton .holder-list {
+    gap: 1.25rem;
+    padding: 2rem 2.5rem 2.75rem;
+  }
+
+  .holder-carton .holder-item {
+    justify-content: space-between;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .holder-carton .holder-item:nth-child(even) {
+    rotate: 1deg;
+  }
+
+  .holder-gutter-pipe {
+    height: 3.5rem;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .house-art.holder-leaves {
+    left: 58%;
+    width: 17rem;
+  }
+
+  .holder-gutter .holder-list {
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .holder-gutter .holder-list::before {
+    display: none;
+  }
+
+  /* Each tag hangs from the gutter on a length of string. */
+  .holder-gutter .holder-item {
+    --string: 4rem;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: var(--string);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .holder-gutter .holder-item:nth-child(even) {
+    --string: 8rem;
+  }
+
+  .holder-gutter .holder-item::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
     left: 50%;
-    width: 0;
-    height: 5rem;
-    border-top: 0;
+    height: var(--string);
     border-left: 2.5px solid var(--ink);
   }
 
-  .tag:nth-child(even)::before {
-    height: 8rem;
+  .holder-gutter .house-art.holder-mark {
+    height: 7rem;
   }
 
-  .tag-card {
-    min-height: 10rem;
-    padding: 2.75rem 1.125rem 1.25rem;
-    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  .holder-pickets {
+    width: 68%;
+    margin: -5rem 0 -3.25rem auto;
   }
 
-  .tag-card::before {
-    top: 0.875rem;
-    left: 50%;
-    translate: -50% 0;
+  .holder-pickets .holder-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.875rem;
+    padding: 0;
+  }
+
+  .holder-pickets .holder-list::before {
+    inset: auto -1rem 3rem;
+    width: auto;
+    height: 2.75rem;
+  }
+
+  .holder-pickets .holder-item {
+    min-height: clamp(23rem, 32vw, 31rem);
+  }
+
+  .holder-pickets .holder-label {
+    padding: 7rem 0.875rem 1.5rem;
+    font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+    text-align: center;
   }
 }
 
-/* A desk from above */
+/* A table from above, with the visitor's notes on it */
 .desk {
+  --plank: rgba(20, 32, 43, 0.45);
   overflow: clip;
-  border-bottom: 2.5px solid var(--ink);
+  border-block: 2.5px solid var(--ink);
+  margin-top: -2.5px;
+}
+
+.desk-slate,
+.desk-oak {
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 8.5rem,
-      rgba(20, 32, 43, 0.45) 8.5rem calc(8.5rem + 1.5px)
-    ),
+    repeating-linear-gradient(0deg, transparent 0 8.5rem, var(--plank) 8.5rem calc(8.5rem + 1.5px)),
     var(--slate);
+}
+
+.desk-oak {
+  background-color: var(--oak);
+}
+
+.desk-tile {
+  background: conic-gradient(var(--check) 25%, var(--trim) 0 50%, var(--check) 0 75%, var(--trim) 0)
+    0 0 / 9rem 9rem;
+}
+
+.desk-grass {
+  background: var(--lawn);
 }
 
 .desk-top {
   position: relative;
-  padding-block: 4.5rem 10rem;
+  padding-block: 4.5rem 11rem;
 }
 
-.desk-pad {
+.paper {
   position: relative;
   max-width: 46rem;
   border: 2.5px solid var(--ink);
   background: #fff;
   box-shadow: 6px 8px 0 rgba(20, 32, 43, 0.16);
-  padding: 3.25rem 1.5rem 2rem;
+  padding: 2.25rem 1.5rem 2rem;
   transform: rotate(-0.8deg);
 }
 
-.desk-spiral {
+.paper-lines {
+  --rule: var(--paint-sky);
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--rule);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.paper-lines li {
+  border-bottom: 2px solid var(--rule);
+  padding-block: 1rem;
+}
+
+/* The wire along the top of a notepad. */
+.paper-pad {
+  padding-top: 3.25rem;
+}
+
+.paper-pad::before {
+  content: '';
   position: absolute;
   inset: -0.875rem 1rem auto;
   height: 2rem;
   background: linear-gradient(90deg, var(--ink) 0 5px, transparent 0) 0 0 / 1.5rem 100% repeat-x;
 }
 
-.desk-lines {
-  margin-top: 1.5rem;
-  border-top: 2px solid var(--paint-sky);
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.3;
+/* The back of an envelope: the flap folds down from the top edge. */
+.paper-envelope {
+  padding-top: 7rem;
+  background:
+    linear-gradient(
+        to bottom right,
+        transparent calc(50% - 1.5px),
+        var(--ink) 0 calc(50% + 1px),
+        transparent 0
+      )
+      0 0 / 50% 5.5rem no-repeat,
+    linear-gradient(
+        to bottom left,
+        transparent calc(50% - 1.5px),
+        var(--ink) 0 calc(50% + 1px),
+        transparent 0
+      )
+      100% 0 / 50% 5.5rem no-repeat,
+    var(--linen);
 }
 
-.desk-lines li {
-  border-bottom: 2px solid var(--paint-sky);
-  padding-block: 1rem;
+.paper-envelope .paper-lines,
+.paper-lid .paper-lines,
+.paper-board .paper-lines {
+  --rule: var(--ink-line);
 }
 
-.house-art.desk-measure,
-.house-art.desk-mug,
-.house-art.desk-pencil {
+/* Squared paper, as for a plan of a wall. */
+.paper-plan {
+  --square: rgba(66, 140, 222, 0.16);
+  background:
+    linear-gradient(var(--square) 2px, transparent 0) 0 0 / 1.5rem 1.5rem,
+    linear-gradient(90deg, var(--square) 2px, transparent 0) 0 0 / 1.5rem 1.5rem,
+    #fff;
+}
+
+/* A recipe card. */
+.paper-card {
+  border-radius: 10px;
+  border-top-width: 1.25rem;
+  border-top-color: var(--rust);
+  outline: 2.5px solid var(--ink);
+  border-inline-width: 0;
+  border-bottom-width: 0;
+}
+
+/* The lid of a cardboard box, taped down the middle. */
+.paper-lid {
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(100% - 4.5rem),
+      var(--card-dark) 0 calc(100% - 4.5rem + 2px),
+      transparent 0
+    ),
+    linear-gradient(var(--card-dark) 0 0) 0 100% / 100% 0.875rem no-repeat,
+    var(--card);
+  padding-right: 5.5rem;
+}
+
+/* An offcut of fence board. */
+.paper-board {
+  background:
+    repeating-linear-gradient(
+      2deg,
+      transparent 0 2.75rem,
+      rgba(20, 32, 43, 0.09) 2.75rem calc(2.75rem + 2px)
+    ),
+    var(--lumber);
+}
+
+.house-art.desk-thing {
   position: absolute;
   height: auto;
 }
 
-.house-art.desk-measure {
-  bottom: 1.75rem;
-  left: var(--gutter);
-  width: 13rem;
+.house-art.desk-thing-1 {
+  bottom: 0;
+  left: calc(var(--gutter) - 0.5rem);
+  width: 12.5rem;
 }
 
-.house-art.desk-mug {
-  right: -1.5rem;
-  bottom: 1.25rem;
-  width: 8.5rem;
+.house-art.desk-thing-2 {
+  right: 0;
+  bottom: 0.75rem;
+  width: 9.5rem;
 }
 
-.house-art.desk-pencil {
+.house-art.desk-thing-3 {
   display: none;
 }
 
 @media (min-width: 1024px) {
   .desk-top {
-    padding-block: 6.5rem 7rem;
+    padding-block: 6rem 6.5rem;
   }
 
-  .desk-pad {
+  .paper {
     width: 58%;
     max-width: 54rem;
-    padding: 4.25rem 3.5rem 3rem;
+    padding: 3.25rem 3.5rem 3rem;
   }
 
-  .house-art.desk-mug {
-    top: 3rem;
-    right: calc(var(--gutter) + 1vw);
-    bottom: auto;
-    width: clamp(12rem, 17vw, 19rem);
+  .paper-pad {
+    padding-top: 4.25rem;
   }
 
-  .house-art.desk-measure {
-    right: calc(var(--gutter) + 6vw);
-    bottom: 3.5rem;
+  .paper-envelope {
+    padding-top: 7.5rem;
+  }
+
+  .paper-lid {
+    padding-right: 8rem;
+  }
+
+  .desk-flip .paper {
+    margin-left: auto;
+    transform: rotate(0.8deg);
+  }
+
+  .house-art.desk-thing {
+    --from: calc(var(--gutter) + var(--in));
+    right: var(--from);
     left: auto;
-    width: clamp(17rem, 23vw, 26rem);
-    rotate: -9deg;
   }
 
-  .house-art.desk-pencil {
-    top: 44%;
-    right: calc(var(--gutter) + 9vw);
+  .desk-flip .house-art.desk-thing {
+    right: auto;
+    left: var(--from);
+  }
+
+  .house-art.desk-thing-1 {
+    --in: 1vw;
+    top: 7%;
+    bottom: auto;
+    width: clamp(18rem, 27vw, 30rem);
+    rotate: -7deg;
+  }
+
+  .house-art.desk-thing-2 {
+    --in: 10vw;
+    top: 42%;
+    bottom: auto;
+    width: clamp(14rem, 20vw, 22rem);
+    rotate: 6deg;
+  }
+
+  .house-art.desk-thing-3 {
+    --in: -1vw;
+    bottom: 5%;
     display: block;
-    width: clamp(15rem, 21vw, 24rem);
-    rotate: 16deg;
+    width: clamp(14rem, 19vw, 21rem);
+    rotate: -10deg;
+  }
+}
+
+/* Answers, and the corner the cat has picked */
+.answers-wall {
+  display: grid;
+  gap: 2rem;
+  padding-block: 4rem 0;
+}
+
+.answers-title {
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  line-height: 0.95;
+}
+
+.question-sheet {
+  border: 2.5px solid var(--ink);
+  background: var(--trim);
+  padding: 0.5rem 1.25rem;
+}
+
+/* What stands in the corner stands on the floor below. */
+.answers-corner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 21rem;
+  margin: 0.5rem auto -3rem;
+}
+
+.answers-corner .house-art {
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .answers-wall {
+    grid-template: 'title sheet' auto 'corner sheet' 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2.5rem 5rem;
+    padding-top: 6rem;
+  }
+
+  .answers-flip .answers-wall {
+    grid-template: 'sheet title' auto 'sheet corner' 1fr / minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .answers-title {
+    grid-area: title;
+  }
+
+  .answers-corner {
+    grid-area: corner;
+    align-self: end;
+    max-width: 30rem;
+    margin: 0 0 -4.5rem;
+  }
+
+  .answers-sheet {
+    grid-area: sheet;
+    align-self: start;
+    margin-bottom: 5rem;
+  }
+
+  .question-sheet {
+    padding: 1rem 2.5rem;
   }
 }
 
@@ -792,9 +1503,18 @@
   height: 9rem;
 }
 
-.standing.walk-cat {
-  right: 14%;
-  height: 6rem;
+.walk-done {
+  display: grid;
+  gap: 3rem;
+  padding-top: 4rem;
+}
+
+/* The door stands on the floor below. */
+.walk-door {
+  position: relative;
+  z-index: 1;
+  max-width: 21rem;
+  margin: 0 auto -2.75rem;
 }
 
 .walk {
@@ -804,6 +1524,10 @@
 .walk-scene {
   aspect-ratio: 4 / 3;
   border-bottom: 2.5px solid var(--ink);
+}
+
+.walk-words {
+  position: relative;
 }
 
 .walk-text {
@@ -859,21 +1583,15 @@
   rotate: -0.6deg;
 }
 
-/* Keeps a checkbox reached by keyboard clear of the slip. */
-html:has(.walk-slip) {
-  scroll-padding-bottom: 6rem;
-}
-
 .walk-slip {
-  position: sticky;
-  bottom: 0.75rem;
-  z-index: 20;
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
+  z-index: 1;
   display: flex;
   width: fit-content;
-  max-width: calc(100% - 1.5rem);
   align-items: center;
   gap: 1rem;
-  margin: -5.25rem auto 0.75rem;
   border: 2.5px solid var(--ink);
   background: #fff;
   box-shadow: 0 5px 0 rgba(20, 32, 43, 0.2);
@@ -913,8 +1631,22 @@ html:has(.walk-slip) {
     height: clamp(12rem, 17vw, 18rem);
   }
 
-  .standing.walk-cat {
-    height: 8rem;
+  .walk-done {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 5fr);
+    gap: 3.5rem;
+    align-items: start;
+    padding-top: 6rem;
+  }
+
+  .walk-door {
+    max-width: none;
+    align-self: end;
+    margin: 0 0 -5rem;
+  }
+
+  .walk-done .clipboard {
+    order: 1;
+    margin-bottom: 4rem;
   }
 
   .walk:not(.walk-above) {
@@ -951,7 +1683,7 @@ html:has(.walk-slip) {
     padding-block: 3rem 2rem;
   }
 
-  .walk:not(.walk-above) .band-ground {
+  .walk:not(.walk-above) .band-ground.ground-stone {
     height: 22%;
   }
 
@@ -1234,4 +1966,17 @@ html:has(.walk-slip) {
     height: 0.8cm;
     border-bottom: 0.75pt solid #777;
   }
+}
+
+.scene-art .hose {
+  stroke-width: 15;
+}
+
+.scene-art .hose-shine {
+  stroke: var(--leaf);
+  stroke-width: 9;
+}
+
+.desk-thing .leash {
+  stroke: var(--rust);
 }

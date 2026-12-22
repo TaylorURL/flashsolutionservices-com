@@ -3,13 +3,14 @@ import Ground from '../../../components/grounds/Ground';
 import RequestLink from '../../../components/layout/RequestLink';
 import PickTape from '../../../components/requests/PickTape';
 import RevealScene from '../../../components/scenes/RevealScene';
+import { horizonOf } from '../../../constants/services/ServicePageConstants';
 
 /** The first screen of a service: its name beside, or over, the repair before and after. */
 export default function ServiceOpening({ service, layout }) {
   const { slug, name, summary } = service;
   return (
     <section
-      className={`opening opening-${layout.opening} paint-${layout.wall ?? service.paint} text-ink`}
+      className={`opening opening-${layout.opening} paint-${layout.paints.opening ?? service.paint} text-ink`}
     >
       <div className="opening-words">
         <div className="opening-text">
@@ -42,9 +43,11 @@ export default function ServiceOpening({ service, layout }) {
             </div>
           </div>
         </div>
-        {layout.opening !== 'under' && <Ground kind={layout.ground} className="band-ground" />}
+        {layout.opening !== 'under' && (
+          <Ground kind={layout.ground} horizon={horizonOf(slug)} className="band-ground" />
+        )}
       </div>
-      <RevealScene slug={slug} className="opening-scene" />
+      <RevealScene slug={slug} wide focus={layout.focus} className="opening-scene" />
     </section>
   );
 }

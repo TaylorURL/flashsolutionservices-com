@@ -3,7 +3,7 @@
  * so each one names its own place. `service` is the slug of the service that fixes it.
  *
  * `scene` is the service whose picture the area shows, or 'garage' for the garage's own, `paint` its wall and `ground` its floor. `side` stands the
- * picture to the left or right of the checks, or above them.
+ * picture to the left or right of the checks, or above them, and `focus` is the side of it kept in view.
  */
 export const areas = [
   {
@@ -58,6 +58,7 @@ export const areas = [
     slug: 'living-room',
     name: 'Living room',
     scene: 'walls',
+    focus: 'start',
     paint: 'sage',
     side: 'left',
     ground: 'wood',
