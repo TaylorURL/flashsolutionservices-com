@@ -141,7 +141,10 @@ function LooseGutter() {
       <circle className="f-ink bare" cx="240" cy="154" r="3.4" />
       <circle className="f-ink bare" cx="420" cy="154" r="3.4" />
 
-      <path className="shade bare" d="M116 262H138L132 420L126 540H116ZM144 262H156L151 360ZM222 236H236L230 318Z" />
+      <path
+        className="shade bare"
+        d="M116 262H138L132 420L126 540H116ZM144 262H156L151 360ZM222 236H236L230 318Z"
+      />
       <path
         className="f-basin"
         d="M34 286Q58 300 74 292Q84 380 78 470T92 562H36Q50 470 44 400T34 286Z"

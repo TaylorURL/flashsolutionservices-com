@@ -85,6 +85,26 @@
   right: 1rem;
 }
 
+@media (max-width: 639px) {
+  .reveal {
+    --grip: 3rem;
+  }
+
+  .reveal-label {
+    top: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .reveal-label-before {
+    left: 0.75rem;
+  }
+
+  .reveal-label-after {
+    right: 0.75rem;
+  }
+}
+
 /* Wider than the picture by one grip, so the middle of the thumb reaches both edges.
    The thumb is as tall as the picture, because iOS moves a range only when the thumb itself is touched. */
 .reveal-range {
@@ -154,4 +174,13 @@
 .reveal-range:focus-visible + .reveal-line .reveal-handle {
   outline: 3px solid #fff;
   box-shadow: 0 0 0 6px var(--ink);
+}
+
+/* The figures are drawn at house size and enlarged here, so their lines thin out to match the scene. */
+.house-art.scene-art .scene-figure {
+  stroke-width: 0.9;
+}
+
+.house-art.scene-art .scene-figure :is(.thin, .sheen-line) {
+  stroke-width: 0.6;
 }
