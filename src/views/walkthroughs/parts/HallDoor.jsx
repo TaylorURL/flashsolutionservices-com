@@ -1,7 +1,7 @@
-import Cat from '../../../components/figures/Cat';
+import Lion from '../../../components/figures/Lion';
 import { Plant } from '../../../components/scenes/Furnishings';
 
-/** The front door from inside, standing open on the path to the street, with the cat on the mat. */
+/** The front door from inside, standing open on the path to the street, with the lion on the mat. */
 export default function HallDoor() {
   return (
     <svg className="house-art !h-auto" viewBox="0 0 400 560" aria-hidden="true">
@@ -26,7 +26,7 @@ export default function HallDoor() {
       <path className="f-oak-dark" d="M78 524H282L304 552H56Z" />
       <path className="seam" d="M84 534H290M72 543H298" />
       <Plant x={24} y={546} scale={0.86} />
-      <Cat pose="sit" x={196} y={544} scale={2.5} />
+      <Lion pose="sit" x={196} y={544} scale={2.5} />
     </svg>
   );
 }

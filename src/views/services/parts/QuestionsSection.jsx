@@ -1,9 +1,9 @@
 import Ground from '../../../components/grounds/Ground';
 import QuestionList from '../../../components/questions/QuestionList';
 import { wallOf } from '../../../constants/services/ServicePageConstants';
-import CatCorner from './CatCorner';
+import LionCorner from './LionCorner';
 
-/** Answers on a sheet of paper, beside the corner the cat has picked. */
+/** Answers on a sheet of paper, beside the corner the lion has picked. */
 export default function QuestionsSection({ service, layout }) {
   return (
     <section
@@ -16,7 +16,7 @@ export default function QuestionsSection({ service, layout }) {
         </h2>
         <QuestionList questions={service.questions} className="question-sheet answers-sheet" />
         <div className="answers-corner">
-          <CatCorner slug={service.slug} />
+          <LionCorner slug={service.slug} />
         </div>
       </div>
       <Ground kind={layout.ground === 'grass' ? 'lawn' : layout.ground} />

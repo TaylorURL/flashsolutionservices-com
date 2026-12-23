@@ -1,7 +1,7 @@
 /* The baseboard takes the top third of a floor, so the two keep their proportion at any height. */
 .ground {
   --board: 34%;
-  --seam: rgba(20, 32, 43, 0.3);
+  --seam: rgba(42, 26, 18, 0.3);
   position: relative;
   height: 7.5rem;
   border-block: 2.5px solid var(--ink);
@@ -120,7 +120,7 @@
 
 .pegboard-framed {
   border: 2.5px solid var(--ink);
-  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  box-shadow: 0 6px 0 rgba(42, 26, 18, 0.14);
   padding: 1.75rem 1rem 1.5rem;
 }
 
@@ -178,7 +178,7 @@
   border: 2.5px solid var(--ink);
   border-radius: 8px;
   background: var(--oak-dark);
-  box-shadow: 0 6px 0 rgba(20, 32, 43, 0.14);
+  box-shadow: 0 6px 0 rgba(42, 26, 18, 0.14);
   padding: 2.25rem 0.75rem 0.75rem;
 }
 

@@ -20,23 +20,25 @@
 
 ## Look
 
-- Blue tape marks something that needs fixing, or something picked. Use `TapeStrip` for it, and use the `tape` color for nothing else but the logo and the marker under the current page. Blue text and links on white or `wall` are `tape-deep`.
+- Blue tape marks something that needs fixing, or something picked. Use `TapeStrip` for it, and use the `tape` color for nothing else but the bolt in the logo and the marker under the current page. Blue text and links on white or `wall` are `tape-deep`.
+- The hero's strips are masking tape until picked, then blue.
 - Keep lettering on tape in `ink`. White on it fails contrast.
 - The yellow `btn-flash` is for the request button only. Every other button is `btn-line`.
 - Change colors in `src/styles/index.css`; `tailwind.config.js` only names them. Put `on-dark` on a dark section, so headings and focus rings turn light.
 - Set the side margin with `.page` or `px-gutter` and the vertical space with `.section`. `.inline-link` is a link inside a sentence.
-- `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared: the hero without its buttons. Take it again when the hero changes.
+- The mark is `LionFace` with no `line`: a lion's face with a tape bolt down it. `Wordmark` and `Van` draw it. Redraw the icons in `public/` when it changes, on the `ink` color. `.on-dark .lion-mark` lightens the mane on a dark section.
+- `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared: the hero without its header and button. Take it again when the hero changes.
 - Paint a whole section with `bg-paint-clay`, `-mint`, `-butter`, `-sage`, `-sky` or `-grass`. Lettering on them is `ink`; `tape-deep` is too pale there. End a painted wall in a baseboard and floor, and an outdoor one in a fence and grass.
 - Give no two neighboring sections the same layout or the same paint.
 
 ## Drawings
 
 - Every drawing is inline SVG inside an svg with the class `house-art`, which holds the ink line. Fill with the `f-` classes in `src/styles/House.css`; never write a color into a drawing. `thin` is a lighter line, `seam` a faint one, `bare` none.
-- `src/components/houses/` is the hero. One house unit, `--u`, sizes the rooms, the street and the tape together; the places for phone, tablet and wide are the custom properties at the top of `.house-scene`.
-- The hero answers the list. The worker is on the ladder until the gutter is picked (wide screens only), then on the front walk. With all eight picked the worker waves and the lanterns light.
+- `ManeHero.jsx` is the hero: the lion's mane is the list. From 1024 pixels up the strips hang around the face, each at the angle set beside its service, and `--reach` sizes the face and the strips together. Below that they stand in two columns under the face.
+- `src/components/houses/` holds the street drawings: the skyline, the fence, the road and the two streets made from them.
 - `src/components/figures/` holds what appears on more than one page. Each takes `x`, `y` (the ground under it), `scale` and `flip`:
-  - `Cat`: `pose` is sleep, sit, walk or loaf. Put it in a page once; the footer shows it only where the page has none, set in `Footer.jsx`.
-  - `Worker`: `pose` is ladder, carry, kneel or wave. Never name the worker or call them the owner.
+  - `Lion`: `pose` is sleep, sit, walk or loaf. Put it in a page once; the footer shows it only where the page has none, set in `Footer.jsx`.
+  - `Worker`: a lion in a cap; `pose` is carry, kneel or wave. Never name the worker or call them the owner.
   - `Van`: `ladder` straps one to the roof. Its lettering stays readable when flipped. Never put a phone number or a plate on it.
 - `src/components/scenes/` holds one close-up per service, before and after, 800 by 600. Show one with `ServiceScene`, or `RevealScene` to wipe between the two. `wide` keeps the full height and carries the room out to the sides, for a frame wider than 4 to 3. Keep each under 12 KB gzipped.
 - `DuskStreet` closes every page. It is the day street with darker paints, set on `.dusk-street`; recolor it there, not in the drawing.
@@ -49,7 +51,7 @@
 
 1. Add it to `ServiceConstants.js` with every field the others have. Its page, the menus and the sitemap follow from that.
 2. Draw its scene in `src/components/scenes/` and list it in `ServiceScene.jsx`, with a true label for before and after.
-3. Draw its fault and its repair in a room of the house, and place its `FaultTape` in `House.jsx`.
+3. Add its strip to `LEFT` or `RIGHT` in `ManeHero.jsx`, and set the angles again so no two strips touch.
 
 ## The visitor's list
 

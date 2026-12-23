@@ -1,5 +1,5 @@
 import Clipboard from '../boards/Clipboard';
-import Cat from '../figures/Cat';
+import Lion from '../figures/Lion';
 import DraftRequest from './DraftRequest';
 import ReadyRequest from './ReadyRequest';
 
@@ -9,8 +9,8 @@ export default function RequestClipboard({ draft, request }) {
     <Clipboard
       className="request-board"
       on={
-        <svg className="house-art standing request-cat" viewBox="-29 -36 56 38" aria-hidden="true">
-          <Cat pose="loaf" />
+        <svg className="house-art standing request-lion" viewBox="-29 -36 56 38" aria-hidden="true">
+          <Lion pose="loaf" />
         </svg>
       }
     >

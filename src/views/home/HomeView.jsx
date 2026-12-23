@@ -2,8 +2,8 @@ import '../../styles/Home.css';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema } from '../../utils/seo/StructuredDataUtility';
 import GoodTimes from './parts/GoodTimes';
-import HouseHero from './parts/HouseHero';
 import HowItGoes from './parts/HowItGoes';
+import ManeHero from './parts/ManeHero';
 import Questions from './parts/Questions';
 import SeeTheFix from './parts/SeeTheFix';
 import ServiceWall from './parts/ServiceWall';
@@ -23,7 +23,7 @@ export default function HomeView() {
 
   return (
     <>
-      <HouseHero />
+      <ManeHero />
       <ServiceWall />
       <SeeTheFix />
       <GoodTimes />

@@ -1,3 +1,4 @@
+import LionFace from '../figures/LionFace';
 import { Plant } from './Furnishings';
 import Room from './Room';
 
@@ -54,7 +55,7 @@ function SeatedWorker() {
         className="f-oak-dark"
         d="M150 286H166V500H150ZM290 286H306V500H290ZM150 296H306V322H150Z"
       />
-      <path className="f-skin" d="M212 236H250V286H212Z" />
+      <path className="f-pelt" d="M212 236H250V286H212Z" />
       <path className="shade bare" d="M213 252Q232 268 249 250V262Q232 276 213 262Z" />
       <path
         className="f-sage"
@@ -65,16 +66,9 @@ function SeatedWorker() {
       <circle className="f-trim thin" cx="231" cy="320" r="3" />
       <circle className="f-trim thin" cx="231" cy="356" r="3" />
       <g transform="rotate(8 232 210)">
-        <path
-          className="f-skin thin"
-          d="M198 196Q186 192 190 208Q194 220 204 216ZM266 196Q278 192 274 208Q270 220 260 216Z"
-        />
-        <path className="f-skin" d="M200 172Q196 222 214 238Q232 252 250 238Q268 222 264 172Z" />
-        <path className="f-ink thin" d="M199 178H206V200L200 204ZM265 178H258V200L264 204Z" />
-        <path
-          className="thin"
-          d="M212 206Q218 211 224 206M240 206Q246 211 252 206M232 206L228 218H234M220 229Q232 237 244 229"
-        />
+        <g transform="translate(232 206) scale(1.12)">
+          <LionFace line={2} bolt={false} />
+        </g>
         <path className="f-rust" d="M196 178Q192 132 232 132T268 178Z" />
         <path className="f-rust" d="M192 180Q232 160 272 180Q270 192 232 188Q194 192 192 180Z" />
         <path className="thin" d="M232 132V166" />
@@ -156,7 +150,7 @@ function Table() {
       <path className="f-tape bare" d="M358 419h8l-2 6h-8zM353 428h8l-2 6h-8zM348 437h8l-2 6h-8z" />
 
       <path
-        className="f-skin"
+        className="f-pelt"
         d="M342 402Q356 396 368 406L388 420Q394 428 384 429L366 424Q370 434 358 436Q340 438 330 426Z"
       />
       <path className="thin" d="M352 414L366 424M346 422L356 430" />
@@ -165,7 +159,7 @@ function Table() {
         d="M460 400Q446 396 436 406L424 418Q420 427 430 426L442 422Q440 434 452 434Q466 434 472 424Z"
       />
       <path className="thin" d="M452 412L442 422M460 420L450 428" />
-      <path className="f-skin" d="M248 404Q272 400 282 412Q286 430 270 434H246Z" />
+      <path className="f-pelt" d="M248 404Q272 400 282 412Q286 430 270 434H246Z" />
       <path className="thin" d="M262 414H282M262 423H282" />
 
       <path className="f-butter" d="M520 392H560V432Q540 440 520 432Z" />

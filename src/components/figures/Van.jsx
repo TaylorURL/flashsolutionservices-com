@@ -1,4 +1,5 @@
 import Figure from './Figure';
+import LionFace from './LionFace';
 
 function Wheel({ x }) {
   return (
@@ -18,11 +19,9 @@ function Wheel({ x }) {
 function Lettering() {
   return (
     <>
-      <path
-        className="f-tape bare"
-        transform="translate(-80 -26) scale(1.25)"
-        d="M12.6 1.6 15 3l2.4-1.8L19.8 3l2.5-1.7L24.6 3l2.5-1.5L20.6 15H29L16.8 32.8l-1.3 2.4-1.5-1.5-1.1 2.8-1.2-1.6-1.4 2.2L14.2 22H4.6z"
-      />
+      <g transform="translate(-63.5 -4.5) scale(.45)">
+        <LionFace />
+      </g>
       <text className="van-name" x="-39" y="3" fontSize="38">
         Flash
       </text>

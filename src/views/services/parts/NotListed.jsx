@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Clipboard from '../../../components/boards/Clipboard';
-import Cat from '../../../components/figures/Cat';
+import Lion from '../../../components/figures/Lion';
 import Ground from '../../../components/grounds/Ground';
 import RequestLink from '../../../components/layout/RequestLink';
 import { Hammer, PaintCan, TapeMeasure, Toolbox } from '../../../components/tools/Tools';
@@ -23,7 +23,7 @@ function Workbench() {
       <path className="seam" d="M20 244H180M220 248H440" />
       <path className="f-card" d="M308 300H396V366H308Z" />
       <path className="f-card-tape thin" d="M344 300H360V322H344Z" />
-      <Cat pose="sleep" x={180} y={366} scale={3} />
+      <Lion pose="sleep" x={180} y={366} scale={3} />
     </svg>
   );
 }
