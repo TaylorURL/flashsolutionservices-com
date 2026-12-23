@@ -2,9 +2,9 @@ import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { useRequestForm } from '../../hooks/forms/useRequestForm';
 import FormField from './FormField';
 import JobChoices from './JobChoices';
-import RequestClipboard from './RequestClipboard';
+import RequestSheet from './RequestSheet';
 
-/** The request form, and the clipboard that writes it out. */
+/** The request form, and the sheet that writes it out. */
 export default function RequestForm() {
   const { form, errors, draft, request, ready, change, submit } = useRequestForm();
   const field = (id) => ({ id, error: errors[id] });
@@ -52,12 +52,12 @@ export default function RequestForm() {
         </div>
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
           <button type="submit" disabled={!ready} className="btn-flash shrink-0">
-            {company.email ? 'Email my list' : 'Write my request'}
+            {company.email ? 'Email My List' : 'Write My Request'}
           </button>
           <p className="max-w-[40ch] [@media(scripting:none)]:hidden">
             {company.email
               ? 'This opens your email app with the message written. Press send there.'
-              : 'This finishes your request on the clipboard, ready to copy.'}
+              : 'This finishes your request on the page, ready to copy.'}
           </p>
           <noscript>
             <p className="max-w-[40ch]">
@@ -78,7 +78,7 @@ export default function RequestForm() {
           </noscript>
         </div>
       </form>
-      <RequestClipboard draft={draft} request={request} />
+      <RequestSheet draft={draft} request={request} />
     </div>
   );
 }

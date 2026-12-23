@@ -1,49 +1,43 @@
-import Clipboard from '../../../components/boards/Clipboard';
-import Ground from '../../../components/grounds/Ground';
 import RequestLink from '../../../components/layout/RequestLink';
+import Sheet from '../../../components/sheets/Sheet';
 import { useJobList } from '../../../hooks/requests/useJobList';
-import HallDoor from './HallDoor';
 import PrintButton from './PrintButton';
 
-/** Back at the front door: everything ticked on the way around, ready for the request form or for paper. */
+/** Everything ticked on the way around, ready for the request form or for paper. */
 export default function WalkClosing() {
   const { notes } = useJobList();
   return (
-    <section aria-labelledby="walk-done" className="paint-sage text-ink">
-      <div className="page walk-done">
+    <section aria-labelledby="walk-done" className="section bg-panel">
+      <div className="page grid items-start gap-x-[6vw] gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div>
-          <h2 id="walk-done" className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95]">
+          <h2 id="walk-done" className="title">
             That is the whole house
           </h2>
-          <p className="mb-7 mt-5 max-w-[36ch] text-xl leading-snug">
+          <p className="mb-8 mt-4 max-w-[42ch] text-lg leading-relaxed">
             Your list goes with you to the request form, where you can add to it.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <RequestLink />
             <PrintButton />
           </div>
         </div>
-        <Clipboard>
-          <h3 className="text-[1.75rem] leading-tight">Your list</h3>
+        <Sheet>
+          <h3 className="text-2xl leading-tight">Your list</h3>
           {notes.length ? (
-            <ul className="mt-3 text-lg font-semibold">
+            <ul className="mt-4 font-medium text-ink">
               {notes.map((note) => (
-                <li key={note} className="border-t-2 border-paint-sky py-2.5">
+                <li key={note} className="border-t border-ink-line py-3">
                   {note}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-lg">
+            <p className="mt-2">
               Nothing is ticked yet. Anything you tick on this page is written here.
             </p>
           )}
-        </Clipboard>
-        <div className="walk-door">
-          <HallDoor />
-        </div>
+        </Sheet>
       </div>
-      <Ground />
     </section>
   );
 }

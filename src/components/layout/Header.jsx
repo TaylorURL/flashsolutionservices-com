@@ -5,7 +5,6 @@ import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
 import { servicePath, services } from '../../constants/services/ServiceConstants';
-import MenuStreet from '../houses/MenuStreet';
 import RequestLink from './RequestLink';
 import ServicesMenu from './ServicesMenu';
 import Wordmark from './Wordmark';
@@ -14,10 +13,10 @@ import Wordmark from './Wordmark';
 const pageLinks = navLinks.filter((link) => link.to !== '/services');
 
 const iconButton =
-  'inline-flex min-h-control min-w-control items-center justify-center rounded border-2 border-ink text-ink';
+  'inline-flex min-h-control min-w-control items-center justify-center rounded border border-ink-edge text-ink';
 
 const barButton =
-  '!min-h-control !px-4 max-[389px]:!px-2 max-[389px]:!text-sm max-[339px]:!whitespace-normal max-[339px]:!px-1.5 max-[339px]:!text-[0.8125rem] max-[339px]:!leading-tight';
+  '!min-h-control !px-4 max-[429px]:[&_.request-count]:hidden max-[389px]:!px-2 max-[389px]:!text-sm max-[339px]:!whitespace-normal max-[339px]:!px-1.5 max-[339px]:!text-[0.8125rem] max-[339px]:!leading-tight';
 
 /** The bar at the top of every page. On phones its links open as a full screen over the page. */
 export default function Header() {
@@ -68,7 +67,7 @@ export default function Header() {
       <dialog
         ref={menu}
         aria-label="Menu"
-        className="phone-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-paint-sky text-ink md:hidden"
+        className="phone-menu m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-wall text-ink md:hidden"
       >
         <div className="flex min-h-full flex-col">
           <div className="page flex h-header shrink-0 items-center justify-between border-b border-ink-line bg-wall">
@@ -113,7 +112,6 @@ export default function Header() {
             )}
             <RequestLink onClick={close} className="mt-4 w-full" />
           </nav>
-          <MenuStreet />
         </div>
       </dialog>
     </header>

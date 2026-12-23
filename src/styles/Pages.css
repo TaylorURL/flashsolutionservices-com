@@ -1,218 +1,79 @@
-.paint-clay {
-  background-color: var(--paint-clay);
-}
-.paint-mint {
-  background-color: var(--paint-mint);
-}
-.paint-butter {
-  background-color: var(--paint-butter);
-}
-.paint-sage {
-  background-color: var(--paint-sage);
-}
-.paint-sky {
-  background-color: var(--paint-sky);
-}
-.paint-grass {
-  background-color: var(--paint-grass);
+/* The eight services at the top of the page that lists them all */
+.service-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  background: var(--ink-line);
+  overflow: hidden;
 }
 
-/* What an outside wall or a wet room is covered with, laid over the paint of its section. */
-.wall-siding {
-  background-image: repeating-linear-gradient(
-    transparent 0 3.25rem,
-    rgba(42, 26, 18, 0.08) 3.25rem 3.5rem,
-    rgba(42, 26, 18, 0.22) 3.5rem calc(3.5rem + 1.5px)
-  );
+.service-tile {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: #fff;
+  color: var(--ink);
+  padding: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+  transition: background-color 150ms;
 }
 
-.wall-tile {
-  --grout: rgba(255, 255, 255, 0.72);
-  background-image:
-    linear-gradient(var(--grout) 3px, transparent 0),
-    linear-gradient(90deg, var(--grout) 3px, transparent 0);
-  background-size: 6rem 6rem;
+.service-tile:hover {
+  background: var(--panel);
 }
 
-.wall-planks {
-  background-color: var(--lumber);
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 8.75rem,
-    rgba(42, 26, 18, 0.08) 8.75rem 9rem,
-    rgba(42, 26, 18, 0.28) 9rem calc(9rem + 2px)
-  );
+.service-tile:focus-visible {
+  outline-offset: -3px;
 }
 
-.pick-blank::before {
-  background-color: #fff;
-}
-
-/* An outline that follows the torn ends, which a border cannot. */
-.pick-blank {
-  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink))
-    drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink));
-}
-
-.pick-blank:hover::before {
-  background-color: var(--tape);
-}
-
-.house-art.peg-art {
-  width: auto;
-  height: clamp(6.5rem, 11vw, 10.5rem);
-}
-
-.peg-hook {
-  stroke: var(--slate-dark);
-  stroke-width: 5;
-}
-
-.peg-swing {
-  transform-origin: 60px 0;
-  transition: transform 180ms ease-out;
-}
-
-.peg-tool > span {
-  background: var(--lumber);
-  padding-inline: 0.375rem;
-}
-
-@media (hover: hover) {
-  .peg-tool:hover .peg-swing {
-    transform: rotate(5deg);
+@media (min-width: 640px) {
+  .service-index {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-.standing.services-worker {
-  left: 50%;
-  height: 10rem;
-  translate: -50% 0;
+/* One service beside its scene, and one area of the house beside its own */
+.band,
+.walk {
+  border-top: 1px solid var(--ink-line);
 }
 
-/* Two ways to ask, on a corkboard and a clipboard, with the workbench between them */
-.unlisted {
-  display: grid;
-  gap: 3rem;
-  padding-top: 3.5rem;
-}
-
-.cork {
-  border: 0.875rem solid var(--oak-dark);
-  outline: 2.5px solid var(--ink);
-  background:
-    radial-gradient(circle, rgba(42, 26, 18, 0.16) 1.5px, transparent 2px) 0 0 / 1.125rem 1.375rem,
-    radial-gradient(circle, rgba(42, 26, 18, 0.1) 1.5px, transparent 2px) 0.5rem 0.625rem / 1.375rem
-      1.125rem,
-    var(--oak);
-  padding: 1.75rem 1.25rem;
-}
-
-.cork-note {
-  position: relative;
-  border: 2px solid var(--ink);
-  background: var(--trim);
-  box-shadow: 0 5px 0 rgba(42, 26, 18, 0.14);
-  padding: 2.5rem 1.5rem 1.75rem;
-  rotate: -1deg;
-}
-
-/* The pin. */
-.cork-note::before {
-  content: '';
-  position: absolute;
-  top: 0.75rem;
-  left: 50%;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--rust);
-}
-
-/* The bench comes last on a phone, so it stands on the floor below. */
-.house-art.workbench {
-  position: relative;
-  z-index: 1;
-  order: 3;
-  width: 100%;
-  max-width: 26rem;
-  height: auto;
-  margin: 0 auto -3rem;
-}
-
-/* One service as a room */
-.band {
-  position: relative;
-}
-
-.band-scene {
+.band-scene,
+.walk-scene {
   aspect-ratio: 4 / 3;
-  border-bottom: 2.5px solid var(--ink);
 }
 
-.band-words {
-  position: relative;
+.band-sheet,
+.walk-text {
+  padding: 2.25rem var(--gutter) 3rem;
 }
 
 .band-sheet {
-  padding: 2rem var(--gutter) 2.25rem;
+  color: var(--ink-body);
 }
 
-.band-ground.ground-grass {
-  margin-top: 5.25rem;
-}
-
-.band-wide .band-words {
-  padding: 0 var(--gutter) 2.5rem;
-}
-
-.band-wide {
-  border-bottom: 2.5px solid var(--ink);
-}
-
-.band-wide .band-sheet {
-  position: relative;
-  margin-top: -2.25rem;
-  background: #fff;
-  border: 2.5px solid var(--ink);
-  padding: 1.75rem 1.5rem 2rem;
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .band-scene {
+@media (min-width: 640px) {
+  .band-scene,
+  .walk-scene {
     aspect-ratio: 16 / 9;
   }
 }
 
 @media (min-width: 1024px) {
-  .standing.services-worker {
-    left: calc(var(--gutter) + 5vw);
-    height: clamp(17rem, 25vw, 26rem);
-    translate: none;
-  }
-
-  .unlisted {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
-    gap: 3rem;
-    padding-top: 6rem;
-  }
-
-  .cork,
-  .unlisted .clipboard {
-    align-self: start;
-    margin-bottom: 5rem;
-  }
-
-  .house-art.workbench {
-    order: 0;
-    max-width: none;
-    align-self: end;
-    margin-bottom: -4.5rem;
+  .band,
+  .opening,
+  .walk {
+    /* On the widest windows, words keep to the margin of `.page`. */
+    --page-edge: max(var(--gutter), (100vw - 110rem) / 2 + var(--gutter));
   }
 
   .band {
-    min-height: clamp(42rem, 52vw, 60rem);
+    position: relative;
+    min-height: clamp(34rem, 42vw, 50rem);
   }
 
   .band:not(.band-wide) {
@@ -224,67 +85,29 @@
     aspect-ratio: auto;
   }
 
-  .band-left:not(.band-wide) .band-scene {
-    border-right: 2.5px solid var(--ink);
-  }
-
   .band-right:not(.band-wide) .band-scene {
     order: 2;
-    border-left: 2.5px solid var(--ink);
   }
 
   .band-words {
     display: flex;
-    flex-direction: column;
+    align-items: center;
   }
 
   .band-sheet {
-    flex: 1;
-    align-content: center;
-    padding: 3.5rem var(--gutter);
+    padding: 3.5rem var(--page-edge) 3.5rem 5vw;
   }
 
-  /* The same share of the height as in the scene, so the room runs on behind the words. */
-  .band-ground {
-    flex: none;
-    height: var(--floor-share);
-  }
-
-  .band-ground.ground-grass {
-    height: 14%;
-    margin-top: 5.5rem;
+  .band-right .band-sheet {
+    padding-inline: var(--page-edge) 5vw;
   }
 
   .band-wide .band-scene {
     position: absolute;
     inset: 0;
-    border-bottom: 0;
   }
 
-  /* The boards fan out from the middle of the scene next door, so they carry on from the ones in it. */
-  .band-ground.ground-wood {
-    --scene: 1;
-    overflow: clip;
-  }
-
-  .band-ground .house-art.ground-boards {
-    left: 0;
-    width: calc((2 + var(--scene)) * 100%);
-  }
-
-  :is(.band-left, .opening-left, .walk-left) .band-ground .house-art.ground-boards {
-    left: calc((1 + var(--scene)) * -100%);
-  }
-
-  .opening .band-ground.ground-wood {
-    --scene: 1.7027;
-  }
-
-  .walk .band-ground.ground-wood {
-    --scene: 1.2222;
-  }
-
-  /* The card stands in front of the room, so the subject moves out from behind it. */
+  /* The panel stands in front of the room, so the subject moves out from behind it. */
   .band-wide.band-left .scene-art {
     translate: -14% 0;
   }
@@ -294,25 +117,20 @@
   }
 
   .band-wide .band-words {
-    position: static;
     min-height: inherit;
-    justify-content: center;
-    padding: 3rem var(--gutter);
+    padding: 3rem var(--page-edge);
   }
 
   .band-wide.band-left .band-words {
-    align-items: flex-end;
-  }
-
-  .band-wide.band-right .band-words {
-    align-items: flex-start;
+    justify-content: flex-end;
   }
 
   .band-wide .band-sheet {
-    z-index: 1;
-    flex: none;
-    width: clamp(23rem, 31vw, 34rem);
-    margin: 0;
+    position: relative;
+    width: clamp(23rem, 31vw, 32rem);
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: var(--lift);
     padding: 2.25rem 2.25rem 2.5rem;
   }
 }
@@ -322,23 +140,11 @@
   display: grid;
   align-content: center;
   gap: 1.25rem;
-  padding: 1rem var(--gutter) 2rem;
-}
-
-.opening-name {
-  margin-top: 0.5rem;
-  font-size: clamp(3rem, 6.2vw, 6.5rem);
-  line-height: 0.92;
+  padding: 1.5rem var(--gutter) 2.5rem;
 }
 
 .opening-scene {
-  aspect-ratio: 1;
-  border-bottom: 2.5px solid var(--ink);
-  border-top: 2.5px solid var(--ink);
-}
-
-.opening .band-ground {
-  display: none;
+  aspect-ratio: 4 / 3;
 }
 
 @media (min-width: 640px) {
@@ -350,1224 +156,50 @@
 @media (min-width: 1024px) {
   .opening:not(.opening-under) {
     display: grid;
-    min-height: clamp(38rem, min(100svh - var(--header-height), 58vw), 62rem);
+    min-height: clamp(34rem, min(100svh - var(--header-height) - 2.25rem, 50vw), 54rem);
   }
 
   .opening-right {
-    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
   }
 
   .opening-left {
-    grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
   }
 
-  .opening:not(.opening-under) .opening-words {
-    display: flex;
-    flex-direction: column;
+  .opening-text {
+    height: 100%;
+    gap: 1.75rem;
+    padding: 2.5rem var(--page-edge) 2.5rem 4vw;
   }
 
-  .opening:not(.opening-under) .opening-text {
-    flex: 1;
-    padding-block: 2rem;
+  .opening-right .opening-text {
+    padding-inline: var(--page-edge) 4vw;
   }
 
   .opening:not(.opening-under) .opening-scene {
     aspect-ratio: auto;
-    border-top: 0;
   }
 
   .opening-left .opening-scene {
     order: -1;
-    border-right: 2.5px solid var(--ink);
-  }
-
-  .opening-right .opening-scene {
-    border-left: 2.5px solid var(--ink);
-  }
-
-  .opening .band-ground {
-    display: block;
   }
 
   .opening-under .opening-text {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
     gap: 4rem;
-    padding-block: 2rem 3rem;
-  }
-
-  .opening-under .opening-name {
-    font-size: clamp(4rem, 8vw, 8.5rem);
+    padding: 2.5rem var(--page-edge) 3.5rem;
   }
 
   .opening-under .opening-scene {
-    aspect-ratio: 9 / 4;
-    max-height: 60rem;
+    aspect-ratio: 12 / 5;
+    max-height: 52rem;
     width: 100%;
-  }
-}
-
-/* A picture of the fault and four notes taped to the wall */
-.signs-wall {
-  padding-block: 4rem 4.5rem;
-}
-
-.signs:has(.ground-grass) .signs-wall,
-.answers:has(.ground-grass) .answers-wall {
-  padding-bottom: 9rem;
-}
-
-.signs-title,
-.jobs-title {
-  max-width: 12ch;
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
-  line-height: 0.95;
-}
-
-.snapshot {
-  position: relative;
-  width: 100%;
-  max-width: 34rem;
-  margin-top: 2.75rem;
-  border: 2.5px solid var(--ink);
-  background: #fff;
-  box-shadow: 0 6px 0 rgba(42, 26, 18, 0.14);
-  padding: 0.625rem;
-  rotate: -1.2deg;
-}
-
-.snapshot .house-art {
-  height: auto;
-  overflow: hidden;
-  outline: 2px solid var(--ink);
-}
-
-.snapshot .snapshot-tape {
-  position: absolute;
-  top: -1rem;
-  left: 50%;
-  z-index: 1;
-  width: 7.5rem;
-  height: 2rem;
-  margin-left: -3.75rem;
-}
-
-.signs-notes {
-  display: grid;
-  gap: 2rem 1.5rem;
-  margin-top: 3rem;
-}
-
-.signs-note {
-  position: relative;
-  border: 2px solid var(--ink);
-  background: var(--trim);
-  box-shadow: 0 5px 0 rgba(42, 26, 18, 0.14);
-  padding: 1.625rem 1.25rem 1.25rem;
-  font-family: theme('fontFamily.display');
-  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.15;
-  transform: rotate(var(--turn));
-}
-
-.signs-note .signs-tape {
-  position: absolute;
-  top: -0.875rem;
-  left: 50%;
-  width: 6rem;
-  height: 1.625rem;
-  margin-left: -3rem;
-}
-
-.signs-note:nth-child(even) .signs-tape {
-  left: 32%;
-}
-
-@media (min-width: 640px) {
-  .signs-notes {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 1024px) {
-  .signs-wall {
-    display: grid;
-    gap: 3.5rem 4.5rem;
-    padding-block: 5.5rem 6rem;
-  }
-
-  .snapshot,
-  .signs-notes {
-    margin-top: 0;
-  }
-
-  .signs-note {
-    padding: 2.25rem 1.5rem 1.75rem;
-  }
-
-  .signs-left .signs-wall {
-    grid-template: 'title notes' auto 'picture notes' 1fr / minmax(0, 6fr) minmax(0, 7fr);
-  }
-
-  .signs-right .signs-wall {
-    grid-template: 'notes title' auto 'notes picture' 1fr / minmax(0, 7fr) minmax(0, 6fr);
-  }
-
-  .signs-row .signs-wall {
-    grid-template: 'title picture' auto 'notes notes' auto / minmax(0, 7fr) minmax(0, 5fr);
-  }
-
-  .signs-big .signs-wall {
-    grid-template: 'title title' auto 'picture notes' auto / minmax(0, 8fr) minmax(0, 5fr);
-    column-gap: 0;
-  }
-
-  .signs-title {
-    grid-area: title;
-  }
-
-  .snapshot {
-    grid-area: picture;
-  }
-
-  .signs-notes {
-    grid-area: notes;
-  }
-
-  .signs-left .signs-notes,
-  .signs-right .signs-notes {
-    align-content: center;
-    gap: 3.25rem 2rem;
-  }
-
-  .signs-left .signs-note:nth-child(even),
-  .signs-right .signs-note:nth-child(odd) {
-    translate: 0 1.5rem;
-  }
-
-  .signs-right .snapshot,
-  .signs-row .snapshot {
-    rotate: 1.4deg;
-  }
-
-  .signs-row .signs-title {
-    align-self: end;
-    max-width: 10ch;
-    font-size: clamp(3.5rem, 7.6vw, 7.5rem);
-  }
-
-  .signs-row .signs-notes {
-    grid-template-columns: 1.15fr 0.95fr 1.1fr 0.9fr;
-    gap: 1.75rem;
-  }
-
-  .signs-big .signs-title {
-    max-width: none;
-  }
-
-  .signs-big .snapshot {
-    max-width: none;
-    rotate: -0.6deg;
-  }
-
-  /* The notes lap over the edge of the picture. */
-  .signs-big .signs-notes {
-    z-index: 1;
-    grid-template-columns: 1fr;
-    align-content: space-evenly;
-    margin-left: -4.5rem;
-  }
-
-  .signs-big .signs-note:nth-child(even) {
-    translate: min(2.5rem, 2vw) 0;
-  }
-}
-
-/* The jobs, each on something from that kind of work */
-.jobs-wall {
-  position: relative;
-  padding-block: 4rem 3.5rem;
-}
-
-.holder {
-  position: relative;
-  z-index: 1;
-  margin-top: 2.25rem;
-}
-
-.holder-list {
-  position: relative;
-  display: grid;
-  font-family: theme('fontFamily.display');
-  font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-.holder-item {
-  position: relative;
-}
-
-.house-art.holder-top {
-  width: 86%;
-  height: auto;
-  margin: 0 auto -2px;
-}
-
-.house-art.holder-mark {
-  flex: none;
-  width: auto;
-  height: 5.75rem;
-}
-
-.house-art.standing.jobs-worker {
-  display: none;
-}
-
-/* Holders that stand on the floor below the wall. */
-.jobs:is(.jobs-chest, .jobs-cupboards, .jobs-carton, .jobs-pickets) .jobs-wall {
-  padding-bottom: 0;
-}
-
-.holder-chest {
-  max-width: 36rem;
-  margin-inline: auto;
-  margin-bottom: -3.5rem;
-}
-
-.holder-chest .holder-list {
-  gap: 0.5rem;
-  border: 2.5px solid var(--ink);
-  border-radius: 6px;
-  background: var(--rust);
-  padding: 0.75rem;
-}
-
-.holder-chest .holder-item {
-  border: 2px solid var(--ink);
-  background: var(--trim);
-  padding: 1rem 5.5rem 1rem 1.125rem;
-}
-
-.holder-chest .holder-item::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  width: 3.5rem;
-  height: 0.75rem;
-  translate: 0 -50%;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  background: var(--steel);
-}
-
-.holder-keys .holder-list {
-  border: 2.5px solid var(--ink);
-  border-radius: 6px;
-  background:
-    linear-gradient(var(--ink-line) 2px, transparent 0) 0 0.875rem / 100% 100% no-repeat,
-    var(--oak);
-  box-shadow: 0 6px 0 rgba(42, 26, 18, 0.14);
-  padding: 1.5rem 1rem;
-  gap: 0.75rem;
-}
-
-.holder-keys .holder-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.holder-keys .holder-label {
-  flex: 1;
-  border: 2px solid var(--ink);
-  border-radius: 1.75rem 6px 6px 1.75rem;
-  background: var(--trim);
-  padding: 0.875rem 1rem 0.875rem 1.5rem;
-}
-
-.holder-pegboard .holder-list {
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem 0.75rem;
-}
-
-.holder-pegboard .holder-item,
-.holder-carton .holder-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.625rem;
-  text-align: center;
-}
-
-.holder-pegboard .holder-label {
-  border: 2px solid var(--ink);
-  background: var(--trim);
-  padding: 0.5rem 0.75rem;
-}
-
-.holder-pegboard .holder-item:last-child:nth-child(odd),
-.holder-carton .holder-item:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.holder-cupboards {
-  margin-bottom: -3.5rem;
-}
-
-.holder-cupboards .holder-list {
-  gap: 0.625rem;
-  border: 2.5px solid var(--ink);
-  border-top: 0;
-  background: var(--fern);
-  padding: 2.25rem 0.75rem 1.5rem;
-}
-
-.holder-cupboards .holder-list::before {
-  content: '';
-  position: absolute;
-  inset: 0 -0.75rem auto;
-  height: 1.375rem;
-  border: 2.5px solid var(--ink);
-  background: var(--oak);
-}
-
-.holder-cupboards .holder-item {
-  border: 2.5px solid var(--ink);
-  background: var(--fern);
-  outline: 1.5px solid var(--ink-line);
-  outline-offset: -0.625rem;
-  padding: 1.25rem 4rem 1.25rem 1.375rem;
-}
-
-.holder-cupboards .holder-item::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 1.375rem;
-  width: 0.625rem;
-  height: 2.25rem;
-  translate: 0 -50%;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  background: var(--steel);
-}
-
-.holder-tubes .holder-list {
-  grid-template-columns: 1fr 1fr;
-  row-gap: 2rem;
-}
-
-.holder-tubes .holder-item {
-  display: flex;
-  flex-direction: column;
-  padding: 0 1rem 1.25rem;
-}
-
-/* The ledge under each tube meets the next one, so a row stands on a single shelf. */
-.holder-tubes .holder-item::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 1.25rem;
-  border-block: 2.5px solid var(--ink);
-  background: var(--trim);
-}
-
-.holder-tubes .holder-item:nth-child(odd)::after {
-  border-left: 2.5px solid var(--ink);
-}
-
-.holder-tubes .holder-item:nth-child(even)::after {
-  border-right: 2.5px solid var(--ink);
-}
-
-.holder-tubes .house-art.holder-mark {
-  align-self: center;
-  height: 6rem;
-  margin-bottom: -1.0625rem;
-}
-
-.holder-tubes .holder-label {
-  display: flex;
-  flex: 1;
-  min-height: 14rem;
-  align-items: center;
-  border: 2.5px solid var(--ink);
-  background: linear-gradient(
-    var(--tube) 1.75rem,
-    var(--ink) 1.75rem calc(1.75rem + 2px),
-    var(--trim) 0 calc(100% - 2.75rem - 2px),
-    var(--ink) 0 calc(100% - 2.75rem),
-    var(--tube) 0
-  );
-  padding: 2.25rem 0.625rem 3.25rem;
-}
-
-.holder-tubes .holder-item {
-  --tube: var(--rust);
-}
-
-.holder-tubes .holder-item:nth-child(2) {
-  --tube: var(--butter);
-}
-
-.holder-tubes .holder-item:nth-child(3) {
-  --tube: var(--sage);
-}
-
-.holder-tubes .holder-item:nth-child(4) {
-  --tube: var(--slate);
-}
-
-.holder-carton {
-  margin-bottom: -3.5rem;
-}
-
-.house-art.holder-flaps {
-  height: auto;
-  margin-bottom: -2.5px;
-}
-
-.holder-carton .holder-list {
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  border: 2.5px solid var(--ink);
-  background:
-    linear-gradient(90deg, transparent calc(100% - 1.25rem), rgba(42, 26, 18, 0.12) 0), var(--card);
-  padding: 1.25rem 1rem 1.5rem;
-}
-
-.holder-carton .holder-item {
-  border: 2px solid var(--ink);
-  background: var(--linen);
-  padding: 0.75rem 0.75rem 1rem;
-}
-
-.holder-gutter .holder-list {
-  gap: 1rem;
-  padding: 1.5rem 0 0 1.25rem;
-}
-
-.holder-gutter-pipe {
-  position: relative;
-  height: 2.75rem;
-  margin-inline: calc(var(--gutter) * -1);
-  border: 2.5px solid var(--ink);
-  border-inline: 0;
-  background: linear-gradient(
-    var(--trim) 0.75rem,
-    var(--ink-line) 0 calc(0.75rem + 2px),
-    var(--trim) 0
-  );
-  box-shadow: 0 0.75rem 0 rgba(42, 26, 18, 0.12);
-}
-
-.house-art.holder-leaves {
-  position: absolute;
-  bottom: 100%;
-  left: 46%;
-  width: min(11rem, 48%);
-  height: auto;
-}
-
-.holder-gutter .holder-item {
-  display: flex;
-  align-items: center;
-  border: 2px solid var(--ink);
-  background: var(--trim);
-  padding: 0.625rem 1rem 0.625rem 0.75rem;
-  gap: 1rem;
-}
-
-.holder-gutter .house-art.holder-mark {
-  height: 4.25rem;
-}
-
-/* On a phone a downspout runs behind the left edge of the tags. */
-.holder-gutter .holder-list::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto -3.5rem 0;
-  width: 2rem;
-  border: 2.5px solid var(--ink);
-  border-block: 0;
-  background: var(--trim);
-}
-
-.holder-pickets {
-  margin-bottom: -2.5rem;
-}
-
-.holder-pickets .holder-list {
-  gap: 0.5rem;
-  padding-block: 0.75rem 1.5rem;
-}
-
-.holder-pickets .holder-list::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 1.5rem;
-  width: 2.25rem;
-  border: 2.5px solid var(--ink);
-  background: var(--trim);
-}
-
-.house-art.holder-board {
-  position: absolute;
-  inset: 0;
-}
-
-.holder-pickets .holder-label {
-  position: relative;
-  display: block;
-  padding: 1.375rem 2.5rem 1.375rem 1.375rem;
-}
-
-@media (min-width: 1024px) {
-  .jobs-wall {
-    padding-block: 5.5rem 6rem;
-  }
-
-  .jobs-title {
-    max-width: none;
-  }
-
-  .holder {
-    margin-top: 3.5rem;
-  }
-
-  .house-art.holder-mark {
-    height: 9rem;
-  }
-
-  .house-art.holder-top {
-    width: 40rem;
-  }
-
-  .jobs-chest .jobs-wall {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4rem;
-  }
-
-  .jobs-chest .jobs-title,
-  .jobs-pickets .jobs-title {
-    max-width: 11ch;
-  }
-
-  .holder-chest {
-    width: 100%;
-    max-width: 40rem;
-    margin: 0 0 -5rem auto;
-  }
-
-  .holder-chest .house-art.holder-top {
-    width: 86%;
-  }
-
-  .house-art.standing.jobs-worker {
-    left: calc(var(--gutter) + 8vw);
-    display: block;
-    height: clamp(17rem, 24vw, 26rem);
-  }
-
-  .jobs-pickets .house-art.standing.jobs-worker {
-    left: calc(var(--gutter) + 6vw);
-    height: clamp(16rem, 20vw, 21rem);
-  }
-
-  .holder:is(.holder-keys, .holder-cupboards, .holder-carton, .holder-gutter) .holder-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .holder-keys .holder-list {
-    padding: 2rem 2rem 2.25rem;
-    gap: 1.5rem;
-  }
-
-  .holder-keys .holder-item {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .holder-keys .holder-label {
-    display: grid;
-    width: 100%;
-    min-height: 9rem;
-    align-content: center;
-    border-radius: 2.5rem 2.5rem 6px 6px;
-    padding: 1.25rem 0.5rem;
-    font-size: clamp(1rem, 1.45vw, 1.375rem);
-    text-align: center;
-  }
-
-  .holder-pegboard .holder-list {
-    grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr;
-    gap: 1.5rem;
-    padding: 2.75rem 2rem 2.5rem;
-  }
-
-  .holder-pegboard .house-art.holder-mark {
-    height: 12rem;
-  }
-
-  .holder-pegboard .holder-item:last-child:nth-child(odd),
-  .holder-carton .holder-item:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
-  .holder:is(.holder-cupboards, .holder-carton) {
-    margin-bottom: -5rem;
-  }
-
-  .holder-cupboards .holder-list {
-    gap: 0.875rem;
-    padding: 2.75rem 1rem 1.75rem;
-  }
-
-  .holder-cupboards .holder-item {
-    min-height: 19rem;
-    padding: 5rem 1.75rem 2rem;
-  }
-
-  .holder-cupboards .holder-item::after {
-    top: 2.25rem;
-    right: 1.75rem;
-    height: 3rem;
-    translate: none;
-  }
-
-  .holder-cupboards .house-art.holder-top {
-    width: 52rem;
-    max-width: 90%;
-    margin-left: 4%;
-  }
-
-  .holder-tubes .holder-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .holder-tubes .holder-item {
-    padding: 0 19% 1.75rem;
-  }
-
-  .holder-tubes .holder-item::after {
-    height: 1.75rem;
-  }
-
-  .holder-tubes .holder-item:not(:first-child)::after {
-    border-left: 0;
-  }
-
-  .holder-tubes .holder-item:not(:last-child)::after {
-    border-right: 0;
-  }
-
-  .holder-tubes .house-art.holder-mark {
-    margin-bottom: -1.625rem;
-  }
-
-  .holder-tubes .holder-label {
-    min-height: 24rem;
-    padding: 2.5rem 0.875rem 3.75rem;
-  }
-
-  .holder-carton .holder-list {
-    gap: 1.25rem;
-    padding: 2rem 2.5rem 2.75rem;
-  }
-
-  .holder-carton .holder-item {
-    justify-content: space-between;
-    padding: 1.25rem 1rem 1.5rem;
-  }
-
-  .holder-carton .holder-item:nth-child(even) {
-    rotate: 1deg;
-  }
-
-  .holder-gutter-pipe {
-    height: 3.5rem;
-    margin-inline: calc(50% - 50vw);
-  }
-
-  .house-art.holder-leaves {
-    left: 58%;
-    width: 17rem;
-  }
-
-  .holder-gutter .holder-list {
-    gap: 1.5rem;
-    padding: 0;
-  }
-
-  .holder-gutter .holder-list::before {
-    display: none;
-  }
-
-  /* Each tag hangs from the gutter on a length of string. */
-  .holder-gutter .holder-item {
-    --string: 4rem;
-    flex-direction: column;
-    justify-content: center;
-    margin-top: var(--string);
-    padding: 1.25rem;
-    text-align: center;
-  }
-
-  .holder-gutter .holder-item:nth-child(even) {
-    --string: 8rem;
-  }
-
-  .holder-gutter .holder-item::before {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    height: var(--string);
-    border-left: 2.5px solid var(--ink);
-  }
-
-  .holder-gutter .house-art.holder-mark {
-    height: 7rem;
-  }
-
-  .jobs-pickets .jobs-title {
-    font-size: clamp(2.75rem, 4.7vw, 5rem);
-  }
-
-  .holder-pickets {
-    width: 68%;
-    margin: -5rem 0 -3.25rem auto;
-  }
-
-  .holder-pickets .holder-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.875rem;
-    padding: 0;
-  }
-
-  .holder-pickets .holder-list::before {
-    inset: auto -1rem 3rem;
-    width: auto;
-    height: 2.75rem;
-  }
-
-  .holder-pickets .holder-list::after {
-    content: '';
-    position: absolute;
-    inset: 4.5rem -1rem auto;
-    z-index: -1;
-    height: 2.75rem;
-    border: 2.5px solid var(--ink);
-    background: var(--trim);
-  }
-
-  .holder-pickets .holder-item {
-    min-height: clamp(23rem, 32vw, 31rem);
-  }
-
-  .holder-pickets .holder-label {
-    padding: 7rem 0.5rem 1.5rem;
-    font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
-    text-align: center;
-  }
-}
-
-/* A table from above, with the visitor's notes on it */
-.desk {
-  --plank: rgba(42, 26, 18, 0.45);
-  overflow: clip;
-  border-block: 2.5px solid var(--ink);
-  margin-top: -2.5px;
-}
-
-.desk-slate,
-.desk-oak {
-  background:
-    repeating-linear-gradient(0deg, transparent 0 8.5rem, var(--plank) 8.5rem calc(8.5rem + 1.5px)),
-    var(--slate);
-}
-
-.desk-oak {
-  background-color: var(--oak);
-}
-
-.desk-tile {
-  background: conic-gradient(var(--check) 25%, var(--trim) 0 50%, var(--check) 0 75%, var(--trim) 0)
-    0 0 / 9rem 9rem;
-}
-
-.desk-grass {
-  background: var(--lawn);
-}
-
-.desk-top {
-  position: relative;
-  padding-block: 4.5rem 11rem;
-}
-
-.paper {
-  position: relative;
-  max-width: 46rem;
-  border: 2.5px solid var(--ink);
-  background: #fff;
-  box-shadow: 6px 8px 0 rgba(42, 26, 18, 0.16);
-  padding: 2.25rem 1.5rem 2rem;
-  transform: rotate(-0.8deg);
-}
-
-.paper-lines {
-  --rule: var(--paint-sky);
-  margin-top: 1.5rem;
-  border-top: 2px solid var(--rule);
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.paper-lines li {
-  border-bottom: 2px solid var(--rule);
-  padding-block: 1rem;
-}
-
-/* The wire along the top of a notepad. */
-.paper-pad {
-  padding-top: 3.25rem;
-}
-
-.paper-pad::before {
-  content: '';
-  position: absolute;
-  inset: -0.875rem 1rem auto;
-  height: 2rem;
-  background: linear-gradient(90deg, var(--ink) 0 5px, transparent 0) 0 0 / 1.5rem 100% repeat-x;
-}
-
-/* The back of an envelope: the flap folds down from the top edge. */
-.paper-envelope {
-  padding-top: 7rem;
-  background:
-    linear-gradient(
-        to bottom right,
-        transparent calc(50% - 1.5px),
-        var(--ink) 0 calc(50% + 1px),
-        transparent 0
-      )
-      0 0 / 50% 5.5rem no-repeat,
-    linear-gradient(
-        to bottom left,
-        transparent calc(50% - 1.5px),
-        var(--ink) 0 calc(50% + 1px),
-        transparent 0
-      )
-      100% 0 / 50% 5.5rem no-repeat,
-    var(--linen);
-}
-
-.paper-envelope .paper-lines,
-.paper-lid .paper-lines,
-.paper-board .paper-lines {
-  --rule: var(--ink-line);
-}
-
-/* Squared paper, as for a plan of a wall. */
-.paper-plan {
-  --square: rgba(66, 140, 222, 0.16);
-  background:
-    linear-gradient(var(--square) 2px, transparent 0) 0 0 / 1.5rem 1.5rem,
-    linear-gradient(90deg, var(--square) 2px, transparent 0) 0 0 / 1.5rem 1.5rem,
-    #fff;
-}
-
-/* A recipe card. */
-.paper-card {
-  border-radius: 10px;
-  border-top-width: 1.25rem;
-  border-top-color: var(--rust);
-  outline: 2.5px solid var(--ink);
-  border-inline-width: 0;
-  border-bottom-width: 0;
-}
-
-/* The lid of a cardboard box, taped down the middle. */
-.paper-lid {
-  background:
-    linear-gradient(
-      90deg,
-      transparent calc(100% - 4.5rem),
-      var(--card-dark) 0 calc(100% - 4.5rem + 2px),
-      transparent 0
-    ),
-    linear-gradient(var(--card-dark) 0 0) 0 100% / 100% 0.875rem no-repeat,
-    var(--card);
-  padding-right: 5.5rem;
-}
-
-/* An offcut of fence board. */
-.paper-board {
-  background:
-    repeating-linear-gradient(
-      2deg,
-      transparent 0 2.75rem,
-      rgba(42, 26, 18, 0.09) 2.75rem calc(2.75rem + 2px)
-    ),
-    var(--lumber);
-}
-
-.house-art.desk-thing {
-  position: absolute;
-  height: auto;
-}
-
-.house-art.desk-thing-1 {
-  bottom: 0;
-  left: calc(var(--gutter) - 0.5rem);
-  width: 12.5rem;
-}
-
-.house-art.desk-thing-2 {
-  right: 0;
-  bottom: 0.75rem;
-  width: 9.5rem;
-}
-
-.house-art.desk-thing-3 {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .desk-top {
-    padding-block: 6rem 6.5rem;
-  }
-
-  .paper {
-    width: 58%;
-    max-width: 54rem;
-    padding: 3.25rem 3.5rem 3rem;
-  }
-
-  .paper-pad {
-    padding-top: 4.25rem;
-  }
-
-  .paper-envelope {
-    padding-top: 7.5rem;
-  }
-
-  .paper-lid {
-    padding-right: 8rem;
-  }
-
-  .desk-flip .paper {
-    margin-left: auto;
-    transform: rotate(0.8deg);
-  }
-
-  .house-art.desk-thing {
-    --from: calc(var(--gutter) + var(--in));
-    right: var(--from);
-    left: auto;
-  }
-
-  .desk-flip .house-art.desk-thing {
-    right: auto;
-    left: var(--from);
-  }
-
-  .house-art.desk-thing-1 {
-    --in: 1vw;
-    top: 7%;
-    bottom: auto;
-    width: clamp(18rem, 27vw, 30rem);
-    rotate: -7deg;
-  }
-
-  .house-art.desk-thing-2 {
-    --in: 10vw;
-    top: 42%;
-    bottom: auto;
-    width: clamp(14rem, 20vw, 22rem);
-    rotate: 6deg;
-  }
-
-  .house-art.desk-thing-3 {
-    --in: -1vw;
-    bottom: 5%;
-    display: block;
-    width: clamp(14rem, 19vw, 21rem);
-    rotate: -10deg;
-  }
-}
-
-/* Answers, and the corner the lion has picked */
-.answers-wall {
-  display: grid;
-  gap: 2rem;
-  padding-block: 4rem 0;
-}
-
-.answers-title {
-  font-size: clamp(2.5rem, 5.4vw, 5rem);
-  line-height: 0.95;
-}
-
-.question-sheet {
-  border: 2.5px solid var(--ink);
-  background: var(--trim);
-  padding: 0.5rem 1.25rem;
-}
-
-/* What stands in the corner stands on the floor below. */
-.answers-corner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 21rem;
-  margin: 0.5rem auto -3rem;
-}
-
-.answers-corner .house-art {
-  height: auto;
-}
-
-@media (min-width: 1024px) {
-  .answers-wall {
-    grid-template: 'title sheet' auto 'corner sheet' 1fr / minmax(0, 5fr) minmax(0, 7fr);
-    gap: 2.5rem 5rem;
-    padding-top: 6rem;
-  }
-
-  .answers-flip .answers-wall {
-    grid-template: 'sheet title' auto 'sheet corner' 1fr / minmax(0, 7fr) minmax(0, 5fr);
-  }
-
-  .answers-title {
-    grid-area: title;
-  }
-
-  .answers-corner {
-    grid-area: corner;
-    align-self: end;
-    max-width: 30rem;
-    margin: 0 0 -4.5rem;
-  }
-
-  .answers-sheet {
-    grid-area: sheet;
-    align-self: start;
-    margin-bottom: 5rem;
-  }
-
-  .question-sheet {
-    padding: 1rem 2.5rem;
-  }
-}
-
-/* The next two rooms */
-.next-rooms {
-  border-top: 2.5px solid var(--ink);
-}
-
-.next-room {
-  display: block;
-  height: 100%;
-}
-
-.next-rooms li + li {
-  border-top: 2.5px solid var(--ink);
-}
-
-.next-scene {
-  aspect-ratio: 3 / 2;
-}
-
-.next-words {
-  display: block;
-  border-top: 2.5px solid var(--ink);
-  padding: 1.25rem var(--gutter) 1.75rem;
-}
-
-.next-name {
-  display: block;
-  font-family: theme('fontFamily.display');
-  font-size: clamp(1.875rem, 3vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  text-decoration: underline 3px transparent;
-  text-underline-offset: 6px;
-}
-
-.next-room:focus-visible {
-  outline-offset: -6px;
-}
-
-@media (min-width: 640px) {
-  .next-rooms {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .next-rooms li + li {
-    border-top: 0;
-    border-left: 2.5px solid var(--ink);
   }
 }
 
 /* The walk around the house */
-.ground.walk-lawn {
-  margin-top: 9rem;
-}
-
-.standing.walk-van {
-  left: var(--gutter);
-  height: 8.5rem;
-}
-
-.standing.walk-worker {
-  right: calc(var(--gutter) + 0.5rem);
-  height: 9rem;
-}
-
-.walk-done {
-  display: grid;
-  gap: 3rem;
-  padding-top: 4rem;
-}
-
-/* The door stands on the floor below. */
-.walk-door {
-  position: relative;
-  z-index: 1;
-  max-width: 21rem;
-  margin: 0 auto -2.75rem;
-}
-
-.walk {
-  position: relative;
-}
-
-.walk-scene {
-  aspect-ratio: 4 / 3;
-  border-bottom: 2.5px solid var(--ink);
-}
-
-.walk-words {
-  position: relative;
-}
-
-.walk-text {
-  padding: 2rem var(--gutter) 2rem;
-}
-
-.walk:has(.ground-grass) .walk-text {
-  padding-bottom: 8rem;
-}
-
 .walk-checks {
   margin-top: 1.25rem;
 }
@@ -1577,142 +209,30 @@
   min-height: 3.5rem;
   align-items: center;
   gap: 1rem;
-  border-top: 1.5px solid var(--ink-line);
-  padding-block: 0.625rem;
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.25;
+  border-top: 1px solid var(--ink-line);
+  color: var(--ink);
+  padding-block: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
   cursor: pointer;
 }
 
-/* A ticked line gets the strip of tape that marks a pick everywhere else. */
-.walk-check span {
-  position: relative;
-  isolation: isolate;
-  padding: 0.3125rem 0.625rem;
-  margin-left: -0.625rem;
-}
-
-.walk-check input:checked + span::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--tape);
-  clip-path: polygon(
-    4px 0,
-    calc(100% - 2px) 0,
-    calc(100% - 5px) 27%,
-    100% 56%,
-    calc(100% - 4px) 100%,
-    2px 100%,
-    5px 72%,
-    0 44%,
-    5px 22%
-  );
-  rotate: -0.6deg;
-}
-
 .walk-slip {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 1rem;
-  z-index: 1;
   display: flex;
-  width: fit-content;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-  border: 2.5px solid var(--ink);
-  background: #fff;
-  box-shadow: 0 5px 0 rgba(42, 26, 18, 0.2);
-  padding: 0.5rem 0.5rem 0.5rem 1.125rem;
-}
-
-@media (max-width: 359px) {
-  .holder-keys .house-art.holder-mark {
-    height: 4.25rem;
-  }
-
-  .holder-keys .holder-item {
-    gap: 0.5rem;
-  }
-
-  .holder-keys .holder-label {
-    padding-inline: 1rem 0.5rem;
-    font-size: 1.0625rem;
-  }
-
-  .walk-slip {
-    max-width: calc(100% - 2 * var(--gutter));
-    gap: 0.75rem;
-    padding-left: 0.75rem;
-  }
-
-  .walk-slip p {
-    white-space: nowrap;
-  }
-
-  .walk-slip .btn-flash {
-    white-space: normal;
-    text-align: center;
-  }
-}
-
-@media (min-width: 640px) {
-  .walk-scene {
-    aspect-ratio: 16 / 9;
-  }
-
-  .walk-slip {
-    gap: 1.75rem;
-    padding-left: 1.5rem;
-  }
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  border-top: 1px solid var(--ink-line);
+  padding-top: 1.25rem;
 }
 
 @media (min-width: 1024px) {
-  .ground.walk-lawn {
-    margin-top: auto;
-  }
-
-  .walk-board {
-    z-index: 1;
-    align-self: start;
-    margin-bottom: 4rem;
-  }
-
-  .standing.walk-van {
-    left: calc(var(--gutter) + 1vw);
-    height: clamp(12rem, 17.5vw, 19rem);
-  }
-
-  .standing.walk-worker {
-    right: auto;
-    left: calc(var(--gutter) + 41vw);
-    height: clamp(12rem, 17vw, 18rem);
-  }
-
-  .walk-done {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 5fr);
-    gap: 3.5rem;
-    align-items: start;
-    padding-top: 6rem;
-  }
-
-  .walk-door {
-    max-width: none;
-    align-self: end;
-    margin: 0 0 -5rem;
-  }
-
-  .walk-done .clipboard {
-    order: 1;
-    margin-bottom: 4rem;
-  }
-
   .walk:not(.walk-above) {
     display: grid;
+    min-height: clamp(38rem, 46vw, 54rem);
     grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-    min-height: clamp(44rem, 54vw, 62rem);
   }
 
   .walk.walk-right {
@@ -1721,6 +241,49 @@
 
   .walk:not(.walk-above) .walk-scene {
     aspect-ratio: auto;
+  }
+
+  .walk-right .walk-scene {
+    order: 2;
+  }
+
+  .walk-words {
+    align-self: center;
+  }
+
+  .walk-text {
+    padding: 3rem var(--page-edge) 3rem 5vw;
+  }
+
+  .walk-right .walk-text {
+    padding-inline: var(--page-edge) 5vw;
+  }
+
+  .walk-above .walk-scene {
+    aspect-ratio: 12 / 5;
+    max-height: 48rem;
+    width: 100%;
+  }
+
+  .walk-above .walk-text {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 1.5rem 4rem;
+    padding: 4rem var(--page-edge);
+  }
+
+  .walk-above .walk-checks {
+    columns: 2;
+    column-gap: 3rem;
+    margin-top: 0;
+  }
+
+  .walk-above .walk-check {
+    break-inside: avoid;
+  }
+
+  .walk-above .walk-slip {
+    grid-column: 2;
   }
 
   /* A narrow frame crops the garage door, never the things beside it. */
@@ -1736,75 +299,29 @@
     height: 100%;
     aspect-ratio: 61 / 60;
   }
-
-  .walk-left .walk-scene {
-    border-right: 2.5px solid var(--ink);
-  }
-
-  .walk-right .walk-scene {
-    order: 2;
-    border-left: 2.5px solid var(--ink);
-  }
-
-  .walk:not(.walk-above) .walk-words {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .walk:not(.walk-above) .walk-text {
-    flex: 1;
-    align-content: center;
-    padding-block: 3rem 2rem;
-  }
-
-  .walk:not(.walk-above) .band-ground.ground-stone {
-    height: 22%;
-  }
-
-  .walk-above .walk-scene {
-    aspect-ratio: 2 / 1;
-  }
-
-  .walk-above .walk-text {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 4rem;
-    padding-block: 4rem;
-  }
-
-  .walk-above:has(.ground-grass) .walk-text {
-    padding-bottom: 9rem;
-  }
-
-  .walk-above .walk-checks {
-    columns: 2;
-    column-gap: 3rem;
-    margin-top: 0;
-  }
-
-  .walk-above .walk-check {
-    break-inside: avoid;
-  }
-
-  .walk-above .band-ground {
-    height: 9rem;
-  }
 }
 
-/* The request form and its clipboard */
+/* The request form and its sheet */
 .request {
   display: grid;
-  gap: 5.5rem;
+  gap: 3rem;
   margin-top: 2.5rem;
 }
 
 .job-choice {
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--ink);
-  background: var(--trim);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  background: #fff;
   color: var(--ink);
+  overflow: hidden;
   cursor: pointer;
+}
+
+.job-choice:has(:checked) {
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 1px var(--accent-deep);
 }
 
 .job-choice:has(:focus-visible) {
@@ -1817,25 +334,20 @@
   flex: 1;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.625rem;
-  font-weight: 600;
-  line-height: 1.15;
+  padding: 0.75rem 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .request-ready {
-  scroll-margin-top: calc(var(--header-height) + 6rem);
-}
-
-.house-art.standing.request-lion {
-  right: 8%;
-  bottom: calc(100% - 1px);
-  height: 4rem;
+  scroll-margin-top: calc(var(--header-height) + 2rem);
 }
 
 .draft-line,
 .draft-block {
-  border-bottom: 2px solid var(--paint-sky);
-  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--ink-line);
+  padding-block: 0.625rem;
 }
 
 .draft-line {
@@ -1848,123 +360,45 @@
   min-height: 5rem;
 }
 
+.draft-line dt,
+.draft-block dt {
+  flex: none;
+  color: var(--ink-body);
+}
+
 .draft-line dd,
 .draft-block dd {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-weight: 600;
-}
-
-.draft-line dt {
-  flex: none;
-}
-
-.contact-worker,
-.contact-plant {
-  display: none;
-}
-
-.standing.contact-paint {
-  right: var(--gutter);
-  height: 6.5rem;
-}
-
-.standing.lost-plant {
-  left: var(--gutter);
-  height: 9rem;
-}
-
-.standing.lost-lion {
-  right: 24%;
-  height: 6rem;
+  font-weight: 500;
 }
 
 @media (min-width: 1024px) {
   .request {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: clamp(3rem, 5vw, 6rem);
-    margin-top: 4.5rem;
+    margin-top: 3.5rem;
   }
 
-  .request-board {
+  .request-sheet {
     position: sticky;
-    top: calc(var(--header-height) + 5rem);
+    top: calc(var(--header-height) + 2rem);
     display: flex;
-    max-height: calc(100svh - var(--header-height) - 6.5rem);
+    max-height: calc(100svh - var(--header-height) - 4rem);
     flex-direction: column;
     align-self: start;
   }
 
-  .request-board .clipboard-paper,
   .request-ready {
     display: flex;
     min-height: 0;
     flex-direction: column;
   }
 
-  /* A long request scrolls on the clipboard, so the copy button stays in reach. */
-  .clipboard-text {
+  /* A long request scrolls on the sheet, so the copy button stays in reach. */
+  .sheet-text {
     min-height: 0;
     overflow-y: auto;
-  }
-
-  .house-art.standing.request-lion {
-    height: 4.75rem;
-  }
-
-  .house-art.standing.contact-worker {
-    right: calc(var(--gutter) + 9vw);
-    display: block;
-    height: 15rem;
-  }
-
-  .house-art.standing.contact-plant {
-    left: var(--gutter);
-    display: block;
-    height: 13rem;
-  }
-
-  .standing.contact-paint {
-    right: calc(var(--gutter) + 1vw);
-    height: 7rem;
-  }
-
-  .standing.lost-plant {
-    left: 44%;
-    height: 14rem;
-  }
-
-  .standing.lost-lion {
-    right: 20%;
-    height: 8.5rem;
-  }
-}
-
-/* On the widest windows, words in a section that fills the window keep to the margin of `.page`. */
-@media (min-width: 1024px) {
-  .band-right .band-sheet,
-  .band-wide .band-words,
-  .opening-right .opening-text,
-  .opening-under .opening-text,
-  .walk-right .walk-text,
-  .walk-above .walk-text {
-    padding-left: var(--page-edge);
-  }
-
-  .band-wide .band-words,
-  .opening-under .opening-text,
-  .walk-above .walk-text {
-    padding-right: var(--page-edge);
-  }
-
-  .band-wide .band-sheet {
-    padding-left: 2.25rem;
-  }
-
-  .band,
-  .opening,
-  .walk {
-    --page-edge: max(var(--gutter), (100vw - 110rem) / 2 + var(--gutter));
   }
 }
 
@@ -1995,9 +429,9 @@
   }
 
   .print-title {
-    font-family: theme('fontFamily.display');
+    font-family: theme('fontFamily.sans');
     font-size: 26pt;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.1;
   }
 
@@ -2014,7 +448,7 @@
 
   .print-name {
     border-bottom: 1.5pt solid #000;
-    font-family: theme('fontFamily.display');
+    font-family: theme('fontFamily.sans');
     font-size: 14pt;
     font-weight: 700;
   }
@@ -2040,17 +474,4 @@
     height: 0.8cm;
     border-bottom: 0.75pt solid #777;
   }
-}
-
-.scene-art .hose {
-  stroke-width: 15;
-}
-
-.scene-art .hose-shine {
-  stroke: var(--leaf);
-  stroke-width: 9;
-}
-
-.desk-thing .leash {
-  stroke: var(--rust);
 }

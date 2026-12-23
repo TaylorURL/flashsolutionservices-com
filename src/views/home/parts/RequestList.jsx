@@ -6,7 +6,7 @@ import { useJobList } from '../../../hooks/requests/useJobList';
 
 const nameOf = (slug) => findService(slug).name;
 
-/** The slip of paper under the house: every job picked so far, each with a way to take it off. */
+/** Every job picked so far, each with a way to take it off. */
 export default function RequestList() {
   const { picked, toggle } = useJobList();
   const heading = useRef(null);
@@ -19,18 +19,18 @@ export default function RequestList() {
   return (
     <section
       aria-labelledby="your-list"
-      className="house-slip relative z-10 -mt-8 bg-white px-6 pb-9 pt-6 sm:max-w-[25rem] lg:-mt-6"
+      className="sheet self-start lg:sticky lg:top-[calc(var(--header-height)+2rem)]"
     >
       <h2
         id="your-list"
         ref={heading}
         tabIndex={-1}
-        className="text-[2rem] leading-none focus:outline-none"
+        className="text-2xl leading-tight focus:outline-none"
       >
         Your list
       </h2>
       <p role="status" className="sr-only">
-        {picked.length ? `On your list: ${picked.map(nameOf).join(', ')}.` : 'Your list is empty.'}
+        {picked.length ? `On Your List: ${picked.map(nameOf).join(', ')}.` : 'Your list is empty.'}
       </p>
       {picked.length ? (
         <ul className="mt-4 border-t border-ink-line">
@@ -52,7 +52,7 @@ export default function RequestList() {
           ))}
         </ul>
       ) : (
-        <p className="mt-3 text-lg">Tap the tape on anything that needs fixing.</p>
+        <p className="mt-2">Nothing on it yet. Choose anything that needs fixing.</p>
       )}
       <RequestLink className="mt-6 w-full" />
     </section>

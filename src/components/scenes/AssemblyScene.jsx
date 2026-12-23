@@ -161,7 +161,7 @@ function Nightstand() {
 export default function AssemblyScene({ fixed, wide }) {
   return (
     <>
-      <Room paint="f-clay" horizon={470} />
+      <Room paint="f-butter" horizon={470} />
       <CurtainWindow x={40} y={58} />
       {wide && (
         <>

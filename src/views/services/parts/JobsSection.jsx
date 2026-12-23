@@ -1,34 +1,30 @@
-import Worker from '../../../components/figures/Worker';
-import Ground from '../../../components/grounds/Ground';
-import Standing from '../../../components/grounds/Standing';
-import { wallOf } from '../../../constants/services/ServicePageConstants';
-import JobHolder from './JobHolder';
+import { Check } from 'lucide-react';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
 
-// Where the holder leaves room for someone to work beside it.
-const POSES = { chest: 'kneel', pickets: 'carry' };
-
-/** Every job in the service, on something that belongs to the work. */
-export default function JobsSection({ service: { jobs }, layout }) {
-  const { jobsAs, titles, ground, jobsGround = ground } = layout;
-  const pose = POSES[jobsAs];
+/** Every job in the service. */
+export default function JobsSection({ service: { jobs }, layout: { titles } }) {
   return (
-    <section
-      aria-labelledby="jobs"
-      className={`jobs jobs-${jobsAs} ${wallOf(layout, 'jobs')} text-ink`}
-    >
-      <div className="page jobs-wall">
-        <h2 id="jobs" className="jobs-title">
+    <section aria-labelledby="jobs" className="section bg-panel">
+      <div className="page grid gap-x-[6vw] gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <h2 id="jobs" className="title max-w-[14ch]">
           {titles.jobs}
         </h2>
-        <JobHolder as={jobsAs} jobs={jobs} />
+        <ul className="grid gap-x-12 sm:grid-cols-2">
+          {jobs.map((job) => (
+            <li
+              key={job}
+              className="flex gap-3 border-t border-ink-line py-5 text-lg font-medium leading-snug text-ink"
+            >
+              <Check
+                size={iconSize.large}
+                aria-hidden="true"
+                className="shrink-0 text-accent-deep"
+              />
+              {job}
+            </li>
+          ))}
+        </ul>
       </div>
-      <Ground kind={jobsGround}>
-        {pose && (
-          <Standing box="-60 -120 120 124" className="jobs-worker">
-            <Worker pose={pose} />
-          </Standing>
-        )}
-      </Ground>
     </section>
   );
 }

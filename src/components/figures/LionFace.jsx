@@ -1,74 +1,118 @@
-const spikes = (count, outer, inner) =>
-  Array.from({ length: count * 2 }, (_, i) => {
-    const angle = (i / count) * Math.PI - Math.PI / 2;
-    const r = i % 2 ? inner : outer;
-    return `${(r * Math.cos(angle)).toFixed(1)} ${(r * Math.sin(angle)).toFixed(1)}`;
-  }).join('L');
-const MANE = `M${spikes(13, 49, 38.5)}Z`;
+// One half of the face, drawn from the middle line to the right. The other half is its mirror.
+const TIPS = [
+  [0, -40],
+  [13, -50],
+  [21, -41],
+  [35, -41],
+  [36, -28],
+  [48, -18],
+  [43, -5],
+  [49, 10],
+  [39, 18],
+  [38, 33],
+  [26, 35],
+  [18, 47],
+  [8, 42],
+  [0, 50],
+];
+const RUFF = [
+  [0, -33],
+  [16, -34],
+  [27, -24],
+  [32, -8],
+  [30, 8],
+  [24, 22],
+  [14, 34],
+  [0, 38],
+];
+const EDGE = [
+  [0, -27],
+  [12, -25],
+  [20, -15],
+  [21, -1],
+  [15, 12],
+  [12, 23],
+  [6, 30],
+  [0, 31],
+];
 
-const BOTH = [-1, 1];
+const FACE = [
+  ['light', 'M0 -27L12 -25L7 -13L0 -9Z'],
+  ['mid', 'M12 -25L20 -15L19 -9L7 -13Z'],
+  ['deep', 'M20 -15L21 -1L15 12L9 2L19 -9Z'],
+  ['mid', 'M7 -13L19 -9L9 2L5.5 -4Z'],
+  ['pale', 'M0 -9L7 -13L5.5 -4L7 9L0 9Z'],
+  ['mid', 'M5.5 -4L9 2L15 12L7 9Z'],
+  ['pale', 'M0 9L7 9L15 12L12 23L4 17L0 19Z'],
+  ['light', 'M4 17L12 23L6 30L0 31V19Z'],
+];
+const MARKS = [
+  'M5.8 -5.2L9 -8.4L17.6 -10.2L14.6 -5L9.5 -3.4Z',
+  'M-0.1 9H7.6L6 13.2L-0.1 17.5Z',
+  'M-0.1 17H0.9V20.2L8.4 21.6L8 22.9L-0.1 21.6Z',
+];
 
-/**
- * The lion's face from the front, 98 units across about its own middle, with a lightning bolt for a blaze.
- * On its own it is the company's mark. `line` is the ink around it.
- */
-export default function LionFace({ line = 0, bolt = true, mane = true, happy = false }) {
-  const ink = line ? { stroke: 'var(--ink)', strokeWidth: line } : { stroke: 'none' };
+/** The triangles that fill the ring between two lines of points. */
+function facets(outer, inner) {
+  const found = [];
+  let i = 0;
+  let j = 0;
+  while (i < outer.length - 1 || j < inner.length - 1) {
+    const next = (i + 1) / (outer.length - 1) <= (j + 1) / (inner.length - 1);
+    if (j === inner.length - 1 || next) {
+      found.push([outer[i], outer[i + 1], inner[j]]);
+      i += 1;
+    } else {
+      found.push([outer[i], inner[j], inner[j + 1]]);
+      j += 1;
+    }
+  }
+  return found.map((points) => `M${points.map((point) => point.join(' ')).join('L')}Z`);
+}
+
+const MANE = [
+  ['mane', facets(TIPS, RUFF)],
+  ['ruff', facets(RUFF, EDGE)],
+];
+const TONES = 4;
+const SIDES = [1, -1];
+
+/** The company's mark: a lion's face cut in facets, 98 units across about its own middle, with a bolt on its brow. */
+export default function LionFace() {
   return (
     <g strokeLinejoin="round">
-      {mane && <path d={MANE} fill="var(--mane)" style={ink} />}
-      {BOTH.map((side) => (
+      {SIDES.map((side, half) => (
         <g key={side} transform={`scale(${side} 1)`}>
-          <circle cx="23" cy="-21" r="9.5" fill="var(--pelt)" style={ink} />
-          <circle cx="22.5" cy="-20.5" r="4.8" fill="var(--ink)" style={{ stroke: 'none' }} />
-        </g>
-      ))}
-      <path
-        d="M0 -30C16 -30 27 -19 26 -4C25.5 6 19 11 17 20C15 29 8 34 0 34C-8 34 -15 29 -17 20C-19 11 -25.5 6 -26 -4C-27 -19 -16 -30 0 -30Z"
-        fill="var(--pelt)"
-        style={ink}
-      />
-      <path
-        d="M0 8C8 8 15 13 14 21C13 28 7 31.5 0 31.5C-7 31.5 -13 28 -14 21C-15 13 -8 8 0 8Z"
-        fill="var(--muzzle)"
-        style={{ stroke: 'none' }}
-      />
-      {bolt && (
-        <path
-          d="M4.5 -29.7L-8.5 -7.5H-2L-4.5 8L9 -13.5H2L8 -28.8Q6 -29.5 4.5 -29.7Z"
-          fill="var(--tape)"
-          style={{ stroke: 'none' }}
-        />
-      )}
-      {BOTH.map((side) => (
-        <g key={side} transform={`scale(${side} 1)`}>
-          {happy ? (
-            <path
-              d="M10.5 -2.5Q15.5 -8.5 20.5 -2.5"
-              style={{
-                stroke: 'var(--ink)',
-                strokeWidth: 2.6,
-                strokeLinecap: 'round',
-                fill: 'none',
-              }}
-            />
-          ) : (
-            <>
+          {MANE.map(([ring, paths]) =>
+            paths.map((d, index) => (
               <path
-                d="M9.3 -3.6Q14 -11 21 -5.6Q17 2.4 9.3 -3.6Z"
-                fill="var(--ink)"
-                style={{ stroke: 'none' }}
+                key={d}
+                d={d}
+                fill={`var(--${ring}-${(index + half) % TONES})`}
+                stroke="var(--mark)"
+                strokeWidth="0.5"
               />
-              <circle cx="14" cy="-5.8" r="1.3" fill="var(--muzzle)" style={{ stroke: 'none' }} />
-            </>
+            ))
           )}
+          <path d="M15 -29L24 -34L27 -24L20 -17Z" fill="var(--pelt-mid)" />
+          <path d="M18 -27L23.5 -30.5L24.5 -24L20.5 -20Z" fill="var(--mark)" />
+          {FACE.map(([tone, d]) => (
+            <path
+              key={d}
+              d={d}
+              fill={`var(--pelt-${tone})`}
+              stroke={`var(--pelt-${tone})`}
+              strokeWidth="0.25"
+            />
+          ))}
         </g>
       ))}
-      <path d="M-8 8.5H8Q9 13 0 18Q-9 13 -8 8.5Z" fill="var(--ink)" style={{ stroke: 'none' }} />
-      <path
-        d="M0 17V21.5Q-4 26.5 -9.5 23.5M0 21.5Q4 26.5 9.5 23.5"
-        style={{ stroke: 'var(--ink)', strokeWidth: 2.4, strokeLinecap: 'round', fill: 'none' }}
-      />
+      {SIDES.map((side) =>
+        MARKS.map((d) => (
+          <path key={`${side}${d}`} d={d} fill="var(--mark)" transform={`scale(${side} 1)`} />
+        ))
+      )}
+      <path d="M3.4 -27L-4.6 -13.5H-0.6L-2.6 -2.5L5 -17H1.1L6.6 -26.4Z" fill="var(--bolt)" />
     </g>
   );
 }
