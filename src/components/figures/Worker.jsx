@@ -1,8 +1,6 @@
 import Figure from './Figure';
-
-/** The ladder leans one unit right for every four up, which the climbing pose is drawn to. */
-const LEAN = 0.25;
-const RUNG = 18;
+import LionFace from './LionFace';
+import LionProfile from './LionProfile';
 
 function Boot({ x, y, turn = 0 }) {
   return (
@@ -17,7 +15,7 @@ function Fist({ x, y, turn = 0 }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
       <path
-        className="f-skin"
+        className="f-pelt"
         d="M-4.5 -2.5Q-4.5 -5 -1.5 -5H2Q5 -5 5 -1.5V2Q5 5 1.5 5H-1.5Q-4.5 5 -4.5 2Z"
       />
       <path className="thin" d="M0.5 -1.8H4.8M0.5 1.5H4.8" />
@@ -29,15 +27,10 @@ function Fist({ x, y, turn = 0 }) {
 function SideHead({ x, y, turn = 0 }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-      <path className="f-skin" d="M-6 4L-7 17H4L3 8Z" />
-      <path
-        className="f-skin"
-        d="M-7 -4Q-8 5 -3 8.5Q1 11.5 5 10.5Q8 9.5 7.5 6L8 4L10.8 3Q10.5 0 8 -4Z"
-      />
-      <path className="f-cavity thin" d="M-8.5 -4Q-10 3 -7 7Q-4.5 6 -4 1L-2 -1V-5H-8.5Z" />
-      <path className="f-skin thin" d="M-3 -1Q0.5 -2 0 1.5Q-0.5 4.5 -3 3.5Z" />
-      <circle className="f-ink bare" cx="5.5" cy="0" r="1.1" />
-      <path className="thin" d="M3.5 6.5Q5.5 7.5 7.3 6" />
+      <path className="f-pelt" d="M-6 2L-7 17H4L3 8Z" />
+      <g transform="translate(-19.5 -14) scale(.3)">
+        <LionProfile line={4} />
+      </g>
       <path className="f-rust" d="M-9.5 -3.5Q-10.5 -14 0.5 -14Q9.5 -14 9.5 -4.5Q0 -6 -9.5 -3.5Z" />
       <path className="f-rust" d="M7 -5.5Q14 -7 19 -3Q14 -2 8.5 -3.5Z" />
       <path className="seam" d="M0 -13.5Q3 -10 3 -5.5" />
@@ -149,7 +142,7 @@ function Wave() {
         d="M12 -76L26.1 -82.3Q30.3 -85.1 30.9 -90L32.7 -103.3L25.3 -104.7L23 -95.8Q21.7 -90.9 17.4 -88.5L8 -86Z"
       />
       <path
-        className="f-skin"
+        className="f-pelt"
         d="M25.5 -104Q23 -110 20.5 -112.5Q22 -115.5 25 -112L25.5 -121Q27.5 -123.5 29 -121L30 -122.5Q32 -124 33 -121.5L34.5 -121Q36.5 -121.5 36.5 -118.5L36 -110Q35 -106 32.5 -103Z"
       />
       <path className="thin" d="M29 -121V-114M33 -121.5L32.5 -114" />
@@ -163,7 +156,7 @@ function Wave() {
           />
         </g>
       ))}
-      <path className="f-skin" d="M-5 -93H5V-82H-5Z" />
+      <path className="f-pelt" d="M-5 -93H5V-82H-5Z" />
       <path
         className="f-sage"
         d="M-9 -84L-27 -72.5Q-31 -68.5 -28 -64.5L-16 -53.6L-10.1 -58.4L-18 -65Q-20 -67.5 -17 -69.5L-8 -74Z"
@@ -177,79 +170,25 @@ function Wave() {
       <path className="f-oak" d="M6 -51H16V-40Q16 -37 11 -37T6 -40Z" />
       <path className="thin" d="M6 -46.5H16" />
       <Fist x={-11} y={-53} turn={50} />
-      <path
-        className="f-skin thin"
-        d="M-9 -100Q-12 -101 -11 -97Q-10 -94 -8 -95ZM9 -100Q12 -101 11 -97Q10 -94 8 -95Z"
-      />
-      <path className="f-skin" d="M-8.5 -106Q-9.5 -94 -5 -90Q0 -87 5 -90Q9.5 -94 8.5 -106Z" />
-      <circle className="f-ink bare" cx="-3.5" cy="-99" r="1.1" />
-      <circle className="f-ink bare" cx="3.5" cy="-99" r="1.1" />
-      <path className="thin" d="M-3.5 -94.5Q0 -91.5 3.5 -94.5M0 -98.5L-0.8 -96.5H0.5" />
+      <g transform="translate(0 -99.5) scale(.31)">
+        <LionFace line={4} bolt={false} />
+      </g>
       <path className="f-rust" d="M-9.5 -103Q-10.5 -115 0 -115T9.5 -103Z" />
       <path className="f-rust" d="M-10 -103Q0 -108 10 -103Q0 -101.5 -10 -103Z" />
     </>
   );
 }
 
-/** Climbs a ladder whose foot stands at the origin; `climb` is how high the lower boot is above the ground. */
-function Ladder({ climb }) {
-  const feet = Math.round(climb / RUNG) * RUNG;
-  const height = feet + 128;
-  const rail = (x, y) => `M${x} ${y}L${x + height * LEAN} ${y - height}h5L${x + 5} ${y}Z`;
-  const rungs = Array.from({ length: Math.floor(height / RUNG) - 1 }, (_, index) => {
-    const up = (index + 1) * RUNG;
-    return `M${up * LEAN + 2} ${-up}l15 -4v3.5l-15 4Z`;
-  });
-  return (
-    <>
-      <path className="f-oak-dark" d={rail(15, -4)} />
-      <path className="f-lumber thin" d={rungs.join('')} />
-      <g transform={`translate(${feet * LEAN} ${-feet})`}>
-        <path
-          className="f-sage"
-          d="M4 -75L17.7 -84.4Q21.9 -87.1 22.9 -92L25.7 -106.1L18.3 -107.9L15.4 -97.7Q14.1 -92.9 9.7 -90.4L0.4 -85.3Z"
-        />
-        <Fist x={23} y={-111} turn={-80} />
-        <Boot x={2} y={-RUNG + 1} />
-        <path
-          className="f-slate-dark"
-          d="M-9.1 -48.5L-2.6 -43.4Q1.3 -40.3 -0.1 -35.5L-3.6 -23.9L5.6 -20.1L14.6 -39.2Q16.7 -43.7 13.2 -47.3L1.1 -59.5Z"
-        />
-        <Boot x={-4} y={0} />
-        <path
-          className="f-slate"
-          d="M-17 -52L-8.2 -34.1Q-6.1 -29.6 -6.9 -24.7L-10.1 -7.3L0.1 -4.7L6.6 -25.6Q8.1 -30.4 6.6 -35.2L2 -57Z"
-        />
-        <SideHead x={1} y={-99} turn={-16} />
-      </g>
-      <path className="f-oak" d={rail(0, 0)} />
-      <g transform={`translate(${feet * LEAN} ${-feet})`}>
-        <path
-          className="f-sage"
-          d="M-5 -88.5Q1 -85 6 -87.5Q9 -80 7 -68L3 -52H-18Q-18 -64 -15.5 -73Q-13 -86 -5 -88.5Z"
-        />
-        <Belt x={-7.5} y={-52} />
-        <path
-          className="f-sage"
-          d="M-8 -78Q-4 -87 3 -81L6.4 -74.7Q7.8 -70 11.8 -70.9L15.7 -71.8L18.3 -64.2L6.8 -59.8Q2.2 -58 0.2 -62.7Z"
-        />
-        <Fist x={20} y={-68.5} turn={-15} />
-      </g>
-    </>
-  );
-}
-
-const POSES = { carry: Carry, kneel: Kneel, wave: Wave, ladder: Ladder };
+const POSES = { carry: Carry, kneel: Kneel, wave: Wave };
 
 /**
- * The worker, 113 units tall with a cap on, facing right. `pose` is ladder, carry, kneel or wave.
- * The ladder comes with its pose and stands on `x`, `y`.
+ * The worker, a lion 113 units tall with a cap on, facing right. `pose` is carry, kneel or wave.
  */
-export default function Worker({ pose = 'carry', climb = 72, ...place }) {
+export default function Worker({ pose = 'carry', ...place }) {
   const Pose = POSES[pose];
   return (
     <Figure {...place}>
-      <Pose climb={climb} />
+      <Pose />
     </Figure>
   );
 }

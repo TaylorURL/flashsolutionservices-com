@@ -16,8 +16,8 @@ export default function Footer({ children }) {
   const { pathname } = useLocation();
   // These two end in an invitation of their own.
   const invites = !/^\/(contact|walkthrough)\/?$/.test(pathname);
-  // Every other page has the cat somewhere of its own.
-  const cat = /^\/privacy\/?$/.test(pathname);
+  // Every other page has the lion somewhere of its own.
+  const lion = /^\/privacy\/?$/.test(pathname);
 
   return (
     <footer className="on-dark bg-ink">
@@ -30,7 +30,7 @@ export default function Footer({ children }) {
             <RequestLink className="!min-h-[4rem] !px-8 !text-lg lg:mb-3" />
           </div>
         )}
-        <DuskStreet cat={cat} />
+        <DuskStreet lion={lion} />
       </div>
       <div className="page grid gap-x-16 gap-y-8 py-10 lg:grid-cols-[1fr_auto_auto] lg:py-14">
         <div>

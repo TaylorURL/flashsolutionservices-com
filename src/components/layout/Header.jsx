@@ -17,7 +17,7 @@ const iconButton =
   'inline-flex min-h-control min-w-control items-center justify-center rounded border-2 border-ink text-ink';
 
 const barButton =
-  '!min-h-control !px-4 max-[389px]:!px-2 max-[389px]:!text-sm max-[339px]:!whitespace-normal';
+  '!min-h-control !px-4 max-[389px]:!px-2 max-[389px]:!text-sm max-[339px]:!whitespace-normal max-[339px]:!px-1.5 max-[339px]:!text-[0.8125rem] max-[339px]:!leading-tight';
 
 /** The bar at the top of every page. On phones its links open as a full screen over the page. */
 export default function Header() {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Cat from '../../components/figures/Cat';
+import Lion from '../../components/figures/Lion';
 import Ground from '../../components/grounds/Ground';
 import Standing from '../../components/grounds/Standing';
 import { Plant } from '../../components/scenes/Furnishings';
@@ -67,8 +67,8 @@ export default function NotFoundView() {
         <Standing box="-70 -172 140 176" className="lost-plant">
           <Plant x={0} y={0} />
         </Standing>
-        <Standing box="-32 -50 54 54" className="lost-cat">
-          <Cat pose="sit" />
+        <Standing box="-32 -50 54 54" className="lost-lion">
+          <Lion pose="sit" />
         </Standing>
       </Ground>
     </div>

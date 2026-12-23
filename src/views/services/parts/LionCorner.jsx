@@ -1,4 +1,4 @@
-import Cat from '../../../components/figures/Cat';
+import Lion from '../../../components/figures/Lion';
 import { Plant, PlainDoor } from '../../../components/scenes/Furnishings';
 
 function Window() {
@@ -33,7 +33,7 @@ function Window() {
       <circle className="f-oak-dark" cx="382" cy="23" r="9" />
       <path className="f-trim" d="M26 298H374V316H26Z" />
       <path className="f-trim" d="M42 316H358V330H42Z" />
-      <Cat pose="loaf" x={196} y={298} scale={2.3} />
+      <Lion pose="loaf" x={196} y={298} scale={2.3} />
     </>
   );
 }
@@ -44,7 +44,7 @@ function Doormat() {
       <PlainDoor x={150} top={24} floor={330} paint="f-rust" />
       <path className="f-oak-dark" d="M44 352H292L316 378H20Z" />
       <path className="seam" d="M54 360H298M40 369H308" />
-      <Cat pose="sit" x={236} y={368} scale={2.1} />
+      <Lion pose="sit" x={236} y={368} scale={2.1} />
       <Plant x={350} y={374} scale={0.95} />
     </>
   );
@@ -60,7 +60,7 @@ function Shelf() {
       <path className="f-rust" d="M296 82H318V172H296Z" />
       <path className="f-sky" d="M318 94H336V172H318Z" />
       <path className="f-trim" d="M338 172L356 90L376 96L358 172Z" />
-      <Cat pose="sleep" x={196} y={172} scale={3} />
+      <Lion pose="sleep" x={196} y={172} scale={3} />
       <path className="f-oak-dark" d="M54 372L72 280H88L82 372ZM320 372L304 280H288L294 372Z" />
       <path className="f-oak-dark" d="M70 324H306V336H70Z" />
       <path className="f-butter" d="M52 262H324V286H52Z" />
@@ -87,7 +87,7 @@ function Counter() {
       <path d="M300 112Q302 70 322 70T344 112" />
       <path className="f-steel" d="M350 132L382 112L386 122L354 148Z" />
       <circle className="f-ink" cx="322" cy="100" r="5" />
-      <Cat pose="loaf" x={140} y={158} scale={3} />
+      <Lion pose="loaf" x={140} y={158} scale={3} />
     </>
   );
 }
@@ -107,16 +107,16 @@ function BathMat() {
       <path className="seam" d="M60 200Q92 208 124 200M60 188Q92 196 124 188" />
       <path className="f-rust" d="M86 352H352L388 378H50Z" />
       <path className="seam" d="M80 360H364M66 369H376" />
-      <Cat pose="sit" x={232} y={368} scale={2.5} />
+      <Lion pose="sit" x={232} y={368} scale={2.5} />
     </>
   );
 }
 
-function CatInBox() {
+function LionInBox() {
   return (
     <>
       <path className="f-card-dark" d="M84 172L112 132H292L320 172Z" />
-      <Cat pose="sit" x={196} y={214} scale={3.4} />
+      <Lion pose="sit" x={196} y={214} scale={3.4} />
       <path className="f-card" d="M84 172L20 130L-2 164L70 206ZM320 172L384 130L402 164L334 206Z" />
       <path className="shade bare" d="M84 366H350L376 350H100Z" />
       <path className="f-card" d="M76 172H328V366H76Z" />
@@ -146,7 +146,7 @@ function FenceTop() {
         className="f-trim"
         d={[4, 62, 120, 178, 236, 294, 352].map((x) => picket(x, 150)).join('')}
       />
-      <Cat pose="walk" x={176} y={158} scale={2.9} />
+      <Lion pose="walk" x={176} y={158} scale={2.9} />
     </>
   );
 }
@@ -169,7 +169,7 @@ function GatePost() {
       <path className="shade bare" d="M130 192H145V383H130Z" />
       <path className="f-trim" d="M90 174H156V190H90Z" />
       <path className="f-slate" d="M146 254H172V262H146ZM168 246H176V270H168Z" />
-      <Cat pose="sit" x={124} y={174} scale={2.4} />
+      <Lion pose="sit" x={124} y={174} scale={2.4} />
     </>
   );
 }
@@ -180,13 +180,13 @@ const CORNERS = {
   mounting: Shelf,
   cabinets: Counter,
   caulk: BathMat,
-  assembly: CatInBox,
+  assembly: LionInBox,
   gutters: FenceTop,
   fences: GatePost,
 };
 
-/** Where the cat has settled: a corner of the room or the yard this service works in. */
-export default function CatCorner({ slug }) {
+/** Where the lion has settled: a corner of the room or the yard this service works in. */
+export default function LionCorner({ slug }) {
   const Corner = CORNERS[slug];
   return (
     <svg className="house-art" viewBox="0 0 400 384" aria-hidden="true">

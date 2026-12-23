@@ -1,4 +1,4 @@
-import Cat from '../figures/Cat';
+import Lion from '../figures/Lion';
 import Van from '../figures/Van';
 import FenceRun from './FenceRun';
 import Lantern from './Lantern';
@@ -43,10 +43,10 @@ function NearHouse({ children }) {
 }
 
 /**
- * The street at dusk: lit windows and the van driving off. `cat` sits the cat on a fence post.
+ * The street at dusk: lit windows and the van driving off. `lion` sits the lion on a fence post.
  * The near house keeps to the left edge and the van to the right, so any width shows both.
  */
-export default function DuskStreet({ cat }) {
+export default function DuskStreet({ lion }) {
   return (
     <div className="dusk" aria-hidden="true">
       <svg className="house-art dusk-street" viewBox="0 0 330 340">
@@ -64,10 +64,10 @@ export default function DuskStreet({ cat }) {
           </NearHouse>
         </g>
         <FenceRun name="dusk" y={172} />
-        {cat && (
+        {lion && (
           <>
-            <path className="f-trim" d="M91 238V160H105V238ZM87 152H109V160H87Z" />
-            <Cat pose="sit" x={99} y={152} />
+            <path className="f-trim" d="M190 238V160H204V238ZM186 152H208V160H186Z" />
+            <Lion pose="sit" x={197} y={152} />
           </>
         )}
         <g transform="translate(0 250)">
