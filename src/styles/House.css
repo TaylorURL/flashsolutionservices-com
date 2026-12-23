@@ -30,8 +30,6 @@
   --screen: #2f3338;
   --cavity: #35312d;
   --far-line: #a39d92;
-  --far-roof: #c3bdb1;
-  --far-glass: #dbe5ea;
 }
 
 .house-art {
@@ -213,12 +211,6 @@
 }
 .f-screen {
   fill: var(--screen);
-}
-.f-far-roof {
-  fill: var(--far-roof);
-}
-.f-far-glass {
-  fill: var(--far-glass);
 }
 .f-tape {
   fill: var(--accent);
