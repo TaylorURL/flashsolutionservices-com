@@ -35,7 +35,7 @@ function Strip({ slug, angle, side, index }) {
         onClick={() => toggle(slug)}
         className={`mane-strip mane-shade-${(index + (side === 'left' ? 0 : 1)) % 2}`}
       >
-        {picked && <Check size={18} strokeWidth={3} aria-hidden="true" className="shrink-0" />}
+        {picked && <Check size={18} strokeWidth={3} aria-hidden="true" className="mane-check" />}
         {fault}
       </TapeStrip>
     </li>
@@ -58,8 +58,7 @@ export default function ManeHero() {
             We’ll fix it.
           </h1>
           <p className="mt-5 max-w-[34ch] text-[1.0625rem] leading-snug lg:text-lg lg:leading-normal">
-            Flash Solution Services does the small repairs around your home. Tap what needs fixing
-            in the mane.
+            Flash Solution Services does the small repairs around your home. Tap what needs fixing.
           </p>
           <RequestLink className="mt-6 max-lg:hidden" />
         </div>

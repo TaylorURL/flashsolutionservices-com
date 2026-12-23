@@ -9,8 +9,8 @@ export default function RequestClipboard({ draft, request }) {
     <Clipboard
       className="request-board"
       on={
-        <svg className="house-art standing request-lion" viewBox="-29 -36 56 38" aria-hidden="true">
-          <Lion pose="loaf" />
+        <svg className="house-art standing request-lion" viewBox="-27 -38 56 40" aria-hidden="true">
+          <Lion pose="loaf" flip />
         </svg>
       }
     >

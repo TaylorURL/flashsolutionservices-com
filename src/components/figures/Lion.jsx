@@ -20,7 +20,7 @@ function Sleep() {
       <path style={tuft} d="M-33 -9L-31 -16L-26 -10Z" />
       <path style={pelt} d="M-24 0Q-27 -14 -14 -17Q0 -20 12 -14L22 0Z" />
       <path className="thin" d="M-16 -2Q-17 -10 -9 -11" />
-      <Head x={14} y={-12} happy />
+      <Head x={14} y={-16} happy />
       <path style={pelt} d="M8 0Q8 -4 12 -4H26Q30 -4 30 0Z" />
     </>
   );

@@ -66,8 +66,8 @@ export default function DuskStreet({ lion }) {
         <FenceRun name="dusk" y={172} />
         {lion && (
           <>
-            <path className="f-trim" d="M91 238V160H105V238ZM87 152H109V160H87Z" />
-            <Lion pose="sit" x={99} y={152} />
+            <path className="f-trim" d="M190 238V160H204V238ZM186 152H208V160H186Z" />
+            <Lion pose="sit" x={197} y={152} />
           </>
         )}
         <g transform="translate(0 250)">

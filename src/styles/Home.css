@@ -76,6 +76,10 @@
   filter: drop-shadow(0 1px 1px rgba(42, 26, 18, 0.4));
 }
 
+.mane-check {
+  flex-shrink: 0;
+}
+
 .mane-strip.mane-shade-0::before {
   background-color: #f6cd8b;
 }
@@ -136,6 +140,11 @@
     right: 50%;
     transform-origin: 100% 50%;
     transform: rotate(var(--angle)) translateX(calc(var(--reach) * -1));
+  }
+
+  /* Upright on every strip, or a steep one turns the check mark into an L. */
+  .mane-check {
+    rotate: calc(var(--angle) * -1);
   }
 
   .mane-strip {
