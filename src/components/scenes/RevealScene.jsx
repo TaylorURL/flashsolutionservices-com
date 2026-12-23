@@ -65,7 +65,7 @@ export default function RevealScene({
       />
       <span className="reveal-line" aria-hidden="true">
         <span className="reveal-handle">
-          <MoveHorizontal size={28} strokeWidth={2.5} />
+          <MoveHorizontal size={24} />
         </span>
       </span>
     </div>

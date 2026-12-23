@@ -1,44 +1,35 @@
-/* On the root, so any drawing on any page can use the paints. */
+/* The colors every drawing is filled with. */
 :root {
-  --clay: var(--paint-clay);
-  --mint: var(--paint-mint);
-  --butter: var(--paint-butter);
-  --plaster: #efe3cb;
-  --fern: var(--paint-sage);
-  --sage: #8d8a52;
-  --rust: #bd5526;
-  --lamp: #f7c04a;
-  --oak: #d9ad74;
-  --oak-dark: #a87446;
-  --lumber: #ecd2a0;
-  --card: #cf9f68;
-  --card-dark: #ab7b48;
-  --brick: #a94f2e;
-  --slate: #7a5a45;
-  --slate-dark: #553a2b;
-  --steel: #c3bbb0;
-  --linen: #fbf0da;
-  --trim: #fdfcf8;
-  --tile: #eef2ee;
-  --check: #dcd3c0;
-  --basin: #e2dccb;
-  --sky: var(--paint-sky);
-  --leaf: #8a9148;
-  --lawn: var(--paint-grass);
-  --stone: #dfd3bd;
-  --screen: #3a2a22;
-  --cavity: #33241c;
-  --far-line: #a98a63;
-  --far-wall: #fdf3df;
-  --far-roof: #dcbd90;
-  --far-tree: #cdbd80;
-  --far-glass: #f0d9ae;
-  --far-lit: var(--far-glass);
-  --pelt: #f2b134;
-  --pelt-dark: #cf8a24;
-  --mane: #9c4a1f;
-  --mane-dark: #6d3015;
-  --muzzle: #fff1d2;
+  --line: #4b4640;
+  --clay: #d8b295;
+  --skin: #b58666;
+  --mint: #d3dad5;
+  --butter: #e0d8c8;
+  --plaster: #ebe6dc;
+  --fern: #cdd1c7;
+  --sage: #8b9184;
+  --rust: #976950;
+  --lamp: #dfb96f;
+  --oak: #cdb08b;
+  --oak-dark: #96795b;
+  --lumber: #dfd0b6;
+  --card: #c6a984;
+  --card-dark: #a08361;
+  --slate: #66707a;
+  --slate-dark: #434a52;
+  --steel: #bdc2c4;
+  --linen: #f4f1ea;
+  --trim: #fdfcfa;
+  --tile: #eef1f0;
+  --check: #d6d5cf;
+  --basin: #e2e1db;
+  --sky: #dbe5ea;
+  --leaf: #84917a;
+  --lawn: #b9c0a8;
+  --stone: #d9d5cc;
+  --screen: #2f3338;
+  --cavity: #35312d;
+  --far-line: #a39d92;
 }
 
 .house-art {
@@ -48,14 +39,14 @@
   overflow: visible;
   pointer-events: none;
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
+  stroke: var(--line);
+  stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .house-art .thin {
-  stroke-width: 1.2;
+  stroke-width: 0.9;
 }
 
 .house-art .bare {
@@ -108,14 +99,6 @@
   fill-opacity: 0.1;
 }
 
-.house-art .van-name {
-  fill: var(--ink);
-  stroke: none;
-  font-family: theme('fontFamily.display');
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
 .house-art .far {
   stroke: var(--far-line);
   stroke-width: 1.4;
@@ -127,18 +110,13 @@
   stroke-width: 1.6;
 }
 
-.house-art .halo {
-  fill: var(--lamp);
-  fill-opacity: 0.38;
-}
-
 .house-art .glow {
   fill: #fff;
   fill-opacity: 0.45;
 }
 
 .house-art .light {
-  fill: #fff6d8;
+  fill: #fdf6e3;
   fill-opacity: 0.45;
 }
 
@@ -149,6 +127,9 @@
 
 .f-ink {
   fill: var(--ink);
+}
+.f-skin {
+  fill: var(--skin);
 }
 .f-clay {
   fill: var(--clay);
@@ -192,9 +173,6 @@
 .f-card-tape {
   fill: var(--lumber);
 }
-.f-brick {
-  fill: var(--brick);
-}
 .f-slate {
   fill: var(--slate);
 }
@@ -234,115 +212,9 @@
 .f-screen {
   fill: var(--screen);
 }
-.f-far-wall {
-  fill: var(--far-wall);
-}
-.f-far-roof {
-  fill: var(--far-roof);
-}
-.f-far-tree {
-  fill: var(--far-tree);
-}
-.f-far-glass {
-  fill: var(--far-glass);
-}
-.f-far-lit {
-  fill: var(--far-lit);
-}
-.f-pelt {
-  fill: var(--pelt);
-}
 .f-tape {
-  fill: var(--tape);
+  fill: var(--accent);
 }
 .f-cavity {
   fill: var(--cavity);
-}
-
-/* A slip off a paper pad, torn along the bottom. */
-.house-slip {
-  filter: drop-shadow(0 1px 0 var(--ink-line)) drop-shadow(0 6px 14px rgba(42, 26, 18, 0.14));
-}
-
-.house-slip::after {
-  content: '';
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 7px;
-  margin-top: -1px;
-  background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 14px 7px;
-}
-
-.menu-street {
-  height: 14rem;
-  margin-top: auto;
-  overflow: clip;
-}
-
-/* The street that closes every page, in the last light of the day. */
-.dusk-sky {
-  display: flow-root;
-  position: relative;
-  overflow: clip;
-  background: linear-gradient(#2a1a12 20%, #6d3015 62%, #c8692b 92%);
-}
-
-.dusk {
-  --d: clamp(0.72px, 0.075vw, 1.35px);
-  position: relative;
-  height: calc(334 * var(--d));
-  margin-top: 1.75rem;
-}
-
-.dusk-street {
-  --far-line: #2a1a12;
-  --far-wall: #7a4426;
-  --far-roof: #4a2715;
-  --far-tree: #55321a;
-  --far-glass: #4a2715;
-  --far-lit: #f7c04a;
-  --linen: #9a7355;
-  --slate-dark: #3d2417;
-  --brick: #6d3a24;
-  --rust: #8a3f1f;
-  --trim: #dcc3a0;
-  --lawn: #6e6232;
-  --stone: #9c866b;
-  --slate: #4b3427;
-}
-
-.dusk-street,
-.dusk-van {
-  position: absolute;
-  top: 0;
-  width: calc(330 * var(--d));
-  height: calc(340 * var(--d));
-}
-
-.dusk-street {
-  left: 0;
-}
-
-.dusk-van {
-  right: calc(16 * var(--d));
-}
-
-.house-art .beam {
-  fill: var(--lamp);
-  fill-opacity: 0.3;
-}
-
-.house-art .puff {
-  stroke: var(--steel);
-  stroke-opacity: 0.6;
-}
-
-@media (min-width: 1024px) {
-  .dusk-street {
-    left: 4vw;
-  }
-
-  .dusk-van {
-    right: 12vw;
-  }
 }

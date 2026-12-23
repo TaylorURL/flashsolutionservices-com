@@ -50,7 +50,7 @@ export default function ReadyRequest({ text }) {
 
   useEffect(() => {
     heading.current.focus({ preventScroll: true });
-    // On a phone the clipboard is below the form. Beside it, it is mostly in view already and must not jump.
+    // On a phone the sheet is below the form. Beside it, it is mostly in view already and must not jump.
     const underHeader = parseFloat(getComputedStyle(section.current).scrollMarginTop);
     const { top, bottom } = section.current.getBoundingClientRect();
     if (top < underHeader || bottom > window.innerHeight) {
@@ -69,18 +69,18 @@ export default function ReadyRequest({ text }) {
 
   return (
     <section ref={section} className="request-ready">
-      <h2 ref={heading} tabIndex={-1} className="text-[1.75rem] leading-tight outline-none">
+      <h2 ref={heading} tabIndex={-1} className="text-2xl leading-tight outline-none">
         Your request is ready
       </h2>
       <p className="mt-2">
         <NextStep />
       </p>
-      <pre className="clipboard-text mt-4 whitespace-pre-wrap break-words border-y-2 border-paint-sky py-4 font-sans font-semibold text-ink">
+      <pre className="sheet-text mt-4 whitespace-pre-wrap break-words border-y border-ink-line py-4 font-sans font-medium text-ink">
         {text}
       </pre>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button type="button" onClick={copyText} className="btn-line">
-          Copy request
+          Copy Request
         </button>
         <p role="status" className="font-semibold text-ink">
           {copyMessages[copy]}

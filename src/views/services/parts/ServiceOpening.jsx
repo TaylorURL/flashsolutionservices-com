@@ -1,26 +1,22 @@
 import { Link } from 'react-router-dom';
-import Ground from '../../../components/grounds/Ground';
 import RequestLink from '../../../components/layout/RequestLink';
-import PickTape from '../../../components/requests/PickTape';
+import PickButton from '../../../components/requests/PickButton';
 import RevealScene from '../../../components/scenes/RevealScene';
-import { horizonOf } from '../../../constants/services/ServicePageConstants';
 
 /** The first screen of a service: its name beside, or over, the repair before and after. */
 export default function ServiceOpening({ service, layout }) {
   const { slug, name, summary } = service;
   return (
-    <section
-      className={`opening opening-${layout.opening} paint-${layout.paints.opening ?? service.paint} text-ink`}
-    >
+    <section className={`opening opening-${layout.opening} bg-panel`}>
       <div className="opening-words">
         <div className="opening-text">
           <div>
-            <nav aria-label="Breadcrumb" className="font-semibold">
+            <nav aria-label="Breadcrumb" className="text-[0.9375rem] font-medium text-ink">
               <ol className="flex flex-wrap items-center gap-x-2.5">
                 <li>
                   <Link
                     to="/services"
-                    className="inline-flex min-h-control items-center underline decoration-2 underline-offset-4 hover:decoration-4"
+                    className="inline-flex min-h-control items-center underline decoration-1 underline-offset-4 hover:decoration-2"
                   >
                     Services
                   </Link>
@@ -29,23 +25,20 @@ export default function ServiceOpening({ service, layout }) {
                 <li aria-current="page">{name}</li>
               </ol>
             </nav>
-            <h1 id="service-name" className="opening-name">
+            <h1 id="service-name" className="headline mt-3">
               {name}
             </h1>
           </div>
           <div>
-            <p className="max-w-[30ch] text-[1.375rem] leading-snug lg:text-2xl lg:leading-snug">
+            <p className="max-w-[34ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
               {summary}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-4 sm:gap-x-4">
-              <PickTape slug={slug} describedBy="service-name" />
+            <div className="mt-6 flex flex-wrap items-center gap-3 max-sm:gap-2 max-sm:[&>*]:px-4">
+              <PickButton slug={slug} describedBy="service-name" />
               <RequestLink />
             </div>
           </div>
         </div>
-        {layout.opening !== 'under' && (
-          <Ground kind={layout.ground} horizon={horizonOf(slug)} className="band-ground" />
-        )}
       </div>
       <RevealScene slug={slug} wide focus={layout.focus} className="opening-scene" />
     </section>

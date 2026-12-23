@@ -1,25 +1,15 @@
-import Ground from '../../../components/grounds/Ground';
 import QuestionList from '../../../components/questions/QuestionList';
-import { wallOf } from '../../../constants/services/ServicePageConstants';
-import LionCorner from './LionCorner';
 
-/** Answers on a sheet of paper, beside the corner the lion has picked. */
-export default function QuestionsSection({ service, layout }) {
+/** Answers beside their heading. */
+export default function QuestionsSection({ service }) {
   return (
-    <section
-      aria-labelledby="questions"
-      className={`answers ${layout.flip ? 'answers-flip' : ''} ${wallOf(layout, 'questions')} text-ink`}
-    >
-      <div className="page answers-wall">
-        <h2 id="questions" className="answers-title">
+    <section aria-labelledby="questions" className="section">
+      <div className="page grid gap-x-[6vw] gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <h2 id="questions" className="title">
           Good to know
         </h2>
-        <QuestionList questions={service.questions} className="question-sheet answers-sheet" />
-        <div className="answers-corner">
-          <LionCorner slug={service.slug} />
-        </div>
+        <QuestionList questions={service.questions} />
       </div>
-      <Ground kind={layout.ground === 'grass' ? 'lawn' : layout.ground} />
     </section>
   );
 }

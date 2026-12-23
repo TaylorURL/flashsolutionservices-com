@@ -2,17 +2,16 @@
  * The work the company takes on, in the order every page lists it. No electrical, gas or plumbing job belongs
  * here: that work can need a license.
  *
- * `fault` is what a visitor sees wrong at home. `paint` names the `paint-*` color of the room it is drawn in.
+ * `fault` is what a visitor sees wrong at home.
  * `signs` say when the work is due, `tell` is what to write in the request, and `related` holds two other slugs.
  * An answer under `questions` states what holds for any job of its kind, never a promise from the company.
  */
 export const services = [
   {
     slug: 'walls',
-    name: 'Drywall and paint',
+    name: 'Drywall and Paint',
     fault: 'Hole in the drywall',
     summary: 'Holes patched, sanded and painted so the wall is whole again.',
-    paint: 'sage',
     jobs: [
       'Patch holes and dents',
       'Fix cracks and popped nails',
@@ -49,10 +48,9 @@ export const services = [
   },
   {
     slug: 'doors',
-    name: 'Doors and locks',
+    name: 'Doors and Locks',
     fault: 'Door sticks',
     summary: 'Doors that swing freely, close all the way and lock.',
-    paint: 'butter',
     jobs: [
       'Free a sticking door',
       'Tighten or replace hinges',
@@ -89,10 +87,9 @@ export const services = [
   },
   {
     slug: 'mounting',
-    name: 'Mounting and hanging',
+    name: 'Mounting and Hanging',
     fault: 'TV needs mounting',
     summary: 'Heavy things put up level and fastened to hold.',
-    paint: 'clay',
     jobs: [
       'Mount a TV on the wall',
       'Put up shelves',
@@ -129,10 +126,9 @@ export const services = [
   },
   {
     slug: 'cabinets',
-    name: 'Cabinets and drawers',
+    name: 'Cabinets and Drawers',
     fault: 'Cabinet door hangs crooked',
     summary: 'Cabinet doors lined up and drawers that slide shut.',
-    paint: 'butter',
     jobs: [
       'Straighten crooked doors',
       'Replace worn hinges',
@@ -169,10 +165,9 @@ export const services = [
   },
   {
     slug: 'caulk',
-    name: 'Caulk and grout',
+    name: 'Caulk and Grout',
     fault: 'Tub needs new caulk',
     summary: 'Old, cracked seams cleaned out and sealed again.',
-    paint: 'mint',
     jobs: [
       'Recaulk a tub or shower',
       'Seal around sinks and counters',
@@ -208,10 +203,9 @@ export const services = [
   },
   {
     slug: 'assembly',
-    name: 'Furniture assembly',
+    name: 'Furniture Assembly',
     fault: 'Bed still in the box',
     summary: 'Flat boxes turned into furniture you can use.',
-    paint: 'clay',
     jobs: [
       'Beds and bunk beds',
       'Dressers and wardrobes',
@@ -248,10 +242,9 @@ export const services = [
   },
   {
     slug: 'gutters',
-    name: 'Gutters and siding',
+    name: 'Gutters and Siding',
     fault: 'Gutter came loose',
     summary: 'Gutters put back in line and siding fastened down.',
-    paint: 'sky',
     jobs: [
       'Rehang a loose gutter',
       'Reattach a downspout',
@@ -288,10 +281,9 @@ export const services = [
   },
   {
     slug: 'fences',
-    name: 'Fences and gates',
+    name: 'Fences and Gates',
     fault: "Gate won't latch",
     summary: 'Gates that close and latch, and fences that stand straight.',
-    paint: 'grass',
     jobs: [
       'Rehang a sagging gate',
       'Replace a latch or hinges',

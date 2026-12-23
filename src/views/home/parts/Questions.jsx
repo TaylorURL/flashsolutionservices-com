@@ -1,6 +1,4 @@
-import Ground from '../../../components/grounds/Ground';
 import QuestionList from '../../../components/questions/QuestionList';
-import FrontDoor from './FrontDoor';
 
 const QUESTIONS = [
   {
@@ -29,20 +27,16 @@ const QUESTIONS = [
   },
 ];
 
-/** Six answers beside the open front door. */
+/** Six answers beside their heading. */
 export default function Questions() {
   return (
-    <section aria-labelledby="questions" className="bg-paint-clay text-ink">
-      <div className="page grid gap-x-[6vw] lg:grid-cols-[1fr_minmax(0,38rem)]">
-        <div className="section">
-          <h2 id="questions" className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95]">
-            Questions
-          </h2>
-          <QuestionList questions={QUESTIONS} className="mt-8 border-y-2 border-ink lg:mt-12" />
-        </div>
-        <FrontDoor className="relative z-[1] -mb-[2.5rem] self-end lg:-mb-[3.125rem]" />
+    <section aria-labelledby="questions" className="section">
+      <div className="page grid gap-x-[6vw] gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <h2 id="questions" className="title">
+          Questions
+        </h2>
+        <QuestionList questions={QUESTIONS} />
       </div>
-      <Ground />
     </section>
   );
 }

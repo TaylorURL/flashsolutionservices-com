@@ -1,5 +1,3 @@
-import Lion from '../figures/Lion';
-import Worker from '../figures/Worker';
 import { Picture, Sideboard } from './Furnishings';
 import Room from './Room';
 import { Toolbox } from '../tools/Tools';
@@ -41,10 +39,6 @@ export default function FixStep() {
       <path className="f-butter" d="M190 536H486L516 588H160Z" />
       <path className="seam" d="M202 544H476L496 580H182ZM196 554H482M180 570H500" />
       <Sideboard />
-      <g className="scene-figure">
-        <Lion pose="sleep" x={318} y={570} scale={3} />
-        <Worker pose="wave" x={530} y={548} scale={3.4} flip />
-      </g>
       <Toolbox x={668} y={562} />
     </>
   );

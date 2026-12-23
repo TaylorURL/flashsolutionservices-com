@@ -8,18 +8,13 @@ export default function JobChoices() {
   const { isPicked, toggle } = useJobList();
   return (
     <fieldset className="min-w-0">
-      <legend className="font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink">
+      <legend className="text-2xl font-semibold leading-tight tracking-tight text-ink">
         Which jobs do you need?
       </legend>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
         {services.map(({ slug, name }) => (
           <label key={slug} className="job-choice">
-            <ServiceScene
-              slug={slug}
-              fixed={isPicked(slug)}
-              decorative
-              className="aspect-[4/3] border-b-2 border-ink"
-            />
+            <ServiceScene slug={slug} fixed={isPicked(slug)} decorative className="aspect-[4/3]" />
             <span className="job-choice-name">
               <CheckBox
                 name="jobs"

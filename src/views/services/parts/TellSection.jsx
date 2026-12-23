@@ -1,27 +1,24 @@
 import RequestLink from '../../../components/layout/RequestLink';
-import DeskObjects from './DeskObjects';
 
-/** What to write in the request, on paper that lies on a table seen from above. */
-export default function TellSection({ service, layout }) {
-  const { desk, paper, flip, titles } = layout;
+/** What to write in the request. */
+export default function TellSection({ service, layout: { titles } }) {
   return (
-    <section
-      aria-labelledby="tell"
-      className={`desk desk-${desk} ${flip ? 'desk-flip' : ''} text-ink`}
-    >
-      <div className="page desk-top">
-        <div className={`paper paper-${paper}`}>
-          <h2 id="tell" className="text-[clamp(2.25rem,4.4vw,4rem)] leading-[0.98]">
+    <section aria-labelledby="tell" className="section on-dark bg-ink">
+      <div className="page grid gap-x-[6vw] gap-y-8 lg:grid-cols-2">
+        <div>
+          <h2 id="tell" className="title max-w-[14ch]">
             {titles.tell}
           </h2>
-          <ul className="paper-lines">
-            {service.tell.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <RequestLink className="mt-8" />
+          <RequestLink className="mt-8 max-lg:hidden" />
         </div>
-        <DeskObjects slug={service.slug} />
+        <ul className="text-lg leading-relaxed">
+          {service.tell.map((line) => (
+            <li key={line} className="border-t border-ink-line py-5">
+              {line}
+            </li>
+          ))}
+        </ul>
+        <RequestLink className="justify-self-start lg:hidden" />
       </div>
     </section>
   );

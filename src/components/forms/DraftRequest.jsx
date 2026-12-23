@@ -13,8 +13,8 @@ export default function DraftRequest({ draft }) {
   const jobs = services.filter((service) => draft.jobs.includes(service.slug));
   return (
     <>
-      <h2 className="text-[1.75rem] leading-tight">Your request</h2>
-      <div className="clipboard-text mt-3 text-ink">
+      <h2 className="text-2xl leading-tight">Your request</h2>
+      <div className="sheet-text mt-3 text-ink">
         <dl>
           {LINES.map(([field, label]) => (
             <div key={field} className="draft-line">

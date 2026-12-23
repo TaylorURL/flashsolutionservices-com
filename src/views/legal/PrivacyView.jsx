@@ -39,19 +39,17 @@ export default function PrivacyView() {
 
   return (
     <article className="page section lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
-      <h1 className="text-[clamp(3.25rem,8vw,7rem)] leading-[0.95] lg:sticky lg:top-[calc(var(--header-height)+3rem)]">
-        Privacy
-      </h1>
+      <h1 className="headline lg:sticky lg:top-[calc(var(--header-height)+3rem)]">Privacy</h1>
       <div className="mt-10 lg:mt-2">
         {sections.map((section) => (
           <section key={section.title} className="border-t border-ink-line py-8">
-            <h2 className="text-2xl leading-tight sm:text-3xl">{section.title}</h2>
+            <h2 className="text-xl leading-snug sm:text-2xl">{section.title}</h2>
             <p className="mt-3 max-w-[60ch] text-lg leading-relaxed">{section.body}</p>
           </section>
         ))}
         {company.email && (
           <section className="border-t border-ink-line py-8">
-            <h2 className="text-2xl leading-tight sm:text-3xl">Questions</h2>
+            <h2 className="text-xl leading-snug sm:text-2xl">Questions</h2>
             <p className="mt-3 text-lg leading-relaxed">
               Send them to{' '}
               <a href={`mailto:${company.email}`} className="inline-link">

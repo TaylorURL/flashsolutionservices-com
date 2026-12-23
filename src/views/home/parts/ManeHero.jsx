@@ -1,89 +1,57 @@
 import { Check } from 'lucide-react';
 import LionFace from '../../../components/figures/LionFace';
-import Skyline from '../../../components/houses/Skyline';
 import RequestLink from '../../../components/layout/RequestLink';
-import TapeStrip from '../../../components/tape/TapeStrip';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
 import { findService } from '../../../constants/services/ServiceConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
-// Down each side of the face, top to bottom: the service and the angle its strip hangs at.
-const LEFT = [
-  ['gutters', 44],
-  ['walls', 15],
-  ['doors', -14],
-  ['fences', -43],
-];
-const RIGHT = [
-  ['assembly', -44],
-  ['mounting', -15],
-  ['cabinets', 14],
-  ['caulk', 43],
-];
-const TUFTS = Array.from({ length: 26 }, (_, index) => index * (360 / 26));
+// The services down each side of the mane, top to bottom.
+const SIDES = {
+  left: ['gutters', 'walls', 'doors', 'fences'],
+  right: ['assembly', 'mounting', 'cabinets', 'caulk'],
+};
 
-function Strip({ slug, angle, side, index }) {
+function Label({ slug, side }) {
   const { isPicked, toggle } = useJobList();
-  const { fault } = findService(slug);
   const picked = isPicked(slug);
   return (
-    <li className={`mane-spoke mane-${side}`} style={{ '--angle': `${angle}deg`, '--row': index }}>
-      <TapeStrip
-        as="button"
+    <li className={`mane-spoke mane-${side}`}>
+      <button
         type="button"
-        tilt={0}
         aria-pressed={picked}
         onClick={() => toggle(slug)}
-        className={`mane-strip mane-shade-${(index + (side === 'left' ? 0 : 1)) % 2}`}
+        className="mane-strip"
       >
-        {picked && <Check size={18} strokeWidth={3} aria-hidden="true" className="mane-check" />}
-        {fault}
-      </TapeStrip>
+        {picked && <Check size={iconSize.text} aria-hidden="true" className="shrink-0" />}
+        {findService(slug).fault}
+      </button>
     </li>
   );
 }
 
-/** The first screen: a lion whose mane is eight strips of tape, one for each thing to fix. */
+/** The first screen: a lion's face with a label at each part of its mane, one for each thing to fix. */
 export default function ManeHero() {
   return (
-    <section className="mane-hero">
-      <div className="mane-land" aria-hidden="true">
-        <svg className="house-art" viewBox="0 0 480 150">
-          <Skyline name="mane" />
-        </svg>
-      </div>
+    <section className="mane-hero on-dark bg-ink">
       <div className="page mane-page">
         <div className="mane-words">
-          <h1 className="text-[clamp(3rem,13.5cqw,5.5rem)] leading-[0.9] tracking-[-0.04em] lg:text-[clamp(3.5rem,6vw,6.25rem)]">
-            Pull a strip. <br />
-            We’ll fix it.
+          <h1 className="text-[clamp(2.5rem,11cqw,3.5rem)] leading-[1.02] lg:text-[clamp(2.75rem,4.4vw,4.5rem)]">
+            The repairs your home has been waiting on.
           </h1>
-          <p className="mt-5 max-w-[34ch] text-[1.0625rem] leading-snug lg:text-lg lg:leading-normal">
-            Flash Solution Services does the small repairs around your home. Tap what needs fixing.
+          <p className="mt-5 max-w-[38ch] text-[1.0625rem] leading-relaxed lg:text-lg lg:leading-relaxed">
+            Flash Solution Services is a handyman company for the small jobs around the house.
+            Choose what needs attention, then send your list.
           </p>
-          <RequestLink className="mt-6 max-lg:hidden" />
+          <RequestLink className="mt-8 max-lg:hidden" />
         </div>
         <div className="mane-stage" role="group" aria-label="What needs fixing">
-          <svg className="house-art mane-face" viewBox="-100 -100 200 200" aria-hidden="true">
-            <circle r="58" className="mane-tuft-dark bare" />
-            {TUFTS.map((angle, index) => (
-              <path
-                key={angle}
-                className={index % 2 ? 'mane-tuft-dark' : 'mane-tuft'}
-                transform={`rotate(${angle})`}
-                d={`M-13 -50L-9 ${index % 2 ? -88 : -97}L-3 ${index % 2 ? -82 : -90}L3 ${index % 2 ? -93 : -100}L13 -50Z`}
-              />
-            ))}
-            <g transform="scale(1.9)">
-              <LionFace line={1} mane={false} />
-            </g>
+          <svg className="mane-face" viewBox="-50 -51 100 102" aria-hidden="true">
+            <LionFace />
           </svg>
           <ul className="mane-list">
-            {LEFT.map(([slug, angle], index) => (
-              <Strip key={slug} slug={slug} angle={angle} side="left" index={index} />
-            ))}
-            {RIGHT.map(([slug, angle], index) => (
-              <Strip key={slug} slug={slug} angle={angle} side="right" index={index} />
-            ))}
+            {Object.entries(SIDES).map(([side, slugs]) =>
+              slugs.map((slug) => <Label key={slug} slug={slug} side={side} />)
+            )}
           </ul>
         </div>
       </div>

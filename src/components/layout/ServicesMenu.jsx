@@ -58,7 +58,7 @@ export default function ServicesMenu() {
       <div
         id="services-menu"
         hidden={!open}
-        className="absolute -left-48 top-full mt-3 w-[36rem] border-2 border-ink bg-white p-3 lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute -left-48 top-full mt-3 w-[36rem] rounded border border-ink-line bg-white p-3 shadow-lift lg:left-1/2 lg:-translate-x-1/2"
       >
         <ul className="grid grid-cols-2 gap-1">
           {services.map((service) => (
@@ -67,9 +67,9 @@ export default function ServicesMenu() {
                 to={servicePath(service.slug)}
                 onClick={() => setOpen(false)}
                 aria-current={pathname === servicePath(service.slug) ? 'page' : undefined}
-                className="group flex h-full flex-col rounded px-3 py-2.5 transition-colors duration-150 hover:bg-paint-sky aria-[current]:bg-paint-sky"
+                className="group flex h-full flex-col rounded px-3 py-2.5 transition-colors duration-150 hover:bg-panel aria-[current]:bg-panel"
               >
-                <span className="font-semibold text-ink">{service.name}</span>
+                <span className="font-medium text-ink">{service.name}</span>
                 <span className="text-sm text-ink-body">{service.fault}</span>
               </Link>
             </li>
@@ -78,7 +78,7 @@ export default function ServicesMenu() {
         <Link
           to="/services"
           onClick={() => setOpen(false)}
-          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current"
+          className="mt-2 flex min-h-control items-center border-t border-ink-line px-3 pt-2 font-semibold text-ink underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-current"
         >
           See every service
         </Link>

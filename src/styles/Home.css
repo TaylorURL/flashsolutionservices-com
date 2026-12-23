@@ -1,305 +1,156 @@
-/* The first screen: the mane is the list. */
+/* The first screen: a label for every fault around the lion's mane. */
 .mane-hero {
-  position: relative;
-  overflow: clip;
   container-type: inline-size;
-  background: var(--paint-sky);
-}
-
-.mane-land {
-  position: absolute;
-  inset: auto 0 0;
-  height: 2.75rem;
-  border-top: 2px solid var(--ink);
-  background: var(--lawn);
-}
-
-.mane-land .house-art {
-  position: absolute;
-  bottom: calc(100% + 1px);
-  left: 0;
-  width: 26rem;
-  height: 8.125rem;
 }
 
 .mane-page {
-  position: relative;
-  padding-block: 1.75rem 4.5rem;
-}
-
-.mane-tuft {
-  fill: var(--mane);
-}
-
-.mane-tuft-dark {
-  fill: var(--mane-dark);
+  padding-block: 2.5rem 3.5rem;
 }
 
 .mane-stage {
   position: relative;
-  margin-top: 1.25rem;
+  margin-top: 2rem;
 }
 
 .mane-face {
-  height: auto !important;
-  width: min(74cqw, 22rem) !important;
+  display: block;
+  width: min(62cqw, 17rem);
   margin-inline: auto;
 }
 
 .mane-list {
-  position: relative;
   display: grid;
+  grid-template-rows: repeat(4, auto);
   grid-template-columns: 1fr 1fr;
   grid-auto-flow: column;
-  grid-template-rows: repeat(4, auto);
-  gap: 0.625rem 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
 }
 
 .mane-spoke {
-  rotate: calc(var(--row) * -1.2deg + 2.5deg);
-}
-
-.mane-right {
-  rotate: calc(var(--row) * 1.2deg - 2.5deg);
+  display: flex;
 }
 
 .mane-strip {
-  display: inline-flex;
+  display: flex;
   width: 100%;
   min-height: 3.25rem;
   align-items: center;
   justify-content: center;
-  gap: 0.375rem;
-  padding-inline: 0.75rem;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
   font-size: 0.9375rem;
-  filter: drop-shadow(0 1px 1px rgba(42, 26, 18, 0.4));
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
 }
 
-.mane-check {
-  flex-shrink: 0;
+.mane-strip:hover {
+  border-color: var(--flash);
 }
 
-.mane-strip.mane-shade-0::before {
-  background-color: #f6cd8b;
-}
-
-.mane-strip.mane-shade-1::before {
-  background-color: #e9964a;
-}
-
-.mane-strip[aria-pressed='true']::before {
-  background-color: var(--tape);
+.mane-strip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
 }
 
 @media (min-width: 1024px) {
   .mane-page {
     display: grid;
-    grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+    min-height: clamp(36rem, calc(100svh - var(--header-height) - 2.25rem), 52rem);
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     align-items: center;
-    gap: 2rem;
-    padding-block: 0;
-    height: clamp(40rem, calc(100svh - var(--header-height) - 2.25rem), 54rem);
-    padding-bottom: 3.5rem;
+    gap: 2.5rem;
+    padding-block: 3rem;
   }
 
   .mane-stage {
-    --reach: clamp(8.5rem, 12vw, 14.5rem);
-    height: 100%;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .mane-stage {
+    /* Half the width of the lion. */
+    --reach: clamp(8.75rem, 13.5vw, 15.5rem);
     margin: 0;
   }
 
   .mane-face {
     position: absolute;
+    z-index: 1;
     top: 50%;
     left: 50%;
-    width: calc(var(--reach) * 2.75) !important;
+    width: calc(var(--reach) * 2);
     translate: -50% -50%;
+    pointer-events: none;
   }
 
   .mane-list {
-    position: static;
-    display: block;
+    height: calc(var(--reach) * 2.05);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 0 calc(var(--reach) * 2 + 2.5rem);
     margin: 0;
   }
 
   .mane-spoke {
-    position: absolute;
-    top: 50%;
-    margin-top: -1.875rem;
-    rotate: none;
+    /* How far the line runs to reach the mane, which curves away at the top and bottom rows. */
+    --lead: calc(1.25rem + var(--reach) * 0.12);
+    position: relative;
+    align-items: center;
   }
 
-  .mane-right {
-    left: 50%;
-    transform-origin: 0 50%;
-    transform: rotate(var(--angle)) translateX(var(--reach));
+  .mane-spoke:nth-child(4n + 1) {
+    --lead: calc(1.25rem + var(--reach) * 0.42);
+  }
+
+  .mane-spoke:nth-child(4n) {
+    --lead: calc(1.25rem + var(--reach) * 0.56);
+  }
+
+  .mane-spoke::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: var(--lead);
+    height: 1px;
+    background: var(--flash);
+    opacity: 0.6;
   }
 
   .mane-left {
-    right: 50%;
-    transform-origin: 100% 50%;
-    transform: rotate(var(--angle)) translateX(calc(var(--reach) * -1));
+    justify-content: flex-end;
   }
 
-  /* Upright on every strip, or a steep one turns the check mark into an L. */
-  .mane-check {
-    rotate: calc(var(--angle) * -1);
+  .mane-left::after {
+    left: 100%;
+  }
+
+  .mane-right::after {
+    right: 100%;
   }
 
   .mane-strip {
     width: auto;
-    min-width: 12rem;
-    min-height: 3.75rem;
     padding-inline: 1.125rem;
-    white-space: nowrap;
-    font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
-  }
-
-  @media (hover: hover) {
-    .mane-right .mane-strip:hover {
-      transform: translateX(6px);
-    }
-
-    .mane-left .mane-strip:hover {
-      transform: translateX(-6px);
-    }
   }
 }
 
-/* A small laptop has no room for the longest labels on one line. */
-@media (min-width: 1024px) and (max-width: 1365px) {
+@media (min-width: 1440px) {
   .mane-page {
-    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
   }
 
   .mane-strip {
-    max-width: 11rem;
-    min-width: 0;
-    white-space: normal;
-    line-height: 1.2;
+    font-size: 1rem;
   }
-}
-
-@media (max-width: 1023px) {
-  .mane-land {
-    display: none;
-  }
-}
-
-.home-frame {
-  --edge: 0.75rem;
-  position: relative;
-  display: block;
-  padding: var(--edge);
-  border: 2px solid var(--ink);
-  background: var(--moulding);
-  box-shadow: 0.375rem 0.5rem 0 rgba(42, 26, 18, 0.13);
-}
-
-/* The wire and its nail. */
-.home-frame::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 4.5rem;
-  height: 1.125rem;
-  background:
-    radial-gradient(circle at 50% 3px, var(--ink) 3px, transparent 3.5px),
-    linear-gradient(to bottom right, transparent 48.5%, var(--ink) 48.5% 51.5%, transparent 51.5%) 0
-      0 / 50% 100% no-repeat,
-    linear-gradient(to bottom left, transparent 48.5%, var(--ink) 48.5% 51.5%, transparent 51.5%)
-      100% 0 / 50% 100% no-repeat;
-  translate: -50% 0;
-}
-
-.home-frame-view {
-  overflow: hidden;
-  border: 2px solid var(--ink);
-}
-
-@media (max-width: 639px) {
-  .home-frame {
-    --edge: 0.5rem;
-  }
-}
-
-/* One street: the houses touch, and a phone slides along them. */
-.home-street {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 78vw;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-}
-
-.home-street > li {
-  scroll-snap-align: center;
-}
-
-.home-pavement {
-  position: relative;
-  height: 100%;
-  border-top: 2px solid var(--ink);
-  background:
-    linear-gradient(90deg, var(--ink-line) 2px, transparent 2px) 0 0 / 100% 100%,
-    var(--stone);
-}
-
-.home-road {
-  height: 4.5rem;
-  border-block: 2px solid var(--ink);
-  background:
-    linear-gradient(var(--stone) 0.75rem, var(--ink) 0.75rem calc(0.75rem + 2px), transparent 0),
-    repeating-linear-gradient(90deg, var(--lamp) 0 3.5rem, transparent 3.5rem 7rem) 0 2.5rem / 100%
-      0.375rem no-repeat,
-    var(--slate-dark);
-}
-
-@media (min-width: 640px) {
-  .home-street {
-    grid-auto-columns: 44vw;
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-street {
-    grid-auto-columns: 25%;
-    overflow: hidden;
-  }
-}
-
-.home-bench {
-  height: 3.5rem;
-  border-block: 2px solid var(--ink);
-  background: linear-gradient(var(--oak) 38%, var(--ink) 38% calc(38% + 2px), var(--oak-dark) 0);
-}
-
-.home-sign {
-  fill: var(--ink);
-  stroke: none;
-  font-family: 'Bricolage Grotesque', 'Bricolage Grotesque Fallback', sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.home-sign-light {
-  fill: #fff;
-}
-
-.home-doorway .home-lawn {
-  fill: var(--lawn);
-}
-
-/* Drawings shown far larger than they were drawn keep the ink line they started with. */
-.home-doorway *,
-.home-reveal .scene-art * {
-  vector-effect: non-scaling-stroke;
-}
-
-.home-sign-board {
-  border: 2px solid var(--ink);
-  box-shadow: 0.5rem 0.625rem 0 rgba(42, 26, 18, 0.13);
 }

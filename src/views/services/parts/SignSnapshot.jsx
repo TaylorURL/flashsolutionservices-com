@@ -1,5 +1,3 @@
-import TapeStrip from '../../../components/tape/TapeStrip';
-
 function KnobDent() {
   return (
     <>
@@ -70,7 +68,7 @@ function StuckLatch() {
 function SlippingShelf() {
   return (
     <>
-      <path className="f-clay bare" d="M0 0H480V360H0Z" />
+      <path className="f-butter bare" d="M0 0H480V360H0Z" />
       <path className="glow bare" d="M40 0H180L70 330H-70Z" opacity="0.6" />
       <path className="f-trim" d="M-4 306H484V348H-4Z" />
       <path className="f-oak" d="M-4 346H484V364H-4Z" />
@@ -226,13 +224,10 @@ function HallwayBoxes() {
         <path className="shade bare" d="M86 60H284V206H86Z" />
         <path className="f-trim" d="M78 52H276V198H78Z" />
         <path d="M177 52V198" />
-        <circle cx="106" cy="92" r="10" />
-        <path d="M106 102V140M106 114L126 104M106 114L88 124M106 140L94 168M106 140L118 168" />
-        <circle cx="146" cy="92" r="10" />
-        <path d="M146 102V140M146 114L128 104M146 114L164 124M146 140L134 168M146 140L158 168" />
-        <circle cx="226" cy="92" r="10" />
-        <path d="M226 102V140M226 114L206 128M226 114L246 128M226 140L214 168M226 140L238 168" />
-        <path className="scrape" d="M196 72L258 178M258 72L196 178" />
+        <path d="M98 152V74H106V152M150 152V74H158V152M106 80H150V94H106ZM106 110H150V124H106Z" />
+        <path className="thin" d="M94 168H162M94 163V173M162 163V173" />
+        <path d="M196 152V74H204V152M248 152V74H256V152M204 80H248V94H204ZM204 110H248V124H204ZM196 140H256V152H196Z" />
+        <path className="thin" d="M192 168H260M192 163V173M260 163V173" />
       </g>
     </>
   );
@@ -316,8 +311,6 @@ function LeaningPost() {
       />
       <path className="thin" d="M168 312l8 -5M204 308l9 4M236 314l7 -6" />
       <path className="f-trim" d="M330 338L456 320L470 336L460 346L336 356Z" />
-      <circle className="f-rust" cx="92" cy="322" r="24" />
-      <path className="thin" d="M70 314Q92 326 114 314M92 298Q80 322 94 346" />
       <path
         className="tuft"
         d="M28 316q2 -10 0 -16m5 16q1 -8 8 -12M300 312q2 -10 0 -16m5 16q1 -8 8 -12M440 300q2 -10 0 -16m5 16q1 -8 8 -12"
@@ -338,12 +331,11 @@ const PICTURES = {
 };
 
 /** A photograph of one of the signs, taped up among the notes. */
-export default function SignSnapshot({ slug }) {
+export default function SignSnapshot({ slug, className = '' }) {
   const Picture = PICTURES[slug];
   return (
-    <div aria-hidden="true" className="snapshot">
-      <TapeStrip tilt={-5} className="snapshot-tape" />
-      <svg className="house-art scene-art" viewBox="0 0 480 360">
+    <div aria-hidden="true" className={`picture ${className}`}>
+      <svg className="house-art scene-art !h-auto" viewBox="0 0 480 360">
         <Picture />
       </svg>
     </div>

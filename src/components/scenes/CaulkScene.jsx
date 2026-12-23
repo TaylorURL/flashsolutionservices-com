@@ -178,20 +178,6 @@ function Niche() {
   );
 }
 
-function Duck() {
-  return (
-    <g>
-      <path
-        className="f-lamp"
-        d="M610 432Q590 432 592 410Q604 416 622 408Q610 384 630 374Q654 368 660 388L674 394L661 402Q664 432 640 434Z"
-      />
-      <path className="f-rust thin" d="M660 388L676 393L661 402Z" />
-      <circle className="f-ink bare" cx="646" cy="386" r="3" />
-      <path className="thin" d="M614 418Q628 426 640 414" />
-    </g>
-  );
-}
-
 export default function CaulkScene({ fixed, wide }) {
   return (
     <>
@@ -213,7 +199,6 @@ export default function CaulkScene({ fixed, wide }) {
       <Tub />
       {fixed ? <CleanBead /> : <PeelingBead />}
       <EndWalls />
-      <Duck />
       <path
         className="f-rust"
         d="M724 -6H838Q826 260 842 556Q830 574 812 564T776 564T744 566Q730 570 728 556Q742 260 724 -6Z"

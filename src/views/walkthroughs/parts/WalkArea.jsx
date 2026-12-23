@@ -1,24 +1,18 @@
 import CheckBox from '../../../components/forms/CheckBox';
-import Ground from '../../../components/grounds/Ground';
 import ServiceScene from '../../../components/scenes/ServiceScene';
-import { horizonOf } from '../../../constants/services/ServicePageConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 import GarageScene from './GarageScene';
 import WalkSlip from './WalkSlip';
 
 /** One area of the house: its picture and the things to look for. A tick on what the picture shows repairs
- * it. The slip lies here while `isLatest`. */
+ * it. The count shows here while `isLatest`. */
 export default function WalkArea({ area, isLatest }) {
-  const { slug, name, scene, focus, paint, side, ground, checks } = area;
+  const { slug, name, scene, focus, side, checks } = area;
   const { hasNote, toggleNote } = useJobList();
   const isTicked = (service) =>
     checks.some((check) => check.service === service && hasNote(check.text));
   return (
-    <section
-      id={slug}
-      aria-labelledby={`${slug}-name`}
-      className={`walk walk-${side} paint-${paint}`}
-    >
+    <section id={slug} aria-labelledby={`${slug}-name`} className={`walk walk-${side}`}>
       <div className="walk-scene">
         {scene === 'garage' ? (
           <GarageScene fixed={isTicked('mounting')} />
@@ -32,9 +26,9 @@ export default function WalkArea({ area, isLatest }) {
           />
         )}
       </div>
-      <div className="walk-words text-ink">
+      <div className="walk-words">
         <div className="walk-text">
-          <h2 id={`${slug}-name`} className="text-[clamp(2.75rem,5.4vw,5.25rem)] leading-[0.95]">
+          <h2 id={`${slug}-name`} className="title">
             {name}
           </h2>
           <div role="group" aria-labelledby={`${slug}-name`} className="walk-checks">
@@ -46,7 +40,6 @@ export default function WalkArea({ area, isLatest }) {
             ))}
           </div>
         </div>
-        <Ground kind={ground} horizon={horizonOf(scene)} className="band-ground" />
         {isLatest && <WalkSlip />}
       </div>
     </section>
