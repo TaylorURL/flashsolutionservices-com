@@ -1,15 +1,12 @@
 import { use } from 'react';
-import { loadPage } from '../../services/pages/PageService';
+import { loadPage, reloadOnce } from '../../services/pages/PageService';
 
 const openings = new Map();
 
 // The old scripts are gone after a release, so the page is fetched whole when one is missing.
 function open(page) {
   if (!openings.has(page)) {
-    openings.set(
-      page,
-      loadPage(page).catch(() => window.location.reload())
-    );
+    openings.set(page, loadPage(page).catch(reloadOnce));
   }
   return openings.get(page);
 }

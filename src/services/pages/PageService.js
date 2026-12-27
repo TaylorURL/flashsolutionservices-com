@@ -37,6 +37,25 @@ export function loadPage(target) {
   return target.arriving;
 }
 
+const RELOADED = 'page-reloaded-at';
+
+/**
+ * Fetches the whole page again when one of its scripts would not download. A browser keeps a failed
+ * script failed for as long as the page is open, so trying the import again cannot recover it. One
+ * reload a minute at most, so a script that is truly gone leaves the page as it is.
+ */
+export function reloadOnce() {
+  try {
+    const last = Number(sessionStorage.getItem(RELOADED));
+    if (Date.now() - last < 60 * 1000) return;
+    sessionStorage.setItem(RELOADED, String(Date.now()));
+  } catch {
+    // Without storage there is no way to tell a first reload from a loop.
+    return;
+  }
+  window.location.reload();
+}
+
 /** Starts the download of the page a link leads to as soon as the link is pointed at or focused. */
 export function prefetchLinks() {
   const prefetch = ({ target }) => {
