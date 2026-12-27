@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
-import { findPage, loadPage, prefetchLinks } from './services/pages/PageService';
+import { findPage, loadPage, prefetchLinks, reloadOnce } from './services/pages/PageService';
 import './styles/index.css';
 import './styles/House.css';
 import './styles/Parts.css';
@@ -24,4 +24,4 @@ loadPage(findPage(window.location.pathname)).then(() => {
   if (root.firstElementChild) hydrateRoot(root, app);
   else createRoot(root).render(app);
   prefetchLinks();
-});
+}, reloadOnce);
