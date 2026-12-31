@@ -330,7 +330,6 @@ const PICTURES = {
   fences: LeaningPost,
 };
 
-/** A photograph of one of the signs, taped up among the notes. */
 export default function SignSnapshot({ slug, className = '' }) {
   const Picture = PICTURES[slug];
   return (

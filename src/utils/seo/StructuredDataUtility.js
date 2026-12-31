@@ -1,5 +1,6 @@
 import { company } from '../../constants/companies/CompanyConstants.js';
-import { servicePath, services } from '../../constants/services/ServiceConstants.js';
+import { services } from '../../constants/services/ServiceConstants.js';
+import { servicePath } from '../services/ServiceUtility.js';
 
 /** The business as search engines read it. Every field repeats a fact the pages show. */
 export const businessSchema = {

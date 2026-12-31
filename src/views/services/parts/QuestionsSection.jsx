@@ -1,6 +1,5 @@
 import QuestionList from '../../../components/questions/QuestionList';
 
-/** Answers beside their heading. */
 export default function QuestionsSection({ service }) {
   return (
     <section aria-labelledby="questions" className="section">

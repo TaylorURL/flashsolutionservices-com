@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import RevealScene from '../../../components/scenes/RevealScene';
-import { findService, servicePath } from '../../../constants/services/ServiceConstants';
+import { findService, servicePath } from '../../../utils/services/ServiceUtility';
 
 const FIXES = [
   { slug: 'walls', tab: 'Drywall' },
@@ -9,7 +9,6 @@ const FIXES = [
   { slug: 'cabinets', tab: 'Cabinet' },
 ];
 
-/** One repair at a time, wiped from broken to fixed. */
 export default function SeeTheFix() {
   const [shown, setShown] = useState(FIXES[0].slug);
   return (

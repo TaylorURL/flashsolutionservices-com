@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import ServiceScene from '../../../components/scenes/ServiceScene';
-import { findService, servicePath } from '../../../constants/services/ServiceConstants';
+import { findService, servicePath } from '../../../utils/services/ServiceUtility';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
-/** Two more services, each with its picture. */
 export default function NextServices({ service }) {
   const { isPicked } = useJobList();
   return (

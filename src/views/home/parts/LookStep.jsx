@@ -1,5 +1,5 @@
-import { Plant } from './Furnishings';
-import Room from './Room';
+import { Plant } from '../../../components/scenes/Furnishings';
+import Room from '../../../components/scenes/Room';
 
 function Window() {
   return (
@@ -87,7 +87,7 @@ function SeatedWorker() {
   );
 }
 
-function SeatedOwner() {
+function SeatedCustomer() {
   return (
     <g>
       <path
@@ -181,7 +181,7 @@ export default function LookStep() {
       <Plant x={736} y={532} scale={1.3} />
       <PendantLamp />
       <SeatedWorker />
-      <SeatedOwner />
+      <SeatedCustomer />
       <Table />
     </>
   );

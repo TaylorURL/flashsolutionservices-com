@@ -13,7 +13,6 @@ const ICONS = {
   fences: Fence,
 };
 
-/** The eight services, each with its icon. Each leads to its service further down the page. */
 export default function ServiceIndex() {
   return (
     <nav aria-label="Services on this page">

@@ -1,15 +1,10 @@
-/**
- * The work the company takes on, in the order every page lists it. No electrical, gas or plumbing job belongs
- * here: that work can need a license.
- *
- * `fault` is what a visitor sees wrong at home.
- * `signs` say when the work is due, `tell` is what to write in the request, and `related` holds two other slugs.
- * An answer under `questions` states what holds for any job of its kind, never a promise from the company.
- */
+// No electrical, gas or plumbing job belongs here: that work can need a license.
+/** The work the company takes on, in the order every page lists it. */
 export const services = [
   {
     slug: 'walls',
     name: 'Drywall and Paint',
+    // What a visitor sees wrong at home.
     fault: 'Hole in the drywall',
     summary: 'Holes patched, sanded and painted so the wall is whole again.',
     jobs: [
@@ -25,11 +20,13 @@ export const services = [
       'Small round bumps show where nails are pushing out.',
       'Scuffs and old nail holes show when the sun hits the wall.',
     ],
+    // What to write in the request.
     tell: [
       'How big the damage is: a coin, a hand or a dinner plate.',
       'Which wall or ceiling, and whether it is smooth or textured.',
       'Whether you have leftover paint, or know the color name.',
     ],
+    // Each answer states what holds for any job of its kind, so it is never read as a promise from the company.
     questions: [
       {
         q: 'Will the patch show?',
@@ -319,7 +316,3 @@ export const services = [
     related: ['gutters', 'doors'],
   },
 ];
-
-export const servicePath = (slug) => `/services/${slug}`;
-
-export const findService = (slug) => services.find((service) => service.slug === slug);

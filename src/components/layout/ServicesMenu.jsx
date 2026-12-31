@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { servicePath, services } from '../../constants/services/ServiceConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { servicePath } from '../../utils/services/ServiceUtility';
 
-/** The Services button in the wide header, and the panel of all eight it opens. */
 export default function ServicesMenu() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);

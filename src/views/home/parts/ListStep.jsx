@@ -1,5 +1,5 @@
-import { Sideboard } from './Furnishings';
-import Room from './Room';
+import { Sideboard } from '../../../components/scenes/Furnishings';
+import Room from '../../../components/scenes/Room';
 
 function Crack() {
   return (

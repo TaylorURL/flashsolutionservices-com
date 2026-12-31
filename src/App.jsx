@@ -3,7 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Page from './components/pages/Page';
-import JobListProvider from './components/requests/JobListProvider';
+import JobListProvider from './context/requests/JobListProvider';
 import { pages } from './services/pages/PageService';
 
 export default function App() {

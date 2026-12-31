@@ -1,8 +1,7 @@
-import Sheet from '../sheets/Sheet';
+import Sheet from '../../../components/sheets/Sheet';
 import DraftRequest from './DraftRequest';
 import ReadyRequest from './ReadyRequest';
 
-/** The sheet beside the form: it fills in while the visitor types, and holds the finished request to copy. */
 export default function RequestSheet({ draft, request }) {
   const begun = Object.values(draft).some((value) => value.length > 0);
   return (

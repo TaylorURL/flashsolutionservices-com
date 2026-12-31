@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { company } from '../../constants/companies/CompanyConstants';
-import { findService, servicePath, services } from '../../constants/services/ServiceConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { findService, servicePath } from '../../utils/services/ServiceUtility';
 import { pageLayouts } from '../../constants/services/ServicePageConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema, serviceSchema } from '../../utils/seo/StructuredDataUtility';

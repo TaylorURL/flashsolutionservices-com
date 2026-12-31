@@ -3,7 +3,6 @@ import Sheet from '../../../components/sheets/Sheet';
 import { useJobList } from '../../../hooks/requests/useJobList';
 import PrintButton from './PrintButton';
 
-/** Everything ticked on the way around, ready for the request form or for paper. */
 export default function WalkClosing() {
   const { notes } = useJobList();
   return (

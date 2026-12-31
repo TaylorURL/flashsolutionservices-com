@@ -12,10 +12,7 @@ const KEY_MOVES = {
   ArrowUp: -KEY_STEP,
 };
 
-/**
- * One repair before and after, with a handle to wipe between them. `className` sets its shape.
- * `wide` and `focus` are those of ServiceScene.
- */
+/** One repair before and after, with a handle to wipe between them. `wide` and `focus` are those of ServiceScene. */
 export default function RevealScene({
   slug,
   wide = false,

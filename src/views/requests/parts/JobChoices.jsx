@@ -1,7 +1,7 @@
-import { services } from '../../constants/services/ServiceConstants';
-import { useJobList } from '../../hooks/requests/useJobList';
-import ServiceScene from '../scenes/ServiceScene';
-import CheckBox from './CheckBox';
+import { services } from '../../../constants/services/ServiceConstants';
+import { useJobList } from '../../../hooks/requests/useJobList';
+import ServiceScene from '../../../components/scenes/ServiceScene';
+import CheckBox from '../../../components/forms/CheckBox';
 
 /** Every service as a checkbox with its picture, sharing one list with the rest of the site. */
 export default function JobChoices() {

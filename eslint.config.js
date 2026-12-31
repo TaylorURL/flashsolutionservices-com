@@ -20,8 +20,7 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
-      // Route files export head metadata beside the component.
-      'react-refresh/only-export-components': ['error', { allowExportNames: ['metadata'] }],
+      'react-refresh/only-export-components': 'error',
     },
   },
   {

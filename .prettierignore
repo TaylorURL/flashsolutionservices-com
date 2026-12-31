@@ -3,5 +3,3 @@ build
 dist
 *.min.js
 package-lock.json
-
-# Legal text is not the formatter's to reflow.

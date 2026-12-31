@@ -6,12 +6,8 @@ const JOINTS = [0.62, 0.24, 0.82, 0.42];
 /** How far from the middle line a board seam has moved by the front edge, as a multiple of where it began. */
 const SPREAD = 1.45;
 
-/**
- * The baseboard and wood floor of every room, `width` units wide from `x`. Boards fan out from `middle`:
- * a floor drawn beside a scene passes 400, the middle of the scene, and its boards line up with the ones there.
- * It runs from 58 units above `horizon`, the line where wall meets floor, down to 600. The svg around it needs the
- * classes `house-art scene-art` and cuts off the board ends at its sides.
- */
+/** A baseboard and wood floor, its boards fanning out from `middle`. `horizon` is where wall meets floor.
+ * The svg around it needs the classes `house-art scene-art`, and cuts off the board ends at its sides. */
 export default function SceneFloor({
   width,
   x = 0,
