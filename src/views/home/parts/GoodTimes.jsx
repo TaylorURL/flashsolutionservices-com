@@ -17,7 +17,6 @@ const TIMES = [
   },
 ];
 
-/** Four times small jobs pile up. */
 export default function GoodTimes() {
   return (
     <section aria-labelledby="good-times" className="section">

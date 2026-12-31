@@ -1,10 +1,9 @@
-import { company, phoneHref } from '../../constants/companies/CompanyConstants';
-import { useRequestForm } from '../../hooks/forms/useRequestForm';
+import { company, phoneHref } from '../../../constants/companies/CompanyConstants';
+import { useRequestForm } from '../../../hooks/requests/useRequestForm';
 import FormField from './FormField';
 import JobChoices from './JobChoices';
 import RequestSheet from './RequestSheet';
 
-/** The request form, and the sheet that writes it out. */
 export default function RequestForm() {
   const { form, errors, draft, request, ready, change, submit } = useRequestForm();
   const field = (id) => ({ id, error: errors[id] });

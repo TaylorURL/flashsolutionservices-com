@@ -1,6 +1,5 @@
 import RequestLink from '../../../components/layout/RequestLink';
 
-/** What to write in the request. */
 export default function TellSection({ service, layout: { titles } }) {
   return (
     <section aria-labelledby="tell" className="section on-dark bg-ink">

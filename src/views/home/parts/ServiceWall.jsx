@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ServiceScene from '../../../components/scenes/ServiceScene';
-import { servicePath, services } from '../../../constants/services/ServiceConstants';
+import { services } from '../../../constants/services/ServiceConstants';
+import { servicePath } from '../../../utils/services/ServiceUtility';
 import { useJobList } from '../../../hooks/requests/useJobList';
 import RequestList from './RequestList';
 
@@ -32,7 +33,6 @@ function ServiceCard({ service: { slug, name, summary } }) {
   );
 }
 
-/** The visitor's list beside the eight services. A picture shows the repair done while its card is pointed at. */
 export default function ServiceWall() {
   return (
     <section aria-labelledby="what-we-fix" className="section">

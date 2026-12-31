@@ -27,7 +27,6 @@ const QUESTIONS = [
   },
 ];
 
-/** Six answers beside their heading. */
 export default function Questions() {
   return (
     <section aria-labelledby="questions" className="section">

@@ -4,8 +4,7 @@ import { useJobList } from '../../../hooks/requests/useJobList';
 import GarageScene from './GarageScene';
 import WalkSlip from './WalkSlip';
 
-/** One area of the house: its picture and the things to look for. A tick on what the picture shows repairs
- * it. The count shows here while `isLatest`. */
+/** A tick on what the picture shows repairs it. The count of ticks shows here while `isLatest`. */
 export default function WalkArea({ area, isLatest }) {
   const { slug, name, scene, focus, side, checks } = area;
   const { hasNote, toggleNote } = useJobList();

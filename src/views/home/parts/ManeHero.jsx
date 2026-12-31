@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 import LionFace from '../../../components/figures/LionFace';
 import RequestLink from '../../../components/layout/RequestLink';
 import { iconSize } from '../../../constants/icons/IconSizeConstants';
-import { findService } from '../../../constants/services/ServiceConstants';
+import { findService } from '../../../utils/services/ServiceUtility';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
 // The services down each side of the mane, top to bottom.

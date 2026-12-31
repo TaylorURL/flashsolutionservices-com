@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
-import { servicePath, services } from '../../constants/services/ServiceConstants';
+import { services } from '../../constants/services/ServiceConstants';
+import { servicePath } from '../../utils/services/ServiceUtility';
 import RequestLink from './RequestLink';
 import Wordmark from './Wordmark';
 

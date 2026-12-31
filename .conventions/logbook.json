@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 100,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "index.html": "the reporter-console switch is listed in the shared state as harmless.",
+    "src/utils/services/ServiceUtility.js": "holds servicePath and findService, because constants/ is for fixed values.",
+    "src/components/pages/Page.jsx": "a failed page shows UnopenedPage, its entry is dropped on leaving so the next visit downloads again, and no reload happens by itself while the request form holds text.",
+    "round loop": "run directly in this session with no workers and no Ralph loop, as the run's brief orders.",
+    "README.md": "no logo, because only personal repos need one.",
+    "middleware.js": "Vercel looks up this name at the repo top.",
+    "api/version.js": "kept name proved again; Vercel serves the file at the address its path spells, /api/version.",
+    "src/components/scenes/Furnishings.jsx": "stays with the scenes; the service scenes and the home steps both use it.",
+    "src/components/requests/PickButton.jsx": "stays a component, because both ServicesView and ServiceView use it.",
+    "src/components/forms/CheckBox.jsx": "stays a component, because the home, walkthrough and contact views use it.",
+    "src/context/requests/JobListProvider.jsx": "context/ holds shared state, and this file is the visitor's list itself; the name says it provides JobListContext, which must stay in its own file for hot reload."
+  },
+  "misses": []
+}

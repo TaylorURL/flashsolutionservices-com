@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react';
 import { iconSize } from '../../../constants/icons/IconSizeConstants';
 
-/** Every job in the service. */
 export default function JobsSection({ service: { jobs }, layout: { titles } }) {
   return (
     <section aria-labelledby="jobs" className="section bg-panel">

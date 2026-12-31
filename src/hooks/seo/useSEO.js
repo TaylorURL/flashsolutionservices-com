@@ -12,10 +12,8 @@ function setTag(tagName, key, value, attribute, content) {
   element.setAttribute(attribute, content);
 }
 
-/**
- * Writes a route's title, meta tags, canonical and structured data into the head.
- * Pass module-level constants: a new object on every render rewrites the head every render.
- */
+/** Writes a route's title, meta tags, canonical and structured data into the head.
+ * Pass module-level constants: a new object on every render rewrites the head every render. */
 export function useSEO(metadata, jsonLd) {
   const buildHead = useContext(HeadContext);
   if (buildHead) Object.assign(buildHead, { metadata, jsonLd });

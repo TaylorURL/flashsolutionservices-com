@@ -1,6 +1,5 @@
 import SignSnapshot from './SignSnapshot';
 
-/** What a visitor sees at home when the work is due: a picture of one sign beside all four. */
 export default function SignsSection({ service, layout: { flip, titles } }) {
   return (
     <section aria-labelledby="signs" className="section">

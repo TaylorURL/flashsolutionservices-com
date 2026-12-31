@@ -1,4 +1,4 @@
-import StepScene from '../../../components/scenes/StepScene';
+import StepScene from './StepScene';
 
 const steps = [
   { step: 'list', text: 'Send the list of what needs fixing.' },
@@ -6,7 +6,6 @@ const steps = [
   { step: 'fix', text: 'We fix it.' },
 ];
 
-/** The job in three pictures, left to right. */
 export default function HowItGoes() {
   return (
     <section aria-labelledby="how-it-goes" className="section bg-panel">

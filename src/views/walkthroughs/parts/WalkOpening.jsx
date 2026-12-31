@@ -4,7 +4,6 @@ import { areas } from '../../../constants/walkthroughs/WalkthroughConstants';
 import { useJobList } from '../../../hooks/requests/useJobList';
 import PrintButton from './PrintButton';
 
-/** The seven areas, each with a way down to it and a count of what is ticked there. */
 function AreaIndex() {
   const { hasNote } = useJobList();
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { company, phoneHref } from '../../constants/companies/CompanyConstants';
+import { company, phoneHref } from '../../../constants/companies/CompanyConstants';
 
 const EmailLink = () => (
   <a href={`mailto:${company.email}`} className="inline-link">
@@ -42,7 +42,6 @@ const copyMessages = {
   failed: 'Copying did not work. Select the text and copy it.',
 };
 
-/** The written request, for the visitor to copy. */
 export default function ReadyRequest({ text }) {
   const [copy, setCopy] = useState(null);
   const section = useRef(null);

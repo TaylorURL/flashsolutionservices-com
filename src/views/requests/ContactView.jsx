@@ -1,4 +1,4 @@
-import RequestForm from '../../components/forms/RequestForm';
+import RequestForm from './parts/RequestForm';
 import { useSEO } from '../../hooks/seo/useSEO';
 
 const metadata = {

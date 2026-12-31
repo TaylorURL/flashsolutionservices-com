@@ -1,12 +1,11 @@
 import { useRef } from 'react';
 import { X } from 'lucide-react';
 import RequestLink from '../../../components/layout/RequestLink';
-import { findService } from '../../../constants/services/ServiceConstants';
+import { findService } from '../../../utils/services/ServiceUtility';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
 const nameOf = (slug) => findService(slug).name;
 
-/** Every job picked so far, each with a way to take it off. */
 export default function RequestList() {
   const { picked, toggle } = useJobList();
   const heading = useRef(null);

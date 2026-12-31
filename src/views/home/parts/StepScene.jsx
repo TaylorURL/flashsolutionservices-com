@@ -1,5 +1,5 @@
-import '../../styles/House.css';
-import '../../styles/Scenes.css';
+import '../../../styles/House.css';
+import '../../../styles/Scenes.css';
 import FixStep from './FixStep';
 import ListStep from './ListStep';
 import LookStep from './LookStep';
@@ -16,9 +16,7 @@ const STEPS = {
   },
 };
 
-/**
- * One step of a job: `list`, `look` or `fix`. The floors meet at one height, so the three can stand side by side.
- */
+// The floors of the three drawings meet at one height, so they can stand side by side.
 export default function StepScene({ step, className = 'h-full w-full' }) {
   const { Drawing, label } = STEPS[step];
   return (

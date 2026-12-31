@@ -1,4 +1,4 @@
-import { services } from '../../constants/services/ServiceConstants';
+import { services } from '../../../constants/services/ServiceConstants';
 
 const LINES = [
   ['name', 'Name'],
@@ -8,7 +8,6 @@ const LINES = [
   ['days', 'Best days'],
 ];
 
-/** The request as it stands, in the visitor's own words, with a blank for each part still to fill in. */
 export default function DraftRequest({ draft }) {
   const jobs = services.filter((service) => draft.jobs.includes(service.slug));
   return (

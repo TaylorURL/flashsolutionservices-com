@@ -1,6 +1,6 @@
-import { Picture, Sideboard } from './Furnishings';
-import Room from './Room';
-import { Toolbox } from '../tools/Tools';
+import { Picture, Sideboard } from '../../../components/scenes/Furnishings';
+import Room from '../../../components/scenes/Room';
+import { Toolbox } from '../../../components/tools/Tools';
 
 const FLOOR = 486;
 

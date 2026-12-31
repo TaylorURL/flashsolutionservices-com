@@ -3,7 +3,6 @@ import RequestLink from '../../../components/layout/RequestLink';
 import PickButton from '../../../components/requests/PickButton';
 import RevealScene from '../../../components/scenes/RevealScene';
 
-/** The first screen of a service: its name beside, or over, the repair before and after. */
 export default function ServiceOpening({ service, layout }) {
   const { slug, name, summary } = service;
   return (

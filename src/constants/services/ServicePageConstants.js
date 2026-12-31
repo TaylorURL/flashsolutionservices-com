@@ -1,13 +1,5 @@
-/**
- * How each service is set out, so neighboring sections do not look the same.
- *
- * `bandLayouts` is for the page that lists them all: `side` is where the scene stands. A `wide` scene fills the band
- * behind the words. `focus` is the side of the scene kept in view.
- *
- * `pageLayouts` is for the page of one service. `opening` puts the scene to the left or right of the name, or under
- * it. `order` is the order of the middle sections, each with its heading in `titles`. `flip` puts the picture of a
- * sign on the right.
- */
+/** The page that lists every service, set so neighbors do not look the same. `side` is where the scene stands,
+ * `focus` the side of it kept in view, and a `wide` scene fills the band behind the words. */
 export const bandLayouts = {
   walls: { side: 'right', focus: 'start' },
   doors: { side: 'left', focus: 'center' },
@@ -19,6 +11,8 @@ export const bandLayouts = {
   fences: { side: 'left', focus: 'center', wide: true },
 };
 
+/** The page of one service. `opening` puts the scene left or right of the name, or under it, and `flip` puts the
+ * picture of a sign on the right. */
 export const pageLayouts = {
   walls: {
     opening: 'right',

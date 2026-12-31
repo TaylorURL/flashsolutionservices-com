@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import PickButton from '../../../components/requests/PickButton';
 import ServiceScene from '../../../components/scenes/ServiceScene';
 import { bandLayouts } from '../../../constants/services/ServicePageConstants';
-import { servicePath } from '../../../constants/services/ServiceConstants';
+import { servicePath } from '../../../utils/services/ServiceUtility';
 import { useJobList } from '../../../hooks/requests/useJobList';
 
 function Words({ service: { slug, name, summary, jobs } }) {
@@ -29,9 +29,7 @@ function Words({ service: { slug, name, summary, jobs } }) {
   );
 }
 
-/**
- * One service, its scene on the left or the right. A wide scene fills the band, with the words on a panel in front of it. Picking the service repairs the scene.
- */
+/** A wide scene fills the band, with the words on a panel in front of it. Picking the service repairs the scene. */
 export default function ServiceBand({ service }) {
   const { slug } = service;
   const { side, focus, wide = false } = bandLayouts[slug];

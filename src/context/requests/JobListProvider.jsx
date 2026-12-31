@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { services } from '../../constants/services/ServiceConstants';
-import { JobListContext } from '../../context/requests/JobListContext';
+import { JobListContext } from './JobListContext';
 
 const STORAGE_KEY = 'job-list';
 const EMPTY = { picked: [], notes: [] };
@@ -78,6 +78,10 @@ function toggleNote(text, service) {
 
 const getDraft = () => draft;
 
+/** Whether a reload would lose words from the request form. The picked jobs are stored, so they do not count. */
+const hasDraftText = () =>
+  Object.values(draft.typed).some((value) => typeof value === 'string' && value.trim());
+
 function keepDraft(changes) {
   draft = { ...draft, ...changes };
 }
@@ -96,6 +100,7 @@ export default function JobListProvider({ children }) {
       toggleNote,
       getDraft,
       keepDraft,
+      hasDraftText,
     };
   }, [list]);
   return <JobListContext value={value}>{children}</JobListContext>;

@@ -1,4 +1,5 @@
-import { servicePath, services } from '../services/ServiceConstants';
+import { services } from '../services/ServiceConstants';
+import { servicePath } from '../../utils/services/ServiceUtility';
 
 /** Every page the site serves, in sitemap order. */
 export const pagePaths = [

@@ -3,10 +3,8 @@ import SceneFloor from './SceneFloor';
 const LEFT = -800;
 const WIDTH = 2400;
 
-/**
- * A wall, its baseboard and a wood floor. It runs one scene past each side, so a wide frame never finds its end.
- * `horizon` is where wall meets floor. `paint` and `floor` are fill classes.
- */
+/** Runs one scene past each side, so a wide frame never finds its end.
+ * `horizon` is where wall meets floor. `paint` and `floor` are fill classes. */
 export default function Room({ paint, floor, horizon = 486 }) {
   return (
     <g>

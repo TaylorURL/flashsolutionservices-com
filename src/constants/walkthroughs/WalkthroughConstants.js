@@ -1,10 +1,5 @@
-/**
- * The walk around the house, area by area. A ticked check goes into the visitor's request as it is written here,
- * so each one names its own place. `service` is the slug of the service that fixes it.
- *
- * `scene` is the service whose picture the area shows, or 'garage' for the garage's own. `side` stands the picture
- * to the left or right of the checks, or above them, and `focus` is the side of it kept in view.
- */
+// A ticked check goes into the visitor's request word for word, so each one names its own place.
+/** `scene` is the slug of the service whose picture an area shows, or 'garage', and `focus` the side kept in view. */
 export const areas = [
   {
     slug: 'front-door',

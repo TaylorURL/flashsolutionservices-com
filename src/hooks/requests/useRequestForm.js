@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { buildRequest } from '../../services/requests/RequestEmailService';
-import { useJobList } from '../requests/useJobList';
+import { buildRequest } from '../../utils/requests/RequestEmailUtility';
+import { useJobList } from './useJobList';
 
 // In the order the form shows them, so the first mistake is the first one down the page.
 const fields = ['details', 'name', 'phone', 'email', 'address', 'days'];
@@ -37,11 +37,8 @@ function check(values) {
   return errors;
 }
 
-/**
- * The request form's messages, the `draft` of what is filled in so far, and the written request once every field
- * checks out.
- * The fields keep their own values, so what is typed before the script loads is still there after.
- */
+/** `draft` is what is filled in so far, and `request` the written text once every field checks out.
+ * The fields keep their own values, so what is typed before the script loads is still there after. */
 export function useRequestForm() {
   const form = useRef(null);
   // Until the script runs, the browser would send the form itself and put the visitor's details in the address.

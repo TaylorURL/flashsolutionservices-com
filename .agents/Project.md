@@ -34,7 +34,7 @@
 - Every drawing is inline SVG inside an svg with the class `house-art`, which holds the line. Fill with the `f-` classes in `src/styles/House.css`; never write a color into a drawing. `thin` is a lighter line, `seam` a faint one, `bare` none.
 - `ManeHero.jsx` is the hero: the lion's mane is the list. From 1200 pixels up the labels stand on both sides of the face, each with a line to the mane, and `--reach` sizes the face and the rows together. Below that they stand in two columns under the face.
 - `src/components/scenes/` holds one close-up per service, before and after, 800 by 600. Show one with `ServiceScene`, or `RevealScene` to wipe between the two. `wide` keeps the full height and carries the room out to the sides, for a frame wider than 4 to 3. Keep each under 12 KB gzipped.
-- `components/tools/Tools.jsx` has the hand tools. Never name the people in `ListStep` and `LookStep` or call them the owner.
+- `src/components/tools/Tools.jsx` has the hand tools. Never name the people in `ListStep` and `LookStep` or call them the owner.
 - Nothing moves unless it is tapped or dragged, and with reduced motion it changes without moving.
 
 ## Add a service
